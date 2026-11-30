@@ -1,7 +1,9 @@
 {
   "extends": "@lightsparkdev/tsconfig/react-app.json",
   "compilerOptions": {
-    "baseUrl": "src",
+    "paths": {
+      "src/*": ["./src/*"]
+    },
     "types": ["node", "vite/client"]
   },
   "include": ["src/**/*"],

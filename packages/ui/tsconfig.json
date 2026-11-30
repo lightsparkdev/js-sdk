@@ -2,7 +2,6 @@
   "extends": "@lightsparkdev/tsconfig/react-package.json",
   "compilerOptions": {
     "rootDir": "src",
-    "baseUrl": ".",
     "noErrorTruncation": true,
     "strict": true,
     "alwaysStrict": true

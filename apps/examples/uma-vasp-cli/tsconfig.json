@@ -1,6 +1,7 @@
 {
   "extends": "@lightsparkdev/tsconfig/ts-node-app.json",
   "compilerOptions": {
+    "lib": ["ESNext", "DOM"],
     "outDir": "dist",
     "rootDir": "src"
   }

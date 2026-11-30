@@ -35,3 +35,6 @@ interface SnsWebSdk {
 }
 
 declare const snsWebSdk: SnsWebSdk | undefined;
+
+declare module "*.css";
+declare module "*.scss";
