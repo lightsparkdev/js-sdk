@@ -183,6 +183,21 @@
   &--right {
     text-align: right;
   }
+
+  // Long text breaks onto more lines instead of widening the table. The
+  // padding keeps wrapped lines off the row borders.
+  &--wrap {
+    padding-block: var(--spacing-xs);
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    // CellContent truncates its own text. In a wrapping cell, it wraps too.
+    .cellLabelText,
+    .cellDescription {
+      white-space: normal;
+      text-overflow: clip;
+    }
+  }
 }
 
 // ============================================================================

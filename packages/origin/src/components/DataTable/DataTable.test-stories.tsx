@@ -192,6 +192,86 @@ export function TruncatedContent() {
   );
 }
 
+export function WrappedContent() {
+  const [activated, setActivated] = React.useState("");
+  const rows = [
+    {
+      id: "wrapped-1",
+      reference: LONG_BOUNDED_REFERENCE,
+      amount: "MX$2,300.00 MXN",
+    },
+  ];
+  const columns: readonly DataTableColumn<(typeof rows)[number]>[] = [
+    {
+      accessorKey: "reference",
+      header: "Reference",
+      cellOverflow: "wrap",
+    },
+    { accessorKey: "amount", header: "Amount", align: "right" },
+  ];
+
+  return (
+    <div>
+      <DataTable.Root
+        label="Wrapped payments"
+        layout="inline"
+        style={{ width: 420 }}
+      >
+        <DataTable.Content
+          columns={columns}
+          data={rows}
+          error={undefined}
+          empty={EMPTY}
+          getRowId={(row) => row.id}
+          getRowActivationLabel={(row) => `View ${row.reference}`}
+          onRowActivate={(row) => setActivated(row.id)}
+        />
+      </DataTable.Root>
+      <span data-testid="activated">{activated}</span>
+    </div>
+  );
+}
+
+export function WrappedCellContent() {
+  const rows = [
+    {
+      id: "wrapped-content-1",
+      reference: LONG_BOUNDED_REFERENCE,
+      amount: "MX$2,300.00 MXN",
+    },
+  ];
+  const columns: readonly DataTableColumn<(typeof rows)[number]>[] = [
+    {
+      accessorKey: "reference",
+      header: "Reference",
+      cellOverflow: "wrap",
+      cell: (row) => (
+        <Table.CellContent
+          label={row.reference}
+          description={`Settlement ${row.reference}`}
+        />
+      ),
+    },
+    { accessorKey: "amount", header: "Amount", align: "right" },
+  ];
+
+  return (
+    <DataTable.Root
+      label="Wrapped cell content"
+      layout="inline"
+      style={{ width: 420 }}
+    >
+      <DataTable.Content
+        columns={columns}
+        data={rows}
+        error={undefined}
+        empty={EMPTY}
+        getRowId={(row) => row.id}
+      />
+    </DataTable.Root>
+  );
+}
+
 export function EmptyBoundedContent() {
   return (
     <section aria-label="Bounded text accessibility cases">

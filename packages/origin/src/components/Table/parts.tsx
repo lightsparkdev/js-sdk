@@ -419,6 +419,11 @@ export interface CellProps extends React.TdHTMLAttributes<HTMLTableCellElement> 
   leading?: React.ReactNode;
   /** Trailing slot content (e.g. action button) */
   trailing?: React.ReactNode;
+  /**
+   * Breaks long text onto more lines instead of widening the table, so the
+   * columns after it stay in view.
+   */
+  wrap?: boolean;
 }
 
 export const Cell = React.forwardRef<HTMLTableCellElement, CellProps>(
@@ -430,6 +435,7 @@ export const Cell = React.forwardRef<HTMLTableCellElement, CellProps>(
       loading = false,
       leading,
       trailing,
+      wrap = false,
       children,
       ...props
     },
@@ -444,10 +450,12 @@ export const Cell = React.forwardRef<HTMLTableCellElement, CellProps>(
           styles.cell,
           variant !== "default" && styles[`cell--${variant}`],
           align !== "left" && styles[`cell--${align}`],
+          wrap && styles["cell--wrap"],
           className,
         )}
         data-align={align}
         data-loading={loading || undefined}
+        data-wrap={wrap || undefined}
         {...props}
       >
         {loading ? (

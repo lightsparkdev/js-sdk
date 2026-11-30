@@ -33,6 +33,8 @@ import {
   SinglePage,
   TruncatedContent,
   WithPagination,
+  WrappedCellContent,
+  WrappedContent,
 } from "./DataTable.test-stories";
 
 const axeConfig = {
@@ -217,6 +219,71 @@ test.describe("DataTable", () => {
 
     await truncatedText.click();
     await expect(page.getByTestId("activated")).toHaveText("truncated-1");
+  });
+
+  test("wraps a long value so the table fits and later columns stay in view", async ({
+    mount,
+    page,
+  }) => {
+    await mount(<WrappedContent />);
+
+    const table = page.getByRole("table", { name: "Wrapped payments" });
+    const referenceCell = page.getByRole("cell", { name: /^REF-B+$/ });
+    await expect(referenceCell).toHaveAttribute("data-wrap");
+    await expect(referenceCell).toHaveCSS("white-space", "normal");
+
+    const geometry = await table.evaluate((element) => {
+      const scroller = element.parentElement;
+      const amount = [...element.querySelectorAll("td")].at(-1);
+      const reference = element.querySelector("td");
+      return {
+        tableWidth: element.scrollWidth,
+        scrollerWidth: scroller?.clientWidth ?? 0,
+        amountRight: amount?.getBoundingClientRect().right ?? Infinity,
+        scrollerRight: scroller?.getBoundingClientRect().right ?? 0,
+        referenceHeight: reference?.getBoundingClientRect().height ?? 0,
+      };
+    });
+    expect(geometry.tableWidth).toBeLessThanOrEqual(geometry.scrollerWidth);
+    expect(geometry.amountRight).toBeLessThanOrEqual(geometry.scrollerRight);
+    expect(geometry.referenceHeight).toBeGreaterThan(48);
+
+    await referenceCell.getByText(/^REF-B+$/).click();
+    await expect(page.getByTestId("activated")).toHaveText("wrapped-1");
+  });
+
+  test("wraps Table.CellContent text in a wrapping column instead of truncating it", async ({
+    mount,
+    page,
+  }) => {
+    await mount(<WrappedCellContent />);
+
+    const table = page.getByRole("table", { name: "Wrapped cell content" });
+    const label = table.getByText(/^REF-B+$/);
+    const description = table.getByText(/^Settlement REF-B+$/);
+    for (const text of [label, description]) {
+      await expect(text).toHaveCSS("white-space", "normal");
+      const geometry = await text.evaluate((element) => ({
+        clientWidth: element.clientWidth,
+        scrollWidth: element.scrollWidth,
+        height: element.getBoundingClientRect().height,
+      }));
+      expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.clientWidth);
+      expect(geometry.height).toBeGreaterThan(24);
+    }
+
+    const fit = await table.evaluate((element) => {
+      const scroller = element.parentElement;
+      const amount = [...element.querySelectorAll("td")].at(-1);
+      return {
+        tableWidth: element.scrollWidth,
+        scrollerWidth: scroller?.clientWidth ?? 0,
+        amountRight: amount?.getBoundingClientRect().right ?? Infinity,
+        scrollerRight: scroller?.getBoundingClientRect().right ?? 0,
+      };
+    });
+    expect(fit.tableWidth).toBeLessThanOrEqual(fit.scrollerWidth);
+    expect(fit.amountRight).toBeLessThanOrEqual(fit.scrollerRight);
   });
 
   test("anchors bounded content to the right-aligned cell edge", async ({

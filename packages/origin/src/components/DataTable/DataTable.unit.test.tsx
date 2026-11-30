@@ -150,6 +150,28 @@ describe("DataTable.Content", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("wraps column content in place instead of bounding it", () => {
+    const { container } = render(
+      <DataTable.Root label="Items" layout="inline">
+        <DataTable.Content
+          columns={[
+            { accessorKey: "name", header: "Name", cellOverflow: "wrap" },
+            { accessorKey: "amount", header: "Amount" },
+          ]}
+          data={[{ name: "A deliberately long value", amount: "10" }]}
+          error={undefined}
+          empty={EMPTY}
+        />
+      </DataTable.Root>,
+    );
+
+    const [nameCell, amountCell] = screen.getAllByRole("cell");
+    expect(nameCell?.hasAttribute("data-wrap")).toBe(true);
+    expect(nameCell?.textContent).toBe("A deliberately long value");
+    expect(amountCell?.hasAttribute("data-wrap")).toBe(false);
+    expect(container.querySelector("[data-bounded]")).toBeNull();
+  });
+
   it("renders a busy cold shell with accessible textual header names", () => {
     const { container } = render(
       <DataTable.Root label="Items" layout="inline">

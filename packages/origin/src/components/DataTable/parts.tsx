@@ -373,10 +373,16 @@ interface DataTableColumnBase<TRow> {
   size?: number;
   align?: "left" | "right";
   /**
-   * Bounds cell content to the shared intrinsic-width cap and truncates it
-   * without adding an interactive disclosure control.
+   * How long content fits the column.
+   *
+   * - `"truncate"` bounds it to the shared intrinsic-width cap and cuts it off
+   *   with an ellipsis, without adding an interactive disclosure control.
+   * - `"wrap"` breaks it onto more lines once the table runs out of width, so
+   *   the full value stays readable and later columns stay in view.
+   *
+   * By default, content stays on one line and widens the table.
    */
-  cellOverflow?: "truncate";
+  cellOverflow?: "truncate" | "wrap";
   /** Formatter slot; receives the typed row object. */
   cell?: (row: TRow) => React.ReactNode;
 }
@@ -559,7 +565,7 @@ export function Content<TRow>({
       id: string;
       align: "left" | "right";
       size: number | undefined;
-      cellOverflow: "truncate" | undefined;
+      cellOverflow: "truncate" | "wrap" | undefined;
       loadingLabel: string | undefined;
     }[] = [];
     const byId = new Map<string, (typeof list)[number]>();
@@ -672,6 +678,10 @@ export function Content<TRow>({
                         key={cell.id}
                         align={
                           presentationById.get(cell.column.id)?.align ?? "left"
+                        }
+                        wrap={
+                          presentationById.get(cell.column.id)?.cellOverflow ===
+                          "wrap"
                         }
                       >
                         {presentationById.get(cell.column.id)?.cellOverflow ===
