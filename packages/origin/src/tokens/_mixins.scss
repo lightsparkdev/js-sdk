@@ -1,3 +1,6 @@
+// #737373 is the lightest neutral gray that meets 4.5:1 on the light dialog panel.
+$dialog-description-color: light-dark(#737373, var(--text-secondary));
+
 /// Apply the "label" text style
 @mixin text-label {
   font-family: var(--font-family-sans);

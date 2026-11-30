@@ -119,10 +119,7 @@ test.describe("Dialog", () => {
 
     await expect(page.getByRole("dialog")).toBeVisible();
 
-    // Dialog description contrast is a shared token issue, not this behavior.
-    const results = await new AxeBuilder({ page })
-      .disableRules("color-contrast")
-      .analyze();
+    const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations).toEqual([]);
   });
 
