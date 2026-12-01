@@ -12,6 +12,23 @@ import {
 import { resolveTokenColor } from "@test-utils/resolveTokenColor";
 
 test.describe("Alert", () => {
+  test("keeps its text measure when the app's root font isn't 16px", async ({
+    mount,
+    page,
+  }) => {
+    await mount(<AlertWithTrailingAction />);
+    await page.addStyleTag({ content: "html { font-size: 12px; }" });
+
+    const description = page
+      .getByRole("alert")
+      .getByText(/^This description is intentionally long/);
+    const width = await description.evaluate(
+      (element) => element.getBoundingClientRect().width,
+    );
+    expect(width).toBeGreaterThan(400);
+    expect(width).toBeLessThanOrEqual(480);
+  });
+
   test.describe("default variant", () => {
     test('renders with role="alert"', async ({ mount, page }) => {
       await mount(<DefaultAlert />);
@@ -196,7 +213,7 @@ test.describe("Alert", () => {
         };
       });
 
-      expect(textMeasure).toBe("30rem");
+      expect(textMeasure).toBe("480px");
       expect(layout.titleWidth).toBeLessThanOrEqual(480);
       expect(layout.buttonTop).toBeLessThan(layout.titleBottom);
       expect(Math.abs(layout.buttonRight - layout.contentRight)).toBeLessThan(

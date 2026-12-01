@@ -2,7 +2,7 @@
 @use "../../tokens/mixins" as *;
 
 .root {
-  --alert-text-max-inline-size: 30rem;
+  --alert-text-max-inline-size: 480px;
 
   display: flex;
   flex-direction: column;

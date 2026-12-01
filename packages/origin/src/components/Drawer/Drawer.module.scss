@@ -55,8 +55,8 @@
 }
 
 .popup {
-  --bleed: 3rem;
-  --peek: 1rem;
+  --bleed: 48px;
+  --peek: 16px;
 
   // Wash that dims this drawer while a nested drawer stacks above it. A 5%
   // black wash is imperceptible on dark surfaces, so dark themes use a
@@ -354,7 +354,7 @@
 
   &::before {
     content: "";
-    width: 2rem;
+    width: 32px;
     height: 3px;
     border-radius: var(--corner-radius-full);
     background-color: var(--border-secondary);
