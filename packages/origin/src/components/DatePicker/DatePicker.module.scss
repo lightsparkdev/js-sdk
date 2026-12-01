@@ -103,8 +103,9 @@
   grid-column: 1 / -1;
 }
 
-.timeInputGroup {
+.inputDraft .timeInputGroup {
   width: 100%;
+  column-gap: var(--spacing-3xs);
 }
 
 .timeZoneSuffix {
