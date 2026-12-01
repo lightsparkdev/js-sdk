@@ -457,6 +457,11 @@ interface ContentBaseProps<TRow> {
   empty: DataTableEmptyState;
   /** Stable row identity for React keys. Defaults to the row index. */
   getRowId?: (row: TRow) => string;
+  /**
+   * The row, by `getRowId`, whose details the page is showing, as in a
+   * master-detail layout. It is marked `aria-current` and highlighted.
+   */
+  currentRowId?: string | null;
   /** Horizontal scrolling for wide tables (default on). */
   scrollX?: boolean;
   className?: string;
@@ -495,6 +500,7 @@ export type ContentProps<TRow> = ContentBaseProps<TRow> &
 export function Content<TRow>({
   className,
   columns,
+  currentRowId,
   data,
   empty,
   error,
@@ -671,6 +677,7 @@ export function Content<TRow>({
                   <Table.Row
                     key={row.id}
                     last={rowIndex === tableRows.length - 1}
+                    current={currentRowId != null && row.id === currentRowId}
                     {...activationProps}
                   >
                     {row.getVisibleCells().map((cell) => (

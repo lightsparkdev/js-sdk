@@ -310,6 +310,11 @@ interface RowBaseProps extends React.HTMLAttributes<HTMLTableRowElement> {
    * change per design spec (checkbox indicates selection).
    */
   selected?: boolean;
+  /**
+   * Whether the page is showing this row's details, as in a master-detail
+   * layout. Sets `aria-current` and highlights the row.
+   */
+  current?: boolean;
   /** Whether row is the last row (no bottom border) */
   last?: boolean;
 }
@@ -346,6 +351,7 @@ export const Row = React.forwardRef<HTMLTableRowElement, RowProps>(function Row(
     activationLabel,
     className,
     selected = false,
+    current = false,
     last = false,
     onActivate,
     onClick,
@@ -393,6 +399,8 @@ export const Row = React.forwardRef<HTMLTableRowElement, RowProps>(function Row(
         className,
       )}
       data-selected={selected || undefined}
+      data-current={current || undefined}
+      aria-current={current || undefined}
       aria-keyshortcuts={activationLabel ? "Enter Space" : undefined}
       aria-label={activationLabel}
       aria-roledescription={activationLabel ? "actionable row" : undefined}

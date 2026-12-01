@@ -137,6 +137,19 @@
 // ============================================================================
 
 .row {
+  &[data-current] {
+    background-color: var(--surface-secondary);
+
+    // Shadows aren't direction-aware, so the bar flips for right-to-left text.
+    > .cell:first-child {
+      box-shadow: inset 2px 0 0 var(--text-primary);
+
+      &:dir(rtl) {
+        box-shadow: inset -2px 0 0 var(--text-primary);
+      }
+    }
+  }
+
   .root[data-clickable] &:hover {
     background-color: var(--surface-hover);
   }

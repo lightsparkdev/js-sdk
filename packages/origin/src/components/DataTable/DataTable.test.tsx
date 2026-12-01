@@ -15,6 +15,7 @@ import AxeBuilder from "@axe-core/playwright";
 import {
   AutoSizing,
   BoundedContent,
+  CurrentRow,
   Default,
   DenseLoading,
   Empty,
@@ -219,6 +220,58 @@ test.describe("DataTable", () => {
 
     await truncatedText.click();
     await expect(page.getByTestId("activated")).toHaveText("truncated-1");
+  });
+
+  test("highlights the current row and moves the highlight with activation", async ({
+    mount,
+    page,
+  }) => {
+    await mount(<CurrentRow />);
+
+    const row = (name: string) =>
+      page.getByRole("row", { name: `Show ${name}` });
+    await expect(row("Globex")).toHaveAttribute("aria-current", "true");
+    await expect(row("Acme")).not.toHaveAttribute("aria-current");
+
+    const background = (name: string) =>
+      row(name).evaluate(
+        (element) => getComputedStyle(element).backgroundColor,
+      );
+    expect(await background("Globex")).not.toBe(await background("Acme"));
+    await expect(row("Globex").locator("td").first()).toHaveCSS(
+      "box-shadow",
+      / 2px 0px 0px 0px inset$/,
+    );
+
+    await row("Initech").click();
+    await expect(page.getByTestId("details")).toHaveText("Showing initech");
+    await expect(row("Initech")).toHaveAttribute("aria-current", "true");
+    await expect(row("Globex")).not.toHaveAttribute("aria-current");
+  });
+
+  test("draws the current row's bar on the leading edge in right-to-left text", async ({
+    mount,
+    page,
+  }) => {
+    await mount(<CurrentRow dir="rtl" />);
+
+    const firstCell = page
+      .getByRole("row", { name: "Show Globex" })
+      .locator("td")
+      .first();
+    await expect(firstCell).toHaveCSS("box-shadow", / -2px 0px 0px 0px inset$/);
+    const [cellBox, tableBox] = await Promise.all([
+      firstCell.boundingBox(),
+      page.getByRole("table", { name: "Customers" }).boundingBox(),
+    ]);
+    expect(cellBox && tableBox).toBeTruthy();
+    expect(
+      Math.abs(
+        (cellBox?.x ?? 0) +
+          (cellBox?.width ?? 0) -
+          ((tableBox?.x ?? 0) + (tableBox?.width ?? 0)),
+      ),
+    ).toBeLessThan(2);
   });
 
   test("wraps a long value so the table fits and later columns stay in view", async ({

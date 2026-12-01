@@ -192,6 +192,37 @@ export function TruncatedContent() {
   );
 }
 
+export function CurrentRow({ dir }: { dir?: "ltr" | "rtl" } = {}) {
+  const rows = [
+    { id: "acme", name: "Acme", plan: "Growth" },
+    { id: "globex", name: "Globex", plan: "Scale" },
+    { id: "initech", name: "Initech", plan: "Starter" },
+  ];
+  const [current, setCurrent] = React.useState("globex");
+  const columns: readonly DataTableColumn<(typeof rows)[number]>[] = [
+    { accessorKey: "name", header: "Name" },
+    { accessorKey: "plan", header: "Plan" },
+  ];
+
+  return (
+    <div dir={dir}>
+      <DataTable.Root label="Customers" layout="inline">
+        <DataTable.Content
+          columns={columns}
+          data={rows}
+          error={undefined}
+          empty={EMPTY}
+          getRowId={(row) => row.id}
+          currentRowId={current}
+          getRowActivationLabel={(row) => `Show ${row.name}`}
+          onRowActivate={(row) => setCurrent(row.id)}
+        />
+      </DataTable.Root>
+      <p data-testid="details">Showing {current}</p>
+    </div>
+  );
+}
+
 export function WrappedContent() {
   const [activated, setActivated] = React.useState("");
   const rows = [

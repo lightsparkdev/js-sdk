@@ -150,6 +150,48 @@ describe("DataTable.Content", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
+  it("marks only the current row, by its row ID", () => {
+    render(
+      <DataTable.Root label="Items" layout="inline">
+        <DataTable.Content
+          columns={[{ accessorKey: "name", header: "Name" }]}
+          data={[{ name: "First" }, { name: "Second" }, { name: "Third" }]}
+          getRowId={(row) => row.name}
+          currentRowId="Second"
+          error={undefined}
+          empty={EMPTY}
+        />
+      </DataTable.Root>,
+    );
+
+    const rows = screen.getAllByRole("row").slice(1);
+    expect(rows.map((row) => row.getAttribute("aria-current"))).toEqual([
+      null,
+      "true",
+      null,
+    ]);
+    expect(rows[1]?.hasAttribute("data-current")).toBe(true);
+  });
+
+  it("marks no row without a current row ID", () => {
+    render(
+      <DataTable.Root label="Items" layout="inline">
+        <DataTable.Content
+          columns={[{ accessorKey: "name", header: "Name" }]}
+          data={[{ name: "First" }]}
+          getRowId={(row) => row.name}
+          currentRowId={null}
+          error={undefined}
+          empty={EMPTY}
+        />
+      </DataTable.Root>,
+    );
+
+    expect(screen.getAllByRole("row")[1]?.hasAttribute("aria-current")).toBe(
+      false,
+    );
+  });
+
   it("wraps column content in place instead of bounding it", () => {
     const { container } = render(
       <DataTable.Root label="Items" layout="inline">
