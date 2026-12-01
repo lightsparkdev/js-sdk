@@ -153,6 +153,60 @@ describe("createUrlBackedFiltersHook", () => {
     expect(updateCalls).toHaveLength(4);
   });
 
+  it("keeps each filter bar's order when two share a page", () => {
+    registry = createRegistry();
+    currentSearch = "";
+    updateCalls = [];
+    const OTHER_DESCRIPTORS = [
+      { id: "gamma", label: "Gamma", type: "string" },
+      { id: "delta", label: "Delta", type: "string" },
+    ] as const satisfies readonly FilterDescriptor<string>[];
+    const { result, rerender } = renderHook(() => ({
+      first: useApplicationOrderFilters({
+        descriptors: ORDER_DESCRIPTORS,
+        registerFilterActions: false,
+      }),
+      second: useApplicationOrderFilters({
+        descriptors: OTHER_DESCRIPTORS,
+        registerFilterActions: false,
+      }),
+    }));
+
+    act(() => {
+      result.current.first.addFilter(ORDER_DESCRIPTORS[1]);
+    });
+    rerender();
+    act(() => {
+      result.current.first.addFilter(ORDER_DESCRIPTORS[0]);
+    });
+    rerender();
+    act(() => {
+      result.current.second.addFilter(OTHER_DESCRIPTORS[1]);
+    });
+    rerender();
+    act(() => {
+      result.current.second.addFilter(OTHER_DESCRIPTORS[0]);
+    });
+    rerender();
+
+    expect(result.current.first.appliedFilterIds).toEqual(["beta", "alpha"]);
+    expect(result.current.second.appliedFilterIds).toEqual(["delta", "gamma"]);
+
+    act(() => {
+      result.current.first.removeFilter("alpha");
+    });
+    rerender();
+
+    expect(result.current.first.appliedFilterIds).toEqual(["beta"]);
+    expect(result.current.second.appliedFilterIds).toEqual(["delta", "gamma"]);
+    expect(
+      JSON.parse(
+        new URLSearchParams(currentSearch).get(FILTER_ORDER_SEARCH_PARAM) ??
+          "[]",
+      ),
+    ).toEqual(["delta", "gamma", "beta"]);
+  });
+
   it("falls back to descriptor order for legacy URLs without metadata", () => {
     registry = createRegistry();
     currentSearch = "beta=two&alpha=one";

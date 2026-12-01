@@ -308,13 +308,21 @@ export function createUrlBackedFiltersHook(
               const resolvedAppliedFilterIds =
                 urlAppliedFilterIds ??
                 resolveAppliedFilterIds(descriptorsRef.current, urlStates);
-              if (resolvedAppliedFilterIds.length === 0) {
+              // Other filter bars on the page share the sidecar. Keep their
+              // ids and replace only this bar's.
+              const ownIds = new Set<string>(
+                descriptorsRef.current.map((descriptor) => descriptor.id),
+              );
+              const order = [
+                ...readFilterOrder(next, filterOrderSearchParam).filter(
+                  (id) => !ownIds.has(id),
+                ),
+                ...resolvedAppliedFilterIds,
+              ];
+              if (order.length === 0) {
                 next.delete(filterOrderSearchParam);
               } else {
-                next.set(
-                  filterOrderSearchParam,
-                  JSON.stringify(resolvedAppliedFilterIds),
-                );
+                next.set(filterOrderSearchParam, JSON.stringify(order));
               }
             }
             return next;
