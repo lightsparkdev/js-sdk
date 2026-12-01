@@ -271,6 +271,7 @@ test.describe("InputGroup", () => {
       await mount(<Default />);
       const input = page.getByPlaceholder("Search...");
 
+      await expect(input).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(input).toBeFocused();
     });
@@ -280,6 +281,7 @@ test.describe("InputGroup", () => {
       const input = page.getByPlaceholder("Search...");
       const button = page.getByRole("button", { name: "Search" });
 
+      await expect(input).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(input).toBeFocused();
 
@@ -295,6 +297,7 @@ test.describe("InputGroup", () => {
       const input = page.getByPlaceholder("Enter value...");
       const button = page.getByRole("button", { name: "Copy" });
 
+      await expect(input).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(input).toBeFocused();
 
@@ -306,6 +309,7 @@ test.describe("InputGroup", () => {
       await mount(<Disabled />);
       const input = page.getByPlaceholder("Search...");
 
+      await expect(input).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(input).not.toBeFocused();
     });

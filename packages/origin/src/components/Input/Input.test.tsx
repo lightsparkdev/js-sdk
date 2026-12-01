@@ -125,6 +125,7 @@ test.describe("Input", () => {
       await mount(<DefaultInput />);
       const input = page.getByPlaceholder("Placeholder");
 
+      await expect(input).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(input).toBeFocused();
     });
@@ -133,6 +134,7 @@ test.describe("Input", () => {
       await mount(<DisabledInput />);
       const input = page.getByPlaceholder("Placeholder");
 
+      await expect(input).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(input).not.toBeFocused();
     });

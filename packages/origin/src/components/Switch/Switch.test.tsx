@@ -140,6 +140,7 @@ test.describe("Switch", () => {
       const component = await mount(<DisabledSwitch />);
       const switchEl = component.locator("span").first();
 
+      await expect(switchEl).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(switchEl).not.toBeFocused();
     });

@@ -249,6 +249,7 @@ test.describe("Field", () => {
       await mount(<DefaultField />);
 
       const input = page.getByPlaceholder("Enter your email");
+      await expect(input).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(input).toBeFocused();
     });
@@ -260,6 +261,7 @@ test.describe("Field", () => {
       await mount(<DisabledField />);
 
       const input = page.getByPlaceholder("Enter your email");
+      await expect(input).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(input).not.toBeFocused();
     });

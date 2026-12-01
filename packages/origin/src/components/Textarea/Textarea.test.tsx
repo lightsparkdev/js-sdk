@@ -127,6 +127,7 @@ test.describe("Textarea", () => {
       await mount(<DefaultTextarea />);
       const textarea = page.getByPlaceholder("Placeholder");
 
+      await expect(textarea).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(textarea).toBeFocused();
     });
@@ -138,6 +139,7 @@ test.describe("Textarea", () => {
       await mount(<DisabledTextarea />);
       const textarea = page.getByPlaceholder("Placeholder");
 
+      await expect(textarea).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(textarea).not.toBeFocused();
     });
@@ -173,7 +175,7 @@ test.describe("Textarea", () => {
       await mount(<DefaultTextarea />);
       const handle = page.locator('[role="separator"]');
 
-      // Tab to textarea, then Tab to handle
+      await expect(handle).toBeVisible();
       await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
       await expect(handle).toBeFocused();

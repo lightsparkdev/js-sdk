@@ -125,6 +125,7 @@ test.describe("SecretInput", () => {
       const input = page.getByPlaceholder("Enter password");
       const toggle = page.getByRole("button", { name: "Show secret" });
 
+      await expect(input).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(input).toBeFocused();
 
@@ -137,6 +138,7 @@ test.describe("SecretInput", () => {
       await mount(<DefaultSecretInput />);
       const input = page.locator("[data-input-group-input]");
 
+      await expect(input).toBeVisible();
       await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
       await page.keyboard.press("Enter");

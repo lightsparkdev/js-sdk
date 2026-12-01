@@ -356,6 +356,7 @@ test.describe("ButtonGroup", () => {
       await mount(<HorizontalOutline />);
       const buttons = page.getByRole("button");
 
+      await expect(buttons.first()).toBeVisible();
       await page.keyboard.press("Tab");
       await expect(buttons.first()).toBeFocused();
 
