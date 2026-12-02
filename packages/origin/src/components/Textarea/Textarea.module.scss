@@ -24,6 +24,20 @@
     border-color 150ms ease,
     box-shadow 150ms ease;
 
+  // Focus is a ring. Apps with a global `*:focus-visible` outline would
+  // otherwise outrank the reset above and add a box.
+  &:focus-visible {
+    outline: none;
+  }
+
+  // Forced colors drop the ring's shadow. An outline keeps focus visible.
+  @media (forced-colors: active) {
+    &:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
+    }
+  }
+
   &::placeholder {
     @include input-placeholder;
   }

@@ -11,6 +11,35 @@ import {
 } from "./Textarea.test-stories";
 
 test.describe("Textarea", () => {
+  test.describe("focus outline", () => {
+    test("ignores an app's global focus-visible outline", async ({
+      mount,
+      page,
+    }) => {
+      await mount(<DefaultTextarea />);
+      // Loaded after the component's styles, as a legacy app global is.
+      await page.addStyleTag({
+        content: "*:focus-visible { outline: 1px dashed red; }",
+      });
+      const textarea = page.getByPlaceholder("Placeholder");
+
+      await textarea.focus();
+      await expect(textarea).toHaveCSS("outline-style", "none");
+    });
+
+    test("keeps an outline on focus in forced colors", async ({
+      mount,
+      page,
+    }) => {
+      await page.emulateMedia({ forcedColors: "active" });
+      await mount(<DefaultTextarea />);
+      const textarea = page.getByPlaceholder("Placeholder");
+
+      await textarea.focus();
+      await expect(textarea).toHaveCSS("outline-style", "solid");
+    });
+  });
+
   test.describe("default behavior", () => {
     test("renders with placeholder", async ({ mount, page }) => {
       await mount(<DefaultTextarea />);
