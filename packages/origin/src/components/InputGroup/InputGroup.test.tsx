@@ -44,6 +44,35 @@ const axeConfig = {
 };
 
 test.describe("InputGroup", () => {
+  test.describe("focus outline", () => {
+    test("keeps an app's global focus-visible outline off the bare input", async ({
+      mount,
+      page,
+    }) => {
+      await mount(<Default />);
+      // Loaded after the component's styles, as a legacy app global is.
+      await page.addStyleTag({
+        content: "*:focus-visible { outline: 1px dashed red; }",
+      });
+      const input = page.getByPlaceholder("Search...");
+
+      await input.focus();
+      await expect(input).toHaveCSS("outline-style", "none");
+    });
+
+    test("outlines the group on focus in forced colors", async ({
+      mount,
+      page,
+    }) => {
+      await page.emulateMedia({ forcedColors: "active" });
+      await mount(<Default />);
+      const input = page.getByPlaceholder("Search...");
+
+      await input.focus();
+      await expect(input.locator("..")).toHaveCSS("outline-style", "solid");
+    });
+  });
+
   // ---------------------------------------------------------------------------
   // Accessibility
   // ---------------------------------------------------------------------------

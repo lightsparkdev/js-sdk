@@ -120,6 +120,35 @@ test.describe("Input", () => {
     });
   });
 
+  test.describe("focus outline", () => {
+    test("ignores an app's global focus-visible outline", async ({
+      mount,
+      page,
+    }) => {
+      await mount(<DefaultInput />);
+      // Loaded after the component's styles, as a legacy app global is.
+      await page.addStyleTag({
+        content: "*:focus-visible { outline: 1px dashed red; }",
+      });
+      const input = page.getByPlaceholder("Placeholder");
+
+      await input.focus();
+      await expect(input).toHaveCSS("outline-style", "none");
+    });
+
+    test("keeps an outline on focus in forced colors", async ({
+      mount,
+      page,
+    }) => {
+      await page.emulateMedia({ forcedColors: "active" });
+      await mount(<DefaultInput />);
+      const input = page.getByPlaceholder("Placeholder");
+
+      await input.focus();
+      await expect(input).toHaveCSS("outline-style", "solid");
+    });
+  });
+
   test.describe("keyboard navigation", () => {
     test("Tab focuses the input", async ({ mount, page }) => {
       await mount(<DefaultInput />);
