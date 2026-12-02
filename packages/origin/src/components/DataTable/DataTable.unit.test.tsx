@@ -8,6 +8,7 @@
  */
 
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import * as React from "react";
 import { beforeAll, describe, expect, expectTypeOf, it, vi } from "vitest";
 import {
   DataTable,
@@ -128,6 +129,42 @@ function scrollFlags(shell: Element | null) {
 }
 
 describe("DataTable.Content", () => {
+  it("keeps a cell's state when the parent rebuilds its columns", () => {
+    function Counter() {
+      const [count, setCount] = React.useState(0);
+      return (
+        <button type="button" onClick={() => setCount((n) => n + 1)}>
+          Clicked {count}
+        </button>
+      );
+    }
+    function Page({ label }: { label: string }) {
+      // A new array and new cell function on every render.
+      const columns: readonly DataTableColumn<Row>[] = [
+        { id: "counter", header: label, cell: () => <Counter /> },
+      ];
+      return (
+        <DataTable.Root label="Items" layout="inline">
+          <DataTable.Content
+            columns={columns}
+            data={[{ name: "A" }]}
+            error={undefined}
+            empty={EMPTY}
+          />
+        </DataTable.Root>
+      );
+    }
+
+    const { rerender } = render(<Page label="Count" />);
+    fireEvent.click(screen.getByRole("button", { name: "Clicked 0" }));
+    expect(screen.getByRole("button", { name: "Clicked 1" })).toBeTruthy();
+
+    rerender(<Page label="Count again" />);
+
+    expect(screen.getByText("Count again")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Clicked 1" })).toBeTruthy();
+  });
+
   it("renders truncated column content without a disclosure control", () => {
     const { container } = render(
       <DataTable.Root label="Items" layout="inline">

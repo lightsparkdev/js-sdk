@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import {
-  flexRender,
   getCoreRowModel,
   useReactTable,
   type ColumnDef,
@@ -389,7 +388,11 @@ interface DataTableColumnBase<TRow> {
    * By default, content stays on one line and widens the table.
    */
   cellOverflow?: CellOverflow;
-  /** Formatter slot; receives the typed row object. */
+  /**
+   * Formatter slot; receives the typed row object. It's a plain function, not
+   * a component, and it must not call hooks. For stateful content, return a
+   * component, like `cell: (row) => <DeleteCell row={row} />`.
+   */
   cell?: (row: TRow) => React.ReactNode;
 }
 
@@ -427,6 +430,29 @@ export interface DataTableDisplayColumn<TRow> extends Omit<
 > {
   id: string;
   cell: (row: TRow) => React.ReactNode;
+}
+
+/**
+ * Renders a column's header or cell template through one stable component.
+ * The adapter rebuilds its templates whenever `columns` changes. TanStack's
+ * `flexRender` treats each new template function as a new component type.
+ * Rendering through it would remount every cell and drop its state, such as an
+ * open dialog.
+ */
+function ColumnContent<TContext>({
+  template,
+  context,
+}: {
+  template: string | ((context: TContext) => unknown) | undefined;
+  context: TContext;
+}) {
+  return (
+    <>
+      {typeof template === "function"
+        ? (template(context) as React.ReactNode)
+        : template}
+    </>
+  );
 }
 
 function cellWrap(cellOverflow: CellOverflow | undefined): boolean | "words" {
@@ -498,7 +524,7 @@ export type ContentProps<TRow> = ContentBaseProps<TRow> &
 
 /**
  * Data-driven layer over `Table`: owns the TanStack table instance
- * (`useReactTable`/`flexRender`), the scroll viewport (sticky header, edge
+ * (`useReactTable`), the scroll viewport (sticky header, edge
  * fades), skeleton rows, column sizing/alignment, and the all-or-nothing
  * empty/error overlay. Consumers pass `DataTableColumn`s and rows — never
  * raw `ColumnDef`s and never the table instance.
@@ -649,10 +675,10 @@ export function Content<TRow>({
                       coldLoading ? presentation?.loadingLabel : undefined
                     }
                   >
-                    {flexRender(
-                      header.column.columnDef.header,
-                      header.getContext(),
-                    )}
+                    <ColumnContent
+                      template={header.column.columnDef.header}
+                      context={header.getContext()}
+                    />
                   </Table.HeaderCell>
                 );
               })}
@@ -706,16 +732,18 @@ export function Content<TRow>({
                           <Table.CellContent
                             bounded
                             disclosure={false}
-                            label={flexRender(
-                              cell.column.columnDef.cell,
-                              cell.getContext(),
-                            )}
+                            label={
+                              <ColumnContent
+                                template={cell.column.columnDef.cell}
+                                context={cell.getContext()}
+                              />
+                            }
                           />
                         ) : (
-                          flexRender(
-                            cell.column.columnDef.cell,
-                            cell.getContext(),
-                          )
+                          <ColumnContent
+                            template={cell.column.columnDef.cell}
+                            context={cell.getContext()}
+                          />
                         )}
                       </Table.Cell>
                     ))}
