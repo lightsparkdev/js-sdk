@@ -158,7 +158,14 @@ export function TruncatedContent() {
     {
       id: "truncated-1",
       reference: LONG_BOUNDED_REFERENCE,
+      memo: `MEMO-${"C".repeat(80)}`,
       amount: "MX$2,300.00 MXN",
+    },
+    {
+      id: "truncated-2",
+      reference: "REF-SHORT",
+      memo: "MEMO-SHORT",
+      amount: "$12.00 USD",
     },
   ];
   const columns: readonly DataTableColumn<(typeof rows)[number]>[] = [
@@ -166,6 +173,12 @@ export function TruncatedContent() {
       accessorKey: "reference",
       header: "Reference",
       cellOverflow: "truncate",
+    },
+    {
+      accessorKey: "memo",
+      header: "Memo",
+      cellOverflow: "truncate",
+      size: 120,
     },
     { accessorKey: "amount", header: "Amount", align: "right" },
   ];

@@ -223,6 +223,38 @@ test.describe("DataTable", () => {
     await expect(page.getByTestId("activated")).toHaveText("truncated-1");
   });
 
+  test("cuts a truncated column off at its size", async ({ mount, page }) => {
+    await mount(<TruncatedContent />);
+
+    const sized = page
+      .getByRole("cell", { name: /^MEMO-C+$/ })
+      .locator(":scope > [data-bounded]");
+    await expect(sized).toHaveCSS("max-width", "120px");
+    const width = await sized.evaluate(
+      (element) => element.getBoundingClientRect().width,
+    );
+    expect(width).toBeLessThanOrEqual(120);
+  });
+
+  test("shows a truncated cell's full text on hover, and only when it's cut off", async ({
+    mount,
+    page,
+  }) => {
+    await mount(<TruncatedContent />);
+
+    const cutOff = page
+      .getByRole("cell", { name: /^REF-B+$/ })
+      .locator(":scope > [data-bounded]");
+    await cutOff.hover();
+    await expect(cutOff).toHaveAttribute("title", /^REF-B+$/);
+
+    const fits = page
+      .getByRole("cell", { name: "REF-SHORT" })
+      .locator(":scope > [data-bounded]");
+    await fits.hover();
+    await expect(fits).not.toHaveAttribute("title");
+  });
+
   test("highlights the current row and moves the highlight with activation", async ({
     mount,
     page,

@@ -378,6 +378,8 @@ interface DataTableColumnBase<TRow> {
    *
    * - `"truncate"` bounds it to the shared intrinsic-width cap and cuts it off
    *   with an ellipsis, without adding an interactive disclosure control.
+   *   Hovering a cut-off value shows its full text. With `size`, the value is
+   *   cut off at that width instead of the shared cap.
    * - `"wrap"` breaks it onto more lines once the table runs out of width, so
    *   the full value stays readable and later columns stay in view. It breaks
    *   anywhere, which suits IDs and keys.
@@ -453,6 +455,12 @@ function ColumnContent<TContext>({
         : template}
     </>
   );
+}
+
+function truncationWidth(
+  size: number | undefined,
+): React.CSSProperties | undefined {
+  return size === undefined ? undefined : { maxWidth: size };
 }
 
 function cellWrap(cellOverflow: CellOverflow | undefined): boolean | "words" {
@@ -732,6 +740,9 @@ export function Content<TRow>({
                           <Table.CellContent
                             bounded
                             disclosure={false}
+                            style={truncationWidth(
+                              presentationById.get(cell.column.id)?.size,
+                            )}
                             label={
                               <ColumnContent
                                 template={cell.column.columnDef.cell}

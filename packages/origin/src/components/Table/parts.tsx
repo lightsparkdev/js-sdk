@@ -521,6 +521,7 @@ export const CellContent = React.forwardRef<HTMLDivElement, CellContentProps>(
       disclosure: disclosureEnabled = true,
       indicator = false,
       badge,
+      onPointerEnter,
       ...props
     },
     ref,
@@ -546,6 +547,14 @@ export const CellContent = React.forwardRef<HTMLDivElement, CellContentProps>(
         ref={ref}
         className={clsx(styles.cellContent, className)}
         data-bounded={bounded || undefined}
+        onPointerEnter={(event) => {
+          onPointerEnter?.(event);
+          // Bounded text without the popover still needs a way to read what the
+          // ellipsis hides. A title is set only while the text is cut off.
+          if (bounded && disclosureText === undefined) {
+            showTruncatedTextAsTitle(event.currentTarget);
+          }
+        }}
         {...props}
       >
         {disclosureText !== undefined ? (
@@ -588,6 +597,19 @@ export const CellContent = React.forwardRef<HTMLDivElement, CellContentProps>(
     );
   },
 );
+
+function showTruncatedTextAsTitle(element: HTMLElement) {
+  const clipped = Array.from(
+    element.querySelectorAll<HTMLElement>(
+      `.${styles.cellLabelText}, .${styles.cellDescription}`,
+    ),
+  ).some((part) => part.scrollWidth > part.clientWidth);
+  if (clipped) {
+    element.title = (element.textContent ?? "").trim();
+  } else {
+    element.removeAttribute("title");
+  }
+}
 
 function CellContentText({
   badge,
