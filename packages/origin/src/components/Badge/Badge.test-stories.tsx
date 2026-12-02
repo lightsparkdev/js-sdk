@@ -75,3 +75,14 @@ export function VibrantVariantsBadge() {
 export function CustomClassBadge() {
   return <Badge className="custom-class">Custom</Badge>;
 }
+
+export function NarrowBadges() {
+  return (
+    <div style={{ display: "flex", gap: 8 }}>
+      <div style={{ width: 90 }}>
+        <Badge variant="red">Payment under review</Badge>
+      </div>
+      <Badge>Short</Badge>
+    </div>
+  );
+}

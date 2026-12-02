@@ -7,6 +7,7 @@ import {
   AllVariantsBadge,
   VibrantVariantsBadge,
   CustomClassBadge,
+  NarrowBadges,
 } from "./Badge.test-stories";
 
 test.describe("Badge", () => {
@@ -16,6 +17,25 @@ test.describe("Badge", () => {
       const badge = page.locator("span").first();
       await expect(badge).toBeVisible();
       await expect(badge).toContainText("Test Label");
+    });
+  });
+
+  test.describe("narrow space", () => {
+    test("grows to show wrapped text, and stays 20px on one line in a stretching row", async ({
+      mount,
+      page,
+    }) => {
+      await mount(<NarrowBadges />);
+      const wrapped = page.getByText("Payment under review");
+      const short = page.getByText("Short", { exact: true });
+
+      const wrappedBox = await wrapped.evaluate((element) => ({
+        height: element.getBoundingClientRect().height,
+        clipped: element.scrollHeight > element.clientHeight,
+      }));
+      expect(wrappedBox.height).toBeGreaterThan(20);
+      expect(wrappedBox.clipped).toBe(false);
+      expect((await short.boundingBox())?.height).toBe(20);
     });
   });
 

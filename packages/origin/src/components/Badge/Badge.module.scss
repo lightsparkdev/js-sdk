@@ -6,7 +6,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 20px;
+  // A badge in a narrow cell wraps its text. A fixed height would cut off the
+  // second line. Fit-content keeps a stretching flex row from making it taller.
+  height: fit-content;
+  min-height: 20px;
   padding: var(--spacing-4xs) var(--spacing-2xs);
   @include smooth-corners(var(--corner-radius-xs));
 }
