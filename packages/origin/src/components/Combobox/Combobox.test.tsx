@@ -16,6 +16,49 @@ import {
 } from "./Combobox.test-stories";
 
 test.describe("Combobox", () => {
+  test.describe("focus outline", () => {
+    test("keeps an app's global focus-visible outline off the bare input", async ({
+      mount,
+      page,
+    }) => {
+      await mount(<TestCombobox />);
+      // Loaded after the component's styles, as a legacy app global is.
+      await page.addStyleTag({
+        content: "*:focus-visible { outline: 1px dashed red; }",
+      });
+      const input = page.getByPlaceholder("Select a fruit...");
+
+      await input.focus();
+      await expect(input).toHaveCSS("outline-style", "none");
+    });
+
+    test("outlines the wrapper on focus in forced colors", async ({
+      mount,
+      page,
+    }) => {
+      await page.emulateMedia({ forcedColors: "active" });
+      await mount(<TestCombobox />);
+      const input = page.getByPlaceholder("Select a fruit...");
+
+      await input.focus();
+      await expect(input.locator("..")).toHaveCSS("outline-style", "solid");
+    });
+
+    test("outlines the wrapper around chips on focus in forced colors", async ({
+      mount,
+      page,
+    }) => {
+      await page.emulateMedia({ forcedColors: "active" });
+      await mount(<TestComboboxChipsHeight />);
+
+      await page.getByPlaceholder("Select fruits...").focus();
+      await expect(page.getByTestId("chips-wrapper")).toHaveCSS(
+        "outline-style",
+        "solid",
+      );
+    });
+  });
+
   test.describe("Core", () => {
     test("has no accessibility violations", async ({ mount, page }) => {
       await mount(<TestCombobox />);

@@ -42,6 +42,15 @@
     @include input-focus;
   }
 
+  // Forced colors drop the ring's shadow. An outline keeps focus visible. The
+  // input can sit inside `.chips`, so this matches it at any depth.
+  @media (forced-colors: active) {
+    &:has(.input:focus-visible) {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
+    }
+  }
+
   &[data-invalid],
   &.critical {
     @include input-critical;
@@ -69,6 +78,12 @@
   @include input;
   color: var(--text-primary);
   outline: none;
+
+  // The wrapper draws focus. Apps with a global `*:focus-visible` outline
+  // would otherwise outrank the reset above and box the bare input.
+  &:focus-visible {
+    outline: none;
+  }
 
   &::placeholder {
     @include input-placeholder;

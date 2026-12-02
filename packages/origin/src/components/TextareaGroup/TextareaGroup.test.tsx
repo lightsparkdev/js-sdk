@@ -25,6 +25,35 @@ const axeConfig = {
 };
 
 test.describe("TextareaGroup", () => {
+  test.describe("focus outline", () => {
+    test("keeps an app's global focus-visible outline off the bare textarea", async ({
+      mount,
+      page,
+    }) => {
+      await mount(<Default />);
+      // Loaded after the component's styles, as a legacy app global is.
+      await page.addStyleTag({
+        content: "*:focus-visible { outline: 1px dashed red; }",
+      });
+      const textarea = page.getByPlaceholder("Write a message...");
+
+      await textarea.focus();
+      await expect(textarea).toHaveCSS("outline-style", "none");
+    });
+
+    test("outlines the group on focus in forced colors", async ({
+      mount,
+      page,
+    }) => {
+      await page.emulateMedia({ forcedColors: "active" });
+      await mount(<Default />);
+      const textarea = page.getByPlaceholder("Write a message...");
+
+      await textarea.focus();
+      await expect(textarea.locator("..")).toHaveCSS("outline-style", "solid");
+    });
+  });
+
   // ---------------------------------------------------------------------------
   // Accessibility
   // ---------------------------------------------------------------------------

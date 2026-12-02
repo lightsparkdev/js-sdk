@@ -24,6 +24,14 @@
     @include input-focus;
   }
 
+  // Forced colors drop the ring's shadow. An outline keeps focus visible.
+  @media (forced-colors: active) {
+    &:has(> .textarea:focus-visible) {
+      outline: 2px solid Highlight;
+      outline-offset: 1px;
+    }
+  }
+
   &[data-invalid] {
     border-color: var(--border-critical);
 
@@ -64,6 +72,12 @@
   outline: none;
   resize: none;
   overflow-y: auto;
+
+  // The group draws focus. Apps with a global `*:focus-visible` outline would
+  // otherwise outrank the reset above and box the bare textarea.
+  &:focus-visible {
+    outline: none;
+  }
 
   &::placeholder {
     @include input-placeholder;
