@@ -430,8 +430,14 @@ export interface CellProps extends React.TdHTMLAttributes<HTMLTableCellElement> 
   /**
    * Breaks long text onto more lines instead of widening the table, so the
    * columns after it stay in view.
+   *
+   * - `true` breaks anywhere, which suits IDs and keys.
+   * - `"words"` breaks between words, which suits names and prose. It splits
+   *   a word only when that word alone is wider than its column. In an
+   *   auto-layout table, such as DataTable's, the column widens to fit the
+   *   word instead.
    */
-  wrap?: boolean;
+  wrap?: boolean | "words";
 }
 
 export const Cell = React.forwardRef<HTMLTableCellElement, CellProps>(
@@ -459,11 +465,12 @@ export const Cell = React.forwardRef<HTMLTableCellElement, CellProps>(
           variant !== "default" && styles[`cell--${variant}`],
           align !== "left" && styles[`cell--${align}`],
           wrap && styles["cell--wrap"],
+          wrap === "words" && styles["cell--wrapWords"],
           className,
         )}
         data-align={align}
         data-loading={loading || undefined}
-        data-wrap={wrap || undefined}
+        data-wrap={wrap === "words" ? "words" : wrap || undefined}
         {...props}
       >
         {loading ? (

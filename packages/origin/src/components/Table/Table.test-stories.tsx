@@ -150,6 +150,34 @@ export function BasicTable({ size }: { size?: "default" | "compact" } = {}) {
   );
 }
 
+/** A fixed-layout table whose first column wraps between words. */
+export function FixedLayoutWrapWords() {
+  return (
+    <div style={{ width: 360 }}>
+      <Table.Root>
+        <Table.Header>
+          <Table.HeaderRow>
+            <Table.HeaderCell>Platform</Table.HeaderCell>
+            <Table.HeaderCell>Amount</Table.HeaderCell>
+          </Table.HeaderRow>
+        </Table.Header>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell wrap="words">Initech Treasury Services</Table.Cell>
+            <Table.Cell>$2,300.00</Table.Cell>
+          </Table.Row>
+          <Table.Row>
+            <Table.Cell wrap="words">
+              Supercalifragilisticexpialidociousness
+            </Table.Cell>
+            <Table.Cell>$5.00</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table.Root>
+    </div>
+  );
+}
+
 /**
  * Table with sortable columns
  */

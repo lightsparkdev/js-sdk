@@ -263,6 +263,38 @@ export function WrappedContent() {
   );
 }
 
+export function WrappedWords() {
+  const rows = [
+    {
+      id: "words-1",
+      platform: "Initech Treasury Services",
+      corridor: "USDC \u2192 PHP",
+      amount: "MX$2,300.00 MXN",
+    },
+  ];
+  const columns: readonly DataTableColumn<(typeof rows)[number]>[] = [
+    { accessorKey: "platform", header: "Platform", cellOverflow: "wrap-words" },
+    { accessorKey: "corridor", header: "Corridor" },
+    { accessorKey: "amount", header: "Amount", align: "right" },
+  ];
+
+  return (
+    <DataTable.Root
+      label="Wrapped words"
+      layout="inline"
+      style={{ width: 300 }}
+    >
+      <DataTable.Content
+        columns={columns}
+        data={rows}
+        error={undefined}
+        empty={EMPTY}
+        getRowId={(row) => row.id}
+      />
+    </DataTable.Root>
+  );
+}
+
 export function WrappedCellContent() {
   const rows = [
     {

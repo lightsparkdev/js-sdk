@@ -35,6 +35,7 @@ import {
   TruncatedContent,
   WithPagination,
   WrappedCellContent,
+  WrappedWords,
   WrappedContent,
 } from "./DataTable.test-stories";
 
@@ -303,6 +304,39 @@ test.describe("DataTable", () => {
 
     await referenceCell.getByText(/^REF-B+$/).click();
     await expect(page.getByTestId("activated")).toHaveText("wrapped-1");
+  });
+
+  test("wraps a name between words, never inside one", async ({
+    mount,
+    page,
+  }) => {
+    await mount(<WrappedWords />);
+
+    const cell = page.getByRole("cell", { name: "Initech Treasury Services" });
+    await expect(cell).toHaveAttribute("data-wrap", "words");
+    await expect(cell).toHaveCSS("white-space", "normal");
+
+    const layout = await cell.evaluate((element) => {
+      const text = element.firstChild;
+      if (!(text instanceof Text)) throw new Error("Expected a text node");
+      const range = document.createRange();
+      const lineCountOf = (start: number, end: number) => {
+        range.setStart(text, start);
+        range.setEnd(text, end);
+        return new Set(
+          [...range.getClientRects()].map((rect) => Math.round(rect.top)),
+        ).size;
+      };
+      const words = [...text.data.matchAll(/\S+/g)];
+      return {
+        lines: lineCountOf(0, text.data.length),
+        wordLines: words.map((word) =>
+          lineCountOf(word.index, word.index + word[0].length),
+        ),
+      };
+    });
+    expect(layout.lines).toBeGreaterThan(1);
+    expect(layout.wordLines).toEqual([1, 1, 1]);
   });
 
   test("wraps Table.CellContent text in a wrapping column instead of truncating it", async ({

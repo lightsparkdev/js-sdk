@@ -211,6 +211,12 @@
       text-overflow: clip;
     }
   }
+
+  // A word keeps its own min-content width. An auto-layout table then
+  // squeezes the column only down to its longest word.
+  &--wrapWords {
+    overflow-wrap: break-word;
+  }
 }
 
 // ============================================================================

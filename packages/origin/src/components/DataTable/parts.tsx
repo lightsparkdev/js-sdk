@@ -362,6 +362,8 @@ function ErrorCard({ error }: { error: DataTableErrorState }) {
   );
 }
 
+type CellOverflow = "truncate" | "wrap" | "wrap-words";
+
 interface DataTableColumnBase<TRow> {
   header: React.ReactNode;
   /** Accessible header name used when loading replaces non-text content. */
@@ -378,11 +380,15 @@ interface DataTableColumnBase<TRow> {
    * - `"truncate"` bounds it to the shared intrinsic-width cap and cuts it off
    *   with an ellipsis, without adding an interactive disclosure control.
    * - `"wrap"` breaks it onto more lines once the table runs out of width, so
-   *   the full value stays readable and later columns stay in view.
+   *   the full value stays readable and later columns stay in view. It breaks
+   *   anywhere, which suits IDs and keys.
+   * - `"wrap-words"` wraps the same way but breaks only between words, which
+   *   suits names and prose. A single word wider than the column widens the
+   *   table instead.
    *
    * By default, content stays on one line and widens the table.
    */
-  cellOverflow?: "truncate" | "wrap";
+  cellOverflow?: CellOverflow;
   /** Formatter slot; receives the typed row object. */
   cell?: (row: TRow) => React.ReactNode;
 }
@@ -421,6 +427,11 @@ export interface DataTableDisplayColumn<TRow> extends Omit<
 > {
   id: string;
   cell: (row: TRow) => React.ReactNode;
+}
+
+function cellWrap(cellOverflow: CellOverflow | undefined): boolean | "words" {
+  if (cellOverflow === "wrap-words") return "words";
+  return cellOverflow === "wrap";
 }
 
 export type DataTableColumn<TRow> =
@@ -571,7 +582,7 @@ export function Content<TRow>({
       id: string;
       align: "left" | "right";
       size: number | undefined;
-      cellOverflow: "truncate" | "wrap" | undefined;
+      cellOverflow: CellOverflow | undefined;
       loadingLabel: string | undefined;
     }[] = [];
     const byId = new Map<string, (typeof list)[number]>();
@@ -686,10 +697,9 @@ export function Content<TRow>({
                         align={
                           presentationById.get(cell.column.id)?.align ?? "left"
                         }
-                        wrap={
-                          presentationById.get(cell.column.id)?.cellOverflow ===
-                          "wrap"
-                        }
+                        wrap={cellWrap(
+                          presentationById.get(cell.column.id)?.cellOverflow,
+                        )}
                       >
                         {presentationById.get(cell.column.id)?.cellOverflow ===
                         "truncate" ? (

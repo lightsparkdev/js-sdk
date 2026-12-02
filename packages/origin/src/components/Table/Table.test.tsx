@@ -10,6 +10,7 @@ import {
   FooterTable,
   CompactFooterTable,
   ClickableRowTable,
+  FixedLayoutWrapWords,
 } from "./Table.test-stories";
 
 test.describe("Table", () => {
@@ -29,6 +30,45 @@ test.describe("Table", () => {
       await mount(<BasicTable />);
 
       await expect(page.locator("table")).toHaveCSS("table-layout", "fixed");
+    });
+  });
+
+  test.describe("Word wrapping", () => {
+    test("wraps between words in a fixed layout, and splits only a word wider than its column", async ({
+      mount,
+      page,
+    }) => {
+      await mount(<FixedLayoutWrapWords />);
+
+      const layout = await page.locator("table").evaluate((table) => {
+        const linesOf = (text: Text, start: number, end: number) => {
+          const range = document.createRange();
+          range.setStart(text, start);
+          range.setEnd(text, end);
+          return new Set(
+            [...range.getClientRects()].map((rect) => Math.round(rect.top)),
+          ).size;
+        };
+        const cells = [...table.querySelectorAll("td[data-wrap='words']")];
+        return cells.map((cell) => {
+          const text = cell.firstChild;
+          if (!(text instanceof Text)) throw new Error("Expected a text node");
+          const words = [...text.data.matchAll(/\S+/g)];
+          return {
+            lines: linesOf(text, 0, text.data.length),
+            wordLines: words.map((word) =>
+              linesOf(text, word.index, word.index + word[0].length),
+            ),
+            overflow: cell.scrollWidth - cell.clientWidth,
+          };
+        });
+      });
+
+      const [name, longWord] = layout;
+      expect(name?.lines).toBeGreaterThan(1);
+      expect(name?.wordLines).toEqual([1, 1, 1]);
+      expect(longWord?.lines).toBeGreaterThan(1);
+      expect(longWord?.overflow).toBeLessThanOrEqual(0);
     });
   });
 
