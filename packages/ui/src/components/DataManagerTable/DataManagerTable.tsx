@@ -1600,10 +1600,8 @@ export function DataManagerTable<
         : false;
       const hasPrev = startResult > 1;
 
-      const pageNumbers = Array.from(
-        { length: Math.ceil(props.resultCount / pageSize) },
-        (_, i) => i,
-      );
+      const totalPages = Math.ceil(props.resultCount / pageSize);
+      const firstPages = [1, 2].filter((page) => page <= totalPages);
       const isPageNumberUnavailable = (page: number) => {
         const pageCursorIndex = (page - 1) * pageSize + 1 - pageSize;
         return (
@@ -1626,20 +1624,19 @@ export function DataManagerTable<
             onClick={() => runAsyncAction(handlePrev())}
             disabled={isLoading || !hasPrev}
           />
-          {/* Get first two page numbers based on page size and current page */}
-          {pageNumbers.slice(0, 2).map((pageNumber) => (
+          {firstPages.map((pageNumber) => (
             <PageNumberButton
               key={pageNumber}
-              onClick={() => runAsyncAction(handleChangePage(pageNumber + 1))}
-              isCurrentPage={currentPage === pageNumber + 1}
-              aria-current={currentPage === pageNumber + 1 ? "page" : undefined}
-              disabled={isLoading || isPageNumberUnavailable(pageNumber + 1)}
+              onClick={() => runAsyncAction(handleChangePage(pageNumber))}
+              isCurrentPage={currentPage === pageNumber}
+              aria-current={currentPage === pageNumber ? "page" : undefined}
+              disabled={isLoading || isPageNumberUnavailable(pageNumber)}
             >
-              <Body content={`${pageNumber + 1}`} />
+              <Body content={`${pageNumber}`} />
             </PageNumberButton>
           ))}
           {/* Show ellipsis if more than 1 page between 2nd and current page */}
-          {pageNumbers.length >= 4 && currentPage - 2 > 1 && (
+          {totalPages >= 4 && currentPage - 2 > 1 && (
             <Icon
               name="CentralDotGrid1x3Horizontal"
               width={18}
@@ -1649,7 +1646,7 @@ export function DataManagerTable<
             />
           )}
           {/* Show current page number if not first two pages or last */}
-          {currentPage - 1 > 1 && currentPage < pageNumbers.length && (
+          {currentPage - 1 > 1 && currentPage < totalPages && (
             <PageNumberButton
               key={currentPage}
               isCurrentPage
@@ -1661,7 +1658,7 @@ export function DataManagerTable<
             </PageNumberButton>
           )}
           {/* Show ellipsis if more than 1 page between current or 2nd page and the last page */}
-          {pageNumbers.length >= 4 && currentPage + 1 < pageNumbers.length && (
+          {totalPages >= 4 && currentPage + 1 < totalPages && (
             <Icon
               name="CentralDotGrid1x3Horizontal"
               width={18}
@@ -1671,21 +1668,15 @@ export function DataManagerTable<
             />
           )}
           {/* Show last page number */}
-          {pageNumbers.length >= 3 && (
+          {totalPages >= 3 && (
             <PageNumberButton
-              key={pageNumbers.length}
-              isCurrentPage={currentPage === pageNumbers.length}
-              aria-current={
-                currentPage === pageNumbers.length ? "page" : undefined
-              }
-              onClick={() =>
-                runAsyncAction(handleChangePage(pageNumbers.length))
-              }
-              disabled={
-                isLoading || isPageNumberUnavailable(pageNumbers.length)
-              }
+              key={totalPages}
+              isCurrentPage={currentPage === totalPages}
+              aria-current={currentPage === totalPages ? "page" : undefined}
+              onClick={() => runAsyncAction(handleChangePage(totalPages))}
+              disabled={isLoading || isPageNumberUnavailable(totalPages)}
             >
-              <Body content={`${pageNumbers.length}`} />
+              <Body content={`${totalPages}`} />
             </PageNumberButton>
           )}
           <Button
@@ -2033,9 +2024,10 @@ const PageNumberButton = styled.button<{ isCurrentPage: boolean }>`
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
+  flex-shrink: 0;
+  min-width: 32px;
   height: 32px;
-  padding: 0;
+  padding: 0 ${Spacing.px["2xs"]};
   cursor: pointer;
   ${standardBorderRadius(8)}
   border: none;
