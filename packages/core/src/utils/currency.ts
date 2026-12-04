@@ -70,6 +70,7 @@ export const CurrencyUnit = {
   USDT: "USDT",
   USDC: "USDC",
   USDB: "USDB",
+  USDL: "USDL",
   OUSD: "OUSD",
 
   Bitcoin: "BITCOIN",
@@ -110,6 +111,7 @@ export const CurrencyUnit = {
   Usdt: "USDT",
   Usdc: "USDC",
   Usdb: "USDB",
+  Usdl: "USDL",
   Ousd: "OUSD",
 } as const;
 
@@ -188,6 +190,7 @@ const standardUnitConversionObj = {
   [CurrencyUnit.USDT]: (v: number) => v,
   [CurrencyUnit.USDC]: (v: number) => v,
   [CurrencyUnit.USDB]: (v: number) => v,
+  [CurrencyUnit.USDL]: (v: number) => v,
   [CurrencyUnit.OUSD]: (v: number) => v,
 };
 
@@ -265,6 +268,7 @@ const CONVERSION_MAP = {
     [CurrencyUnit.USDT]: toBitcoinConversion,
     [CurrencyUnit.USDC]: toBitcoinConversion,
     [CurrencyUnit.USDB]: toBitcoinConversion,
+    [CurrencyUnit.USDL]: toBitcoinConversion,
     [CurrencyUnit.OUSD]: toBitcoinConversion,
   },
   [CurrencyUnit.MICROBITCOIN]: {
@@ -326,6 +330,7 @@ const CONVERSION_MAP = {
     [CurrencyUnit.USDT]: toMicrobitcoinConversion,
     [CurrencyUnit.USDC]: toMicrobitcoinConversion,
     [CurrencyUnit.USDB]: toMicrobitcoinConversion,
+    [CurrencyUnit.USDL]: toMicrobitcoinConversion,
     [CurrencyUnit.OUSD]: toMicrobitcoinConversion,
   },
   [CurrencyUnit.MILLIBITCOIN]: {
@@ -387,6 +392,7 @@ const CONVERSION_MAP = {
     [CurrencyUnit.USDT]: toMillibitcoinConversion,
     [CurrencyUnit.USDC]: toMillibitcoinConversion,
     [CurrencyUnit.USDB]: toMillibitcoinConversion,
+    [CurrencyUnit.USDL]: toMillibitcoinConversion,
     [CurrencyUnit.OUSD]: toMillibitcoinConversion,
   },
   [CurrencyUnit.MILLISATOSHI]: {
@@ -448,6 +454,7 @@ const CONVERSION_MAP = {
     [CurrencyUnit.USDT]: toMillisatoshiConversion,
     [CurrencyUnit.USDC]: toMillisatoshiConversion,
     [CurrencyUnit.USDB]: toMillisatoshiConversion,
+    [CurrencyUnit.USDL]: toMillisatoshiConversion,
     [CurrencyUnit.OUSD]: toMillisatoshiConversion,
   },
   [CurrencyUnit.NANOBITCOIN]: {
@@ -509,6 +516,7 @@ const CONVERSION_MAP = {
     [CurrencyUnit.USDT]: toNanobitcoinConversion,
     [CurrencyUnit.USDC]: toNanobitcoinConversion,
     [CurrencyUnit.USDB]: toNanobitcoinConversion,
+    [CurrencyUnit.USDL]: toNanobitcoinConversion,
     [CurrencyUnit.OUSD]: toNanobitcoinConversion,
   },
   [CurrencyUnit.SATOSHI]: {
@@ -570,6 +578,7 @@ const CONVERSION_MAP = {
     [CurrencyUnit.USDT]: toSatoshiConversion,
     [CurrencyUnit.USDC]: toSatoshiConversion,
     [CurrencyUnit.USDB]: toSatoshiConversion,
+    [CurrencyUnit.USDL]: toSatoshiConversion,
     [CurrencyUnit.OUSD]: toSatoshiConversion,
   },
   [CurrencyUnit.USD]: standardUnitConversionObj,
@@ -624,6 +633,7 @@ const CONVERSION_MAP = {
   [CurrencyUnit.USDT]: standardUnitConversionObj,
   [CurrencyUnit.USDC]: standardUnitConversionObj,
   [CurrencyUnit.USDB]: standardUnitConversionObj,
+  [CurrencyUnit.USDL]: standardUnitConversionObj,
   [CurrencyUnit.OUSD]: standardUnitConversionObj,
 };
 
@@ -738,6 +748,7 @@ export type CurrencyMap = {
   [CurrencyUnit.USDT]: number;
   [CurrencyUnit.USDC]: number;
   [CurrencyUnit.USDB]: number;
+  [CurrencyUnit.USDL]: number;
   [CurrencyUnit.OUSD]: number;
   [CurrencyUnit.FUTURE_VALUE]: number;
   formatted: {
@@ -802,6 +813,7 @@ export type CurrencyMap = {
     [CurrencyUnit.USDT]: string;
     [CurrencyUnit.USDC]: string;
     [CurrencyUnit.USDB]: string;
+    [CurrencyUnit.USDL]: string;
     [CurrencyUnit.OUSD]: string;
     [CurrencyUnit.FUTURE_VALUE]: string;
   };
@@ -1050,6 +1062,7 @@ function convertCurrencyAmountValues(
     usdt: CurrencyUnit.USDT,
     usdc: CurrencyUnit.USDC,
     usdb: CurrencyUnit.USDB,
+    usdl: CurrencyUnit.USDL,
     ousd: CurrencyUnit.OUSD,
   };
   return Object.entries(namesToUnits).reduce(
@@ -1156,6 +1169,7 @@ export function mapCurrencyAmount(
     usdt,
     usdc,
     usdb,
+    usdl,
     ousd,
   } = convertCurrencyAmountValues(unit, value, unitsPerBtc, conversionOverride);
 
@@ -1218,6 +1232,7 @@ export function mapCurrencyAmount(
     [CurrencyUnit.USDT]: usdt,
     [CurrencyUnit.USDC]: usdc,
     [CurrencyUnit.USDB]: usdb,
+    [CurrencyUnit.USDL]: usdl,
     [CurrencyUnit.OUSD]: ousd,
     [CurrencyUnit.FUTURE_VALUE]: NaN,
     formatted: {
@@ -1453,6 +1468,10 @@ export function mapCurrencyAmount(
         value: usdb,
         unit: CurrencyUnit.USDB,
       }),
+      [CurrencyUnit.USDL]: formatCurrencyStr({
+        value: usdl,
+        unit: CurrencyUnit.USDL,
+      }),
       [CurrencyUnit.OUSD]: formatCurrencyStr({
         value: ousd,
         unit: CurrencyUnit.OUSD,
@@ -1543,6 +1562,8 @@ export const abbrCurrencyUnit = (unit: CurrencyUnitType) => {
       return "USDC";
     case CurrencyUnit.USDB:
       return "USDB";
+    case CurrencyUnit.USDL:
+      return "USDL";
     case CurrencyUnit.OUSD:
       return "OUSD";
     case CurrencyUnit.BRL:
@@ -1736,6 +1757,7 @@ export function formatCurrencyStr(
       CurrencyUnit.USDC,
       CurrencyUnit.USDT,
       CurrencyUnit.USDB,
+      CurrencyUnit.USDL,
       CurrencyUnit.OUSD,
     ] as string[];
     if (microCurrencies.includes(unit)) {
@@ -1815,6 +1837,7 @@ export function formatCurrencyStr(
     case CurrencyUnit.USDC:
     case CurrencyUnit.USDT:
     case CurrencyUnit.USDB:
+    case CurrencyUnit.USDL:
     case CurrencyUnit.OUSD:
       formattedStr = num.toLocaleString(currentLocale, {
         notation: compact ? ("compact" as const) : undefined,

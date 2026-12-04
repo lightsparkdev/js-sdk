@@ -404,15 +404,18 @@ describe("formatCurrencyStr", () => {
     expect(currencyMap.formatted.AUD).toBe("$123.45");
   });
 
-  it("should format OUSD from micro units", () => {
-    const currencyMap = mapCurrencyAmount({
-      value: 12_345_678,
-      unit: CurrencyUnit.Ousd,
-    });
+  it.each([CurrencyUnit.Ousd, CurrencyUnit.Usdl])(
+    "formats %s from micro units",
+    (unit) => {
+      const currencyMap = mapCurrencyAmount({
+        value: 12_345_678,
+        unit,
+      });
 
-    expect(currencyMap.OUSD).toBe(12_345_678);
-    expect(currencyMap.formatted.OUSD).toBe("12.35 OUSD");
-  });
+      expect(currencyMap[unit]).toBe(12_345_678);
+      expect(currencyMap.formatted[unit]).toBe(`12.35 ${unit}`);
+    },
+  );
 
   it("should return the expected currency string with precision 1", () => {
     expect(
