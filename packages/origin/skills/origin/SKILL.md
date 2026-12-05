@@ -1,42 +1,43 @@
 ---
 name: origin
-description: Use when building UI with @lightsparkdev/origin design system components. Covers setup, component APIs, icons, tokens, and patterns.
+description: Use when building UI with @lightsparkdev/origin design system components. Covers setup, component exports, charts, tokens, mixins, and patterns.
 ---
 
 # Origin Design System
 
-Origin is a Figma-first React component library built on Base UI. It ships as raw TypeScript + SCSS source and requires a Next.js consumer with `transpilePackages`.
+Origin is a React component library built on Base UI. It ships TypeScript and
+SCSS source for bundlers such as Vite and Next.js.
 
-## Required Setup
+## Setup
 
-### next.config.ts
+Install Origin and `sass` (Origin styles use SCSS modules):
 
-```ts
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  transpilePackages: ['@lightsparkdev/origin'],
-};
-
-export default nextConfig;
+```bash
+npm install @lightsparkdev/origin sass
 ```
 
-### Global styles (layout.tsx or app entry)
+Import the stylesheet once at your app entry:
 
 ```ts
 import "@lightsparkdev/origin/styles.css";
 ```
 
-### Advanced SCSS token imports (optional)
+Copy the bundled fonts into your app's public directory (`@font-face` loads from `/fonts/`):
 
-If you need Origin mixins in your own SCSS files, enable Sass package imports:
+```bash
+cp -r node_modules/@lightsparkdev/origin/public/fonts/ public/fonts/
+```
+
+In Next.js, add `@lightsparkdev/origin` to `transpilePackages` (and pass
+`new sass.NodePackageImporter()` in `sassOptions.importers` if importing Origin
+SCSS mixins):
 
 ```ts
 import type { NextConfig } from "next";
 import * as sass from "sass";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@lightsparkdev/origin'],
+  transpilePackages: ["@lightsparkdev/origin"],
   sassOptions: {
     importers: [new sass.NodePackageImporter()],
   },
@@ -45,154 +46,140 @@ const nextConfig: NextConfig = {
 export default nextConfig;
 ```
 
-### Webpack alias caveat
-
-If adding a `resolve.alias` for `@lightsparkdev/origin`, always use the exact-match `$` suffix:
+If you alias the package in webpack, use the exact-match `$` suffix. Otherwise
+the alias also rewrites subpath imports such as `@lightsparkdev/origin/styles.css`.
 
 ```js
-config.resolve.alias['@lightsparkdev/origin$'] = '/path/to/src/index.ts';
+config.resolve.alias["@lightsparkdev/origin$"] = "/path/to/src/index.ts";
 ```
 
-Without `$`, the alias hijacks subpath imports and breaks `@lightsparkdev/origin/styles.css`.
+## Component exports
 
-### Fonts
+Import components from `@lightsparkdev/origin`. Compound sub-components read
+React context from their owning Root, Provider, or Group (for example
+`Dialog.Root`, `Toast.Provider`, or `Skeleton.Group`).
 
-Copy fonts from the package into your app's public directory:
+- Compound: `Accordion`, `AlertDialog`, `Autocomplete`, `Avatar`, `Breadcrumb`, `Card`, `Checkbox`, `ChipFilter`, `Collapsible`, `Combobox`, `Command`, `ContextMenu`, `DataTable`, `DatePicker`, `Dialog`, `Drawer`, `Field`, `Fieldset`, `FilterBar`, `InputGroup`, `LoadMore`, `Menu`, `Menubar`, `Meter`, `NavigationMenu`, `OTPField`, `Pager`, `Pagination`, `PhoneInput`, `Popover`, `PreviewCard`, `Progress`, `Radio`, `SegmentedNav`, `Select`, `Sidebar`, `Skeleton`, `Stepper`, `Table`, `Tabs`, `TextareaGroup`, `Toast`, `Tooltip`.
+- Direct: `ActionBar`, `ActionBarActions`, `ActionBarLabel`, `Alert`, `AnalyticsProvider`, `AvatarFallback`, `AvatarImage`, `AvatarRoot`, `Badge`, `Button`, `ButtonGroup`, `ButtonLink`, `CentralIcon`, `Chip`, `ChipFilterTrigger`, `FileUpload`, `Form`, `Input`, `Item`, `Loader`, `Logo`, `SecretInput`, `Separator`, `Shortcut`, `Switch`, `Textarea`, `Toggle`, `ToggleGroup`, `VisuallyHidden`.
+- Chart namespace: `Chart`.
+- Utilities and context: `FILTER_OPERATORS`, `PagerContext`, `createHandle`, `createRegistrationChannel`, `createRowActivationHook`, `createUrlBackedFiltersHook`, `formatDateTime`, `humanizeIdentifier`, `rejectionMessage`, `useCursorTablePagination`, `useFilters`, `useLoadMore`, `useLoadMoreContext`, `usePagerContext`, `usePaginationContext`.
 
-```bash
-cp -r node_modules/@lightsparkdev/origin/public/fonts/ public/fonts/
-```
-
-The `@font-face` declarations expect fonts served at `/fonts/`. Includes Suisse Intl (Regular 400, Book 450, Medium 500) and Suisse Int'l Mono.
-
-### Dependencies
-
-```
-npm install @lightsparkdev/origin sass
-```
-
-`sass` is required (not optional) — every component imports SCSS modules.
-
-## Imports
-
-All components are exported from the package root:
+### Compound components
 
 ```tsx
-import { Button, Dialog, CentralIcon, Tabs } from '@lightsparkdev/origin';
-```
+import { Dialog } from "@lightsparkdev/origin";
 
-## Component Patterns
-
-### Compound components (namespace pattern)
-
-These use dot notation for sub-components:
-
-```tsx
-<Dialog.Root>
-  <Dialog.Trigger>Open</Dialog.Trigger>
-  <Dialog.Portal>
-    <Dialog.Backdrop />
-    <Dialog.Popup>
-      <Dialog.Title>Title</Dialog.Title>
-      <Dialog.Description>Body text</Dialog.Description>
-      <Dialog.Close>Close</Dialog.Close>
-    </Dialog.Popup>
-  </Dialog.Portal>
-</Dialog.Root>
-```
-
-Compound components: Accordion, AlertDialog, Autocomplete, Breadcrumb, Card, Checkbox, Combobox, Command, ContextMenu, Dialog, Field, Fieldset, InputGroup, Menu, Menubar, Meter, NavigationMenu, OTPField, Pagination, PhoneInput, Popover, Progress, Radio, Select, Sidebar, Table, Tabs, TextareaGroup, Toast, Tooltip.
-
-### Simple components (direct props)
-
-```tsx
-<Button variant="filled" size="default" leadingIcon={<CentralIcon name="IconPlusSmall" size={16} />}>
-  Create
-</Button>
-```
-
-Simple components: ActionBar, Alert, Avatar, Badge, Button, ButtonGroup, Chip, ChipFilter, FileUpload, Form, Input, Item, Loader, Logo, Separator, Shortcut, Switch, Textarea, Toggle, ToggleGroup, VisuallyHidden.
-
-### Chart (namespace export)
-
-```tsx
-import { Chart } from '@lightsparkdev/origin';
-
-<Chart.Line data={data} series={series} />
-<Chart.Bar data={data} series={series} />
-<Chart.Pie segments={segments} />
-<Chart.Sparkline data={data} />
-<Chart.StackedArea data={data} series={series} />
-<Chart.Composed data={data} series={series} />
-<Chart.Live data={data} />
-<Chart.Gauge value={75} />
-<Chart.BarList items={items} />
-```
-
-## Button API
-
-```tsx
-interface ButtonProps {
-  variant?: 'filled' | 'secondary' | 'outline' | 'ghost' | 'critical' | 'link';
-  size?: 'default' | 'compact' | 'dense';
-  loading?: boolean;
-  loadingIndicator?: ReactNode;
-  leadingIcon?: ReactNode;
-  trailingIcon?: ReactNode;
-  iconOnly?: boolean;
+export function ExampleDialog() {
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger>Open</Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Backdrop />
+        <Dialog.Popup>
+          <Dialog.Title>Title</Dialog.Title>
+          <Dialog.Description>Body text</Dialog.Description>
+          <Dialog.Close>Close</Dialog.Close>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
 }
 ```
 
-## Icons
+### Buttons and icons
 
-Use `CentralIcon` with a `name` prop. All icon names are typed via `CentralIconName`.
+`CentralIconName` lists the names accepted by `CentralIcon`. Icons default to
+24px and inherit `currentColor` when you omit `color`.
 
 ```tsx
-import { CentralIcon } from '@lightsparkdev/origin';
+import { Button, CentralIcon } from "@lightsparkdev/origin";
 
-<CentralIcon name="IconArrowRight" size={24} color="currentColor" />
-<CentralIcon name="IconCircleCheckFilled" size={16} />
+export function CreateButton() {
+  return (
+    <Button
+      variant="filled"
+      size="default"
+      leadingIcon={<CentralIcon name="IconPlusSmall" size={16} />}
+    >
+      Create
+    </Button>
+  );
+}
 ```
 
-Props: `name` (required), `size` (default 24), `color` (default "currentColor"), `className`, `style`.
+### Charts
 
-Strokes scale proportionally with size (1.5px stroke at 24px becomes ~1px at 16px).
+- Chart exports: `Bar`, `BarList`, `Composed`, `Funnel`, `Gauge`, `Line`, `Live`, `LiveDot`, `LiveValue`, `Pie`, `Sankey`, `Scatter`, `Sparkline`, `Split`, `StackedArea`, `Uptime`, `Waterfall`.
 
-Common icon names by category:
+```tsx
+import { Chart } from "@lightsparkdev/origin";
 
-- Arrows: IconArrow, IconArrowRight, IconArrowLeft, IconArrowUp, IconArrowDown, IconArrowBoxRight, IconArrowOutOfBox, IconRedirectArrow
-- Chevrons: IconChevronRight, IconChevronLeft, IconChevronBottom, IconChevronTop, IconChevronDownSmall, IconChevronRightSmall
-- Actions: IconPlusSmall, IconPlusLarge, IconMinusSmall, IconCrossSmall, IconCrossLarge, IconCheckmark2, IconPencil, IconTrashCanSimple, IconMagnifyingGlass2, IconFilter2
-- Status: IconCircleCheck, IconCircleCheckFilled, IconCircleInfo, IconCircleInfoFilled, IconExclamationTriangle, IconExclamationTriangleFilled, IconCircleX
-- UI: IconSettingsGear1, IconBell, IconEyeOpen, IconEyeSlash, IconLock, IconHome, IconGlobe2, IconLoader
-- People: IconPeople2, IconUserDuo, IconUserGroup, IconUserAdded, IconPeopleCircle
-- Brands: IconGithub, IconSlack, IconLinear, IconNotion, IconApple, IconClaudeai
+export function ExampleCharts({ nowSeconds }: { nowSeconds: number }) {
+  const data = [
+    { label: "Jan", completed: 12, pending: 5 },
+    { label: "Feb", completed: 18, pending: 3 },
+  ];
+  const totals = [
+    { name: "Completed", value: 30 },
+    { name: "Pending", value: 8 },
+  ];
 
-## Design Tokens
+  return (
+    <>
+      <Chart.Line data={data} xKey="label" dataKey="completed" />
+      <Chart.Bar data={data} xKey="label" dataKey="completed" />
+      <Chart.Pie data={totals} />
+      <Chart.Sparkline data={data} dataKey="completed" />
+      <Chart.StackedArea
+        data={data}
+        xKey="label"
+        series={[{ key: "completed" }, { key: "pending" }]}
+      />
+      <Chart.Composed
+        data={data}
+        xKey="label"
+        series={[
+          { key: "completed", type: "bar" },
+          { key: "pending", type: "line" },
+        ]}
+      />
+      <Chart.Live
+        data={[
+          { time: nowSeconds - 1, value: 12 },
+          { time: nowSeconds, value: 18 },
+        ]}
+        value={18}
+      />
+      <Chart.Gauge
+        value={75}
+        thresholds={[
+          { upTo: 60, color: "var(--color-red-500)" },
+          { upTo: 100, color: "var(--color-green-500)" },
+        ]}
+      />
+      <Chart.BarList data={totals} />
+    </>
+  );
+}
+```
 
-Tokens are CSS custom properties defined in `_variables.scss`. Use them via `var()`:
+## Design tokens
 
-- Spacing: `--spacing-xs` (8px), `--spacing-sm` (12px), `--spacing-md` (16px), `--spacing-lg` (20px), `--spacing-xl` (24px), `--spacing-2xl` (32px)
-- Corner radius: `--corner-radius-xs`, `--corner-radius-sm` (6px), `--corner-radius-md`, `--corner-radius-lg`, `--corner-radius-full`
+Use Origin's CSS custom properties via `var()`:
+
+- Spacing: `--spacing-xs`, `--spacing-sm`, `--spacing-md`, `--spacing-lg`, `--spacing-xl`, `--spacing-2xl`
+- Corner radius: `--corner-radius-xs`, `--corner-radius-sm`, `--corner-radius-md`, `--corner-radius-lg`, `--corner-radius-round`
 - Colors: `--surface-primary`, `--surface-secondary`, `--surface-hover`, `--text-primary`, `--text-secondary`, `--text-tertiary`, `--border-primary`, `--border-secondary`, `--border-critical`
-- Typography: `--font-size-base` (14px), `--font-family-sans`, `--font-weight-book`, `--font-weight-medium`, `--font-weight-bold`
+- Typography: `--font-size-base`, `--font-family-sans`, `--font-weight-book`, `--font-weight-medium`, `--font-weight-bold`
 
-## SCSS Mixins
+## SCSS mixins
 
-Available via `@use 'pkg:@lightsparkdev/origin/tokens/mixins' as *;`:
+Available via `@use "pkg:@lightsparkdev/origin/tokens/mixins" as *;`:
 
-- `@include smooth-corners($radius)` — border-radius with future squircle support
+- `@include smooth-corners($radius)` — border-radius helper
 - `@include surface-with-hover($base)` — background with hover overlay
 - `@include input-focus` — standard input focus state (border + shadow)
 - `@include input-critical` — error state (red border + pink shadow)
 - `@include button-reset` — strip default button styles
 - `@include visually-hidden` — accessible screen-reader-only content
 - `@include text-label` — standard label text style
-
-## Key Conventions
-
-- All components use `'use client'` — they are client components
-- Components are built on `@base-ui/react` primitives
-- Styles use CSS Modules (`.module.scss` files) with SCSS
-- Components accept standard HTML attributes via prop spreading
-- Compound components use React context internally — sub-components must be nested under their Root
