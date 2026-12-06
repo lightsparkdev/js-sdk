@@ -14,7 +14,20 @@ run = "yarn dev"
 
 [tasks.build]
 description = "Build all packages and apps"
+env = { NODE_OPTIONS = "--max-old-space-size=6144" }
 run = "yarn build"
+
+[tasks.types]
+description = "Type-check all packages and apps"
+run = "yarn types"
+
+[tasks.deps-check]
+description = "Verify workspace dependencies and lockfile constraints"
+run = "yarn deps:check"
+
+[tasks.checks]
+description = "Run JS static checks (deps, gql-codegen, lint, format, circular-deps, package checks)"
+run = "yarn checks"
 
 [tasks.lint]
 description = "Lint all packages"

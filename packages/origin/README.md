@@ -10,9 +10,11 @@ A design system built on **Base UI** with direct **Figma-to-code** styling.
 
 ## Quick Start
 
+From `js/` (Yarn 4 monorepo; do not run `npm install` inside this workspace):
+
 ```bash
-npm install --legacy-peer-deps
-npm run dev
+yarn install --immutable
+yarn workspace @lightsparkdev/origin dev
 ```
 
 ## Structure
@@ -70,20 +72,21 @@ See [src/tokens/README.md](src/tokens/README.md) for the token role guide — ho
 
 ## Scripts
 
-| Command                 | Description                          |
-| ----------------------- | ------------------------------------ |
-| `npm run dev`           | Start development server             |
-| `npm run build`         | Production build                     |
-| `npm run storybook`     | Start Storybook                      |
-| `yarn tokens:build`     | Build tokens from repository JSON    |
-| `npm run icons:extract` | Vendor icons and regenerate registry |
-| `npm run test`          | Vitest unit tests                    |
-| `npm run test:ct`       | Playwright component tests           |
-| `npm run test:unit`     | Vitest unit tests                    |
-| `npm run test:all`      | Run both test suites                 |
-| `npm run lint`          | Run ESLint                           |
+Run from `js/` with `yarn workspace @lightsparkdev/origin <script>` (or `yarn <script>` inside `js/packages/origin/`):
 
-Internal maintainers with Figma credentials also have `figma:styles` and `figma:node` for syncing styles from the design file.
+| Command | Description |
+| --- | --- |
+| `yarn dev` | Start Next.js development server |
+| `yarn build` | Production build |
+| `yarn storybook` | Start Storybook |
+| `yarn tokens:build` | Build tokens from repository JSON |
+| `yarn icons:extract` | Vendor icons and regenerate registry |
+| `yarn test` | Vitest unit tests (`*.unit.test.{ts,tsx}`) |
+| `yarn test:ct` | Playwright component tests (`*.test.tsx`) |
+| `yarn test:unit` | Vitest unit tests |
+| `yarn test:all` | Run both unit and component test suites |
+| `yarn lint` | Run ESLint and Stylelint (`src/**/*.scss`, bans `!important`) |
+| `yarn types` | Run TypeScript type checks |
 
 ## Using as a Package
 
@@ -226,5 +229,5 @@ re-copy `public/fonts/` so the binaries match the `@font-face` rules in
 ## Documentation
 
 - `docs/using-origin-in-your-app.md` — Token/font setup for consuming apps
-- `CONTEXT.md` — Full project context and history
-- `.cursor/rules/` — Auto-injected context for AI assistants
+- `skills/origin/SKILL.md` — Agent skill for consuming Origin components and tokens
+- `.cursor/rules/` (repo root) and `js/apps/private/site/src/uma-nage/CLAUDE.md` — Origin adoption and form boundaries
