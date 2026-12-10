@@ -230,4 +230,4 @@ re-copy `public/fonts/` so the binaries match the `@font-face` rules in
 
 - `docs/using-origin-in-your-app.md` — Token/font setup for consuming apps
 - `skills/origin/SKILL.md` — Agent skill for consuming Origin components and tokens
-- `.cursor/rules/` (repo root) and `js/apps/private/site/src/uma-nage/CLAUDE.md` — Origin adoption and form boundaries
+- `js/apps/private/site/src/uma-nage/CLAUDE.md` — Origin adoption and form boundaries
