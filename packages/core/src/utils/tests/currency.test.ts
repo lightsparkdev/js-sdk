@@ -404,7 +404,7 @@ describe("formatCurrencyStr", () => {
     expect(currencyMap.formatted.AUD).toBe("$123.45");
   });
 
-  it.each([CurrencyUnit.Ousd, CurrencyUnit.Usdl])(
+  it.each([CurrencyUnit.Ousd, CurrencyUnit.Usdl, CurrencyUnit.Eurc])(
     "formats %s from micro units",
     (unit) => {
       const currencyMap = mapCurrencyAmount({
