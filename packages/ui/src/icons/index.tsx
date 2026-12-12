@@ -167,6 +167,7 @@ export { TokenEthereum } from "./TokenEthereum.js";
 export { TokenSolana } from "./TokenSolana.js";
 export { TokenUsdb } from "./TokenUsdb.js";
 export { TokenUsdc } from "./TokenUsdc.js";
+export { TokenUsdl } from "./TokenUsdl.js";
 export { TokenUsdt } from "./TokenUsdt.js";
 export { Trash } from "./Trash.js";
 export type {
