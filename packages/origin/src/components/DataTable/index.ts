@@ -20,6 +20,7 @@ export { useCursorTablePagination } from "./useCursorTablePagination";
 export type {
   CursorTableController,
   CursorTableCount,
+  CursorTableInitialPage,
   CursorTablePage,
   CursorTableRequest,
   UseCursorTablePaginationOptions,

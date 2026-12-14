@@ -52,6 +52,24 @@ export interface UseCursorTablePaginationOptions {
    * Origin owns no product-specific size policy.
    */
   readonly pageSizeOptions: readonly number[];
+  /**
+   * A page to open on when a scope starts: on the first render, and whenever
+   * `scopeKey` changes. Use it for a page restored from the URL, such as after
+   * Back. Pass it only when it belongs to the new scope. Only its own cursor is
+   * known, so going back from it returns to page one.
+   */
+  readonly initialPage?: CursorTableInitialPage | undefined;
+  /**
+   * A page size to open with, such as one restored from the URL. It must be
+   * one of `pageSizeOptions`, or the first option is used. Read on the first
+   * render only.
+   */
+  readonly initialPageSize?: number | undefined;
+}
+
+export interface CursorTableInitialPage {
+  readonly page: number;
+  readonly cursor: string;
 }
 
 interface CursorSpace {
@@ -74,6 +92,41 @@ function createCursorSpace(scopeKey: string, pageSize: number): CursorSpace {
 
 function isValidCursor(cursor: string): boolean {
   return cursor.length > 0;
+}
+
+function createRestoredCursorSpace(
+  scopeKey: string,
+  pageSizeOptions: readonly number[],
+  initialPage: CursorTableInitialPage | undefined,
+  initialPageSize: number | undefined,
+): CursorSpace {
+  const pageSize =
+    initialPageSize !== undefined && pageSizeOptions.includes(initialPageSize)
+      ? initialPageSize
+      : (pageSizeOptions[0] ?? 1);
+  return startCursorSpace(scopeKey, pageSize, initialPage);
+}
+
+function startCursorSpace(
+  scopeKey: string,
+  pageSize: number,
+  initialPage: CursorTableInitialPage | undefined,
+): CursorSpace {
+  if (
+    !initialPage ||
+    !Number.isInteger(initialPage.page) ||
+    initialPage.page <= 1 ||
+    !isValidCursor(initialPage.cursor)
+  ) {
+    return createCursorSpace(scopeKey, pageSize);
+  }
+  return {
+    id: {},
+    scopeKey,
+    pageSize,
+    currentPage: initialPage.page,
+    cursors: { 1: null, [initialPage.page]: initialPage.cursor },
+  };
 }
 
 /**
@@ -100,6 +153,8 @@ export function getCursorTableControllerSnapshot(
 export function useCursorTablePagination({
   pageSizeOptions,
   scopeKey,
+  initialPage,
+  initialPageSize,
 }: UseCursorTablePaginationOptions): CursorTableController {
   if (pageSizeOptions.length === 0) {
     devWarnOnce(
@@ -107,14 +162,18 @@ export function useCursorTablePagination({
         "one page size; the controller falls back to 1.",
     );
   }
-  const firstPageSize = pageSizeOptions[0] ?? 1;
   const [cursorSpace, setCursorSpace] = React.useState<CursorSpace>(() =>
-    createCursorSpace(scopeKey, firstPageSize),
+    createRestoredCursorSpace(
+      scopeKey,
+      pageSizeOptions,
+      initialPage,
+      initialPageSize,
+    ),
   );
 
   const scopeChanged = cursorSpace.scopeKey !== scopeKey;
   const effectiveCursorSpace = scopeChanged
-    ? createCursorSpace(scopeKey, cursorSpace.pageSize)
+    ? startCursorSpace(scopeKey, cursorSpace.pageSize, initialPage)
     : cursorSpace;
 
   // Render-phase adjustment prevents one query render from pairing a new
@@ -131,9 +190,10 @@ export function useCursorTablePagination({
       ) {
         return previous;
       }
+      const target = previous.currentPage - 1;
       return {
         ...previous,
-        currentPage: previous.currentPage - 1,
+        currentPage: previous.cursors[target] === undefined ? 1 : target,
       };
     });
   }, [effectiveCursorSpace.id]);

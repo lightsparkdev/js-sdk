@@ -79,6 +79,7 @@ export type {
   DataTableFooterProps,
   CursorTableController,
   CursorTableCount,
+  CursorTableInitialPage,
   CursorTablePage,
   CursorTableRequest,
   RowActivation,
