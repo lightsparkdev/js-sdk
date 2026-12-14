@@ -54,6 +54,13 @@ interface FilterDescriptorBase<TId extends string> {
   /** Show a visual separator before this descriptor in the add-filter menu. */
   addMenuSeparatorBefore?: boolean;
   /**
+   * Keep this filter's pill in the bar while it has no value, so it is one
+   * click away. An empty pinned filter is not applied: it filters nothing,
+   * stays out of the URL and the applied count, and is left out of the add
+   * menu.
+   */
+  pinned?: boolean;
+  /**
    * Consumer-owned mutual exclusion: applying this filter resets the
    * listed filters to their defaults.
    */

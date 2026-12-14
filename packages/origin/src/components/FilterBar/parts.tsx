@@ -164,11 +164,17 @@ export interface PillProps {
   id: string;
 }
 
-/** A single applied-filter pill. Renders nothing while unapplied. */
+/**
+ * A single filter pill. Renders nothing while unapplied, unless the filter
+ * is pinned.
+ */
 function Pill({ id }: PillProps) {
   const { model, config, formatDateValue } = useFilterBarContext();
   const descriptor = model.descriptors.find((candidate) => candidate.id === id);
   const state = model.states[id];
+  if (descriptor?.pinned && !state?.isApplied) {
+    return <PinnedPill descriptor={descriptor} />;
+  }
   if (!descriptor || !state?.isApplied) {
     return null;
   }
@@ -252,15 +258,78 @@ function OperatorEditor({
   );
 }
 
-/** All applied-filter pills, in the model's resolved order. */
+/**
+ * Pinned pills first, in descriptor order so they never move, then the other
+ * applied pills in the model's resolved order.
+ */
 function Pills() {
   const { model } = useFilterBarContext();
+  const pinnedIds = model.descriptors
+    .filter((descriptor) => descriptor.pinned)
+    .map((descriptor) => descriptor.id);
   return (
     <>
-      {model.appliedFilterIds.map((id) => (
+      {pinnedIds.map((id) => (
         <Pill key={id} id={id} />
       ))}
+      {model.appliedFilterIds
+        .filter((id) => !pinnedIds.includes(id))
+        .map((id) => (
+          <Pill key={id} id={id} />
+        ))}
     </>
+  );
+}
+
+/** A pinned filter with no value: its label and a chevron. */
+function PinnedPill({ descriptor }: { descriptor: FilterDescriptor<string> }) {
+  const { model } = useFilterBarContext();
+  const content = (
+    <>
+      {descriptor.label}
+      <CentralIcon
+        name="IconChevronDownSmall"
+        size={16}
+        className={styles.pinnedPillChevron}
+      />
+    </>
+  );
+
+  if (descriptor.type !== "enum") {
+    // Text and date values are typed in the pill's own editor, so applying
+    // the filter opens it, as the add menu does.
+    return (
+      <button
+        type="button"
+        className={styles.pinnedPill}
+        data-filter-id={descriptor.id}
+        onClick={() => model.addFilter(descriptor, { openEditor: true })}
+      >
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <Menu.Root>
+      <Menu.Trigger
+        className={styles.pinnedPill}
+        data-filter-id={descriptor.id}
+      >
+        {content}
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner align="start">
+          <Menu.Popup>
+            <AddMenuEnumOptions
+              descriptor={descriptor}
+              closeOnSelection
+              removeWhenEmptied
+            />
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
   );
 }
 
@@ -277,6 +346,10 @@ function AddButton({ label }: AddButtonProps) {
   const { config, model } = useFilterBarContext();
   const resolvedLabel = label ?? config.addFilter;
   const hasAppliedFilters = model.appliedCount > 0;
+  const addable = model.descriptors.filter((descriptor) => !descriptor.pinned);
+  if (addable.length === 0) {
+    return null;
+  }
 
   return (
     <Menu.Root>
@@ -304,7 +377,7 @@ function AddButton({ label }: AddButtonProps) {
       <Menu.Portal>
         <Menu.Positioner align="start">
           <Menu.Popup>
-            {model.descriptors.map((descriptor) => (
+            {addable.map((descriptor) => (
               <React.Fragment key={descriptor.id}>
                 {descriptor.addMenuSeparatorBefore ? <Menu.Separator /> : null}
                 {descriptor.type === "enum" ? (
@@ -445,7 +518,7 @@ function AddMenuEnumOptions({
                 isEnumFilterOptionApplied(state, option);
               if (
                 removeWhenEmptied &&
-                model.discardsEmptyFilters &&
+                (model.discardsEmptyFilters || descriptor.pinned) &&
                 uncheckingLastValue
               ) {
                 model.removeFilter(descriptor.id);

@@ -288,9 +288,11 @@ export function useFilters<const TDescriptors extends FilterDescriptorTuple>(
           ? commit.state
           : currentState;
       const descriptor = descriptorsById.get(id);
+      // A pinned filter always returns to its empty pill instead of lingering
+      // as an applied filter with no value.
       if (
-        !discardEmptyFilters ||
         !descriptor ||
+        !(discardEmptyFilters || descriptor.pinned) ||
         !finalState?.isApplied ||
         !isEmptyFilterState(finalState)
       ) {

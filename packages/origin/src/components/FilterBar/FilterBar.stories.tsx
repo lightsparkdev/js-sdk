@@ -240,6 +240,20 @@ export const WithIsNot: Story = {
   ),
 };
 
+const PINNED_DESCRIPTORS = DESCRIPTORS.map((descriptor) =>
+  descriptor.id === "status" || descriptor.id === "type"
+    ? { ...descriptor, pinned: true }
+    : descriptor,
+) as FilterDescriptorTuple;
+
+/**
+ * Status and Type are pinned: one click away on load, filtering nothing until
+ * a value is picked. The rest stay in the add menu.
+ */
+export const WithPinnedFilters: Story = {
+  render: () => <Bar descriptors={PINNED_DESCRIPTORS} />,
+};
+
 const DIVIDER_DESCRIPTORS = [
   { type: "date", label: "Created", id: "createdAt" },
   {

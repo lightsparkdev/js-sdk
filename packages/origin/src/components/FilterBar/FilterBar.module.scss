@@ -19,6 +19,42 @@
   font-weight: var(--font-weight-regular);
 }
 
+// Sized and bordered like an applied pill so the row lines up as values
+// are set and cleared.
+.pinnedPill {
+  @include button-reset;
+  @include label-sm;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3xs);
+  height: 24px;
+  padding: 0 var(--spacing-3xs) 0 var(--spacing-xs);
+  border: var(--stroke-xs) solid var(--border-primary);
+  @include smooth-corners(var(--corner-radius-sm));
+  background-color: var(--surface-neutral-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+
+  &:hover,
+  &[data-popup-open] {
+    background-color: var(--surface-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.pinnedPillChevron {
+  color: var(--icon-secondary);
+}
+
 .submenuLabel {
   flex: 1;
 }
