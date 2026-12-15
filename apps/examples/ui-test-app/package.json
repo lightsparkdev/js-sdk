@@ -42,7 +42,7 @@
     "@lightsparkdev/eslint-config": "*",
     "@lightsparkdev/tsconfig": "0.0.1",
     "@lightsparkdev/vite": "*",
-    "@testing-library/jest-dom": "^6.1.2",
+    "@testing-library/jest-dom": "^8.0.0",
     "@types/jest": "^29.5.3",
     "@types/react": "^19.2.15",
     "@types/react-dom": "^19.2.3",
@@ -72,6 +72,6 @@
     }
   },
   "engines": {
-    "node": "^20.19.0 || ^22.13.0 || >=24"
+    "node": "^22.13.0 || >=24"
   }
 }
