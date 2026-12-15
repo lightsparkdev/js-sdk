@@ -187,7 +187,7 @@ test.describe("FilterBar", () => {
     await page.getByRole("button", { name: "Apply" }).click();
 
     await expect(page.getByRole("alert")).toHaveText("Enter a valid code");
-    await expect(page.getByTestId("signature")).toHaveText("code=");
+    await expect(page.getByTestId("signature")).toHaveText("");
 
     await input.fill(" code-123 ");
     await page.getByRole("button", { name: "Apply" }).click();
@@ -263,9 +263,7 @@ test.describe("FilterBar", () => {
 
     // Toggling off the last value leaves an applied-but-empty pill.
     await page.getByRole("menuitemcheckbox", { name: "Closed" }).click();
-    await expect(page.getByTestId("signature")).toHaveText(
-      "status=&reason=timeout",
-    );
+    await expect(page.getByTestId("signature")).toHaveText("reason=timeout");
     await expect(
       page.getByRole("button", { name: "Remove filter Status is Empty" }),
     ).toBeVisible();
@@ -308,7 +306,7 @@ test.describe("FilterBar", () => {
     await expect(
       page.getByRole("button", { name: "Remove filter Reason is Empty" }),
     ).toBeVisible();
-    await expect(page.getByTestId("signature")).toHaveText("reason=");
+    await expect(page.getByTestId("signature")).toHaveText("");
   });
 
   test("opens a pill editor programmatically via model.setEditorOpen", async ({
@@ -493,11 +491,11 @@ test.describe("FilterBar", () => {
       await expect(page.getByLabel("End date", { exact: true })).toHaveValue(
         "",
       );
-      await expect(page.getByTestId("signature")).toHaveText("createdAt=%2C");
+      await expect(page.getByTestId("signature")).toHaveText("");
 
       await page.getByRole("button", { name: "Apply" }).click();
 
-      await expect(page.getByTestId("signature")).toHaveText("createdAt=%2C");
+      await expect(page.getByTestId("signature")).toHaveText("");
     });
 
     test("dismissing an empty editor commits nothing", async ({
@@ -510,7 +508,7 @@ test.describe("FilterBar", () => {
 
       await page.keyboard.press("Escape");
 
-      await expect(page.getByTestId("signature")).toHaveText("createdAt=%2C");
+      await expect(page.getByTestId("signature")).toHaveText("");
       await expect(
         page.getByRole("button", { name: "Empty", exact: true }),
       ).toBeVisible();

@@ -165,8 +165,31 @@ describe("useFilters (uncontrolled)", () => {
 
     expect(result.current.states.reason.isApplied).toBe(true);
     expect(result.current.appliedCount).toBe(1);
-    expect(result.current.signature).toBe("reason=");
+    expect(result.current.signature).toBe("");
     expect(result.current.openEditorId).toBe("reason");
+  });
+
+  it("changes the signature only once a filter has a value", () => {
+    const { result } = renderHook(() =>
+      useFilters({ descriptors: DESCRIPTORS }),
+    );
+
+    act(() => {
+      result.current.addFilter(getDescriptor("createdAt"), {
+        openEditor: true,
+      });
+    });
+    expect(result.current.signature).toBe("");
+
+    act(() => {
+      result.current.updateFilter("createdAt", {
+        ...result.current.states.createdAt,
+        start: new Date("2026-01-01T00:00:00.000Z"),
+      });
+    });
+    expect(result.current.signature).toBe(
+      "createdAt=2026-01-01T00%3A00%3A00.000Z%2C",
+    );
   });
 
   it("reopens applied non-enum filters without replacing committed values", () => {
@@ -233,7 +256,7 @@ describe("useFilters (uncontrolled)", () => {
       });
     });
     expect(result.current.states.status.isApplied).toBe(true);
-    expect(result.current.signature).toBe("status=");
+    expect(result.current.signature).toBe("");
   });
 
   it("enforces descriptor-declared conflicts on apply", () => {

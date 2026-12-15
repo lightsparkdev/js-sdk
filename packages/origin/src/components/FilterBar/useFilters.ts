@@ -18,7 +18,7 @@ import {
   type FilterStateForId,
   type FilterStates,
 } from "./filter-model";
-import { isEmptyFilterState } from "./emptyFilters";
+import { isEmptyFilterState, withoutEmptyFilters } from "./emptyFilters";
 
 interface UseFiltersOptionsBase<TDescriptors extends FilterDescriptorTuple> {
   /** Filter descriptors. Must be referentially stable (a module constant). */
@@ -119,7 +119,10 @@ export interface FiltersModel<
    */
   appliedFilterIds?: readonly FilterId<TDescriptors>[];
   appliedCount: number;
-  /** Stable applied-filter serialization for cursor pagination reset keys. */
+  /**
+   * Stable serialization of the applied filters that have a value, for cursor
+   * pagination reset keys. A filter waiting for its value leaves it unchanged.
+   */
   signature: string;
   /**
    * Whether the filter bar removes filters left without a value. Removal when
@@ -486,8 +489,11 @@ export function useFilters<const TDescriptors extends FilterDescriptorTuple>(
     [applyTransition, openEditor, setOpenEditor, states, withEditorClosed],
   );
 
+  // An applied filter with no value narrows nothing, so opening a pill's
+  // editor keeps a paged list on its page until a value is applied.
   const signature = React.useMemo(
-    () => getFilterSignature(descriptors, states),
+    () =>
+      getFilterSignature(descriptors, withoutEmptyFilters(descriptors, states)),
     [descriptors, states],
   );
   const appliedCount = React.useMemo(
