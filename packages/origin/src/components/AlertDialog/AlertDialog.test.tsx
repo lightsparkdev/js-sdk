@@ -1,8 +1,33 @@
 import { test, expect } from "@playwright/experimental-ct-react";
 import AxeBuilder from "@axe-core/playwright";
-import { TestDialog, TestDialogWithTrigger } from "./AlertDialog.test-stories";
+import {
+  TestDialog,
+  TestDialogWithTrigger,
+  TestLongNameDialog,
+} from "./AlertDialog.test-stories";
 
 test.describe("AlertDialog", () => {
+  test("wraps a long unbroken name in the title and description", async ({
+    mount,
+    page,
+  }) => {
+    await mount(<TestLongNameDialog />);
+
+    const popup = page.getByRole("alertdialog");
+    await expect(popup).toBeVisible();
+    const popupBox = await popup.boundingBox();
+    for (const text of [/^Save changes to/, /^Every check of/]) {
+      const element = popup.getByText(text);
+      const box = await element.boundingBox();
+      expect(box!.x + box!.width).toBeLessThanOrEqual(
+        popupBox!.x + popupBox!.width,
+      );
+      const overflows = await element.evaluate(
+        (node) => node.scrollWidth > node.clientWidth,
+      );
+      expect(overflows).toBe(false);
+    }
+  });
   test("has no accessibility violations when open", async ({ mount, page }) => {
     await mount(<TestDialog />);
 

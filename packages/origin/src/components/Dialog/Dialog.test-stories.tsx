@@ -2,6 +2,9 @@ import { Dialog } from "./index";
 import { Button } from "../Button";
 import { CentralIcon } from "../Icon";
 
+const LONG_NAME =
+  "GRID_RFI_OUTGOING_CORSA_ENABLED_FOR_EVERY_PLATFORM_IN_PRODUCTION";
+
 const LONG_CONTENT = Array.from({ length: 30 }, (_, index) => (
   <p key={index}>
     Long dialog content section {index + 1}. This content verifies that the
@@ -195,6 +198,24 @@ export function TestDialogWithLeadingAndCloseButton() {
             <Dialog.Title>Leading And Close Dialog</Dialog.Title>
             <Dialog.Description>
               Both navigation controls remain available.
+            </Dialog.Description>
+          </Dialog.Header>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+export function TestLongNameDialog() {
+  return (
+    <Dialog.Root defaultOpen>
+      <Dialog.Portal>
+        <Dialog.Backdrop />
+        <Dialog.Popup>
+          <Dialog.Header>
+            <Dialog.Title>Edit {LONG_NAME}</Dialog.Title>
+            <Dialog.Description>
+              Changes to {LONG_NAME} apply at once.
             </Dialog.Description>
           </Dialog.Header>
         </Dialog.Popup>

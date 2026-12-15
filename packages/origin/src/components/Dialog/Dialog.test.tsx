@@ -8,10 +8,32 @@ import {
   TestDialogFullBleed,
   TestDialogWithLeading,
   TestDialogWithLeadingAndCloseButton,
+  TestLongNameDialog,
   TestLongViewportDialog,
 } from "./Dialog.test-stories";
 
 test.describe("Dialog", () => {
+  test("wraps a long unbroken name in the title and description", async ({
+    mount,
+    page,
+  }) => {
+    await mount(<TestLongNameDialog />);
+
+    const popup = page.getByRole("dialog");
+    await expect(popup).toBeVisible();
+    const popupBox = await popup.boundingBox();
+    for (const text of [/^Edit /, /^Changes to /]) {
+      const element = popup.getByText(text);
+      const box = await element.boundingBox();
+      expect(box!.x + box!.width).toBeLessThanOrEqual(
+        popupBox!.x + popupBox!.width,
+      );
+      const overflows = await element.evaluate(
+        (node) => node.scrollWidth > node.clientWidth,
+      );
+      expect(overflows).toBe(false);
+    }
+  });
   test("paints and hits a viewport popup above its backdrop", async ({
     mount,
     page,

@@ -77,6 +77,8 @@
   padding: var(--spacing-2xl) var(--spacing-xl) var(--spacing-3xs);
   margin: 0;
   color: var(--text-primary);
+  // A name like FEATURE_FLAG_NAME is one long word. It must wrap, not overflow.
+  overflow-wrap: anywhere;
 }
 
 .description {
@@ -85,6 +87,7 @@
   padding: 0 var(--spacing-xl) var(--spacing-md);
   margin: 0;
   color: $dialog-description-color;
+  overflow-wrap: anywhere;
 }
 
 .actions {

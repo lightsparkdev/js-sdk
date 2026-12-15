@@ -168,12 +168,15 @@
   @include headline-sm;
   margin: 0;
   color: var(--text-primary);
+  // A name like FEATURE_FLAG_NAME is one long word. It must wrap, not overflow.
+  overflow-wrap: anywhere;
 }
 
 .description {
   @include body;
   margin: 0;
   color: $dialog-description-color;
+  overflow-wrap: anywhere;
 }
 
 .closeButton {
