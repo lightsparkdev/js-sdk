@@ -2,7 +2,7 @@
 MISE_NODE_COREPACK = true
 
 [tools]
-node = "20.19.6"
+node = "24.24.0"
 
 [tasks.deps]
 description = "Install all JS dependencies"
