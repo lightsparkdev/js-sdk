@@ -423,6 +423,8 @@ test.describe("DatePicker presets", () => {
     await expect(disabledText).toHaveCSS("overflow", "hidden");
     await expect(disabledText).toHaveCSS("text-overflow", "ellipsis");
 
+    // The popup takes focus after it opens; keys pressed before that land on the trigger.
+    await expect(page.getByRole("option", { name: "Custom" })).toBeFocused();
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowDown");
