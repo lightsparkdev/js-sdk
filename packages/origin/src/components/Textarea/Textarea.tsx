@@ -119,13 +119,11 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className={styles.root} data-disabled={disabled ? "" : undefined}>
         <BaseInput
-          // Cast needed: BaseInput types expect HTMLInputElement, but render={<textarea />}
-          // swaps the rendered element at runtime.
-          ref={mergedRef as unknown as React.Ref<HTMLInputElement>}
+          ref={mergedRef}
           render={<textarea />}
           className={clsx(styles.textarea, className)}
           disabled={disabled}
-          {...(other as Omit<BaseInput.Props, "className">)}
+          {...other}
         />
         {!disabled && (
           <div

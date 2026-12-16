@@ -21,12 +21,12 @@ function mergeRenderProps<T extends Record<string, unknown>>(
   props: T,
 ): T {
   const renderProps = render.props as Record<string, unknown>;
-  const merged = { ...renderProps, ...props } as T;
+  const merged = { ...renderProps, ...props };
 
   if (renderProps.className && props.className) {
     (merged as Record<string, unknown>).className = clsx(
-      props.className as string,
-      renderProps.className as string,
+      props.className,
+      renderProps.className,
     );
   }
 

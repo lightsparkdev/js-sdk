@@ -272,7 +272,7 @@ export function createUrlBackedFiltersHook(
           setPendingEmptyFilters(
             getPendingEmptyFilters(
               descriptorsNow,
-              nextStates as Record<string, FilterState>,
+              nextStates,
               appliedFilterIds,
               nextSignature,
             ),

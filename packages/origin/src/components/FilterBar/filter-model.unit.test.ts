@@ -192,7 +192,7 @@ describe("loadFilterStatesFromUrl", () => {
     );
 
     expect(states.type.isApplied).toBe(false);
-    expect((states.type as EnumFilterState).appliedValues).toEqual([]);
+    expect(states.type.appliedValues).toEqual([]);
   });
 
   it("drops unknown enum values while keeping valid ones", () => {
@@ -204,9 +204,7 @@ describe("loadFilterStatesFromUrl", () => {
     );
 
     expect(states.type.isApplied).toBe(true);
-    expect((states.type as EnumFilterState).appliedValues).toEqual([
-      "OUTGOING",
-    ]);
+    expect(states.type.appliedValues).toEqual(["OUTGOING"]);
   });
 
   it("hydrates only the first valid URL option for a non-multi enum", () => {
@@ -216,9 +214,7 @@ describe("loadFilterStatesFromUrl", () => {
       getDefaultFilterStates(DESCRIPTORS),
     );
 
-    expect((states.type as EnumFilterState).appliedValues).toEqual([
-      "INCOMING",
-    ]);
+    expect(states.type.appliedValues).toEqual(["INCOMING"]);
   });
 
   it("hydrates an array-valued exclusive option as one coherent selection", () => {
@@ -239,10 +235,7 @@ describe("loadFilterStatesFromUrl", () => {
       getDefaultFilterStates(descriptors),
     );
 
-    expect((states.status as EnumFilterState).appliedValues).toEqual([
-      "SETTLED",
-      "CONFIRMED",
-    ]);
+    expect(states.status.appliedValues).toEqual(["SETTLED", "CONFIRMED"]);
   });
 
   it("hydrates normalized string filters through the descriptor callback", () => {
@@ -279,7 +272,7 @@ describe("loadFilterStatesFromUrl", () => {
       getDefaultFilterStates(DESCRIPTORS),
     );
 
-    const createdAt = states.createdAt as DateFilterState;
+    const createdAt = states.createdAt;
     expect(createdAt.isApplied).toBe(true);
     expect(createdAt.start?.toISOString()).toBe("2026-06-01T00:00:00.000Z");
     expect(createdAt.end?.toISOString()).toBe("2026-06-30T00:00:00.000Z");
@@ -297,7 +290,7 @@ describe("loadFilterStatesFromUrl", () => {
       getDefaultFilterStates(DESCRIPTORS),
     );
 
-    const createdAt = states.createdAt as DateFilterState;
+    const createdAt = states.createdAt;
     expect(createdAt.start?.toISOString()).toBe("2026-06-01T09:00:00.000Z");
     expect(createdAt.end?.toISOString()).toBe("2026-06-30T17:00:00.000Z");
   });
@@ -314,7 +307,7 @@ describe("loadFilterStatesFromUrl", () => {
       getDefaultFilterStates(DESCRIPTORS),
     );
 
-    const createdAt = states.createdAt as DateFilterState;
+    const createdAt = states.createdAt;
     expect(createdAt.start?.toISOString()).toBe("2028-02-29T12:34:56.789Z");
     expect(createdAt.end?.toISOString()).toBe("2028-02-29T13:34:56.789Z");
   });
@@ -331,7 +324,7 @@ describe("loadFilterStatesFromUrl", () => {
       getDefaultFilterStates(DESCRIPTORS),
     );
 
-    const createdAt = states.createdAt as DateFilterState;
+    const createdAt = states.createdAt;
     expect(createdAt.start).toBeNull();
     expect(createdAt.end?.toISOString()).toBe("2026-03-03T00:00:00.000Z");
   });
@@ -348,7 +341,7 @@ describe("loadFilterStatesFromUrl", () => {
       getDefaultFilterStates(DESCRIPTORS),
     );
 
-    const createdAt = states.createdAt as DateFilterState;
+    const createdAt = states.createdAt;
     expect(createdAt.start).toBeNull();
     expect(createdAt.end).toBeNull();
   });
@@ -362,7 +355,7 @@ describe("loadFilterStatesFromUrl", () => {
       getDefaultFilterStates(DESCRIPTORS),
     );
 
-    const createdAt = states.createdAt as DateFilterState;
+    const createdAt = states.createdAt;
     expect(createdAt.start?.toISOString()).toBe("2026-06-01T00:00:00.000Z");
     expect(createdAt.end).toBeNull();
   });
@@ -379,7 +372,7 @@ describe("loadFilterStatesFromUrl", () => {
       getDefaultFilterStates(DESCRIPTORS),
     );
 
-    const createdAt = states.createdAt as DateFilterState;
+    const createdAt = states.createdAt;
     expect(createdAt.isApplied).toBe(true);
     expect(createdAt.start?.toISOString()).toBe("2026-06-01T00:00:00.000Z");
     expect(createdAt.end).toBeNull();
@@ -394,7 +387,7 @@ describe("loadFilterStatesFromUrl", () => {
       getDefaultFilterStates(DESCRIPTORS),
     );
 
-    const createdAt = states.createdAt as DateFilterState;
+    const createdAt = states.createdAt;
     expect(createdAt.isApplied).toBe(true);
     expect(createdAt.start).toBeNull();
     expect(createdAt.end).toBeNull();
@@ -413,9 +406,7 @@ describe("loadFilterStatesFromUrl", () => {
       current,
     );
 
-    expect((states.type as EnumFilterState).appliedValues).toEqual([
-      "INCOMING",
-    ]);
+    expect(states.type.appliedValues).toEqual(["INCOMING"]);
     expect(states.sendReason.isApplied).toBe(false);
   });
 
@@ -431,7 +422,7 @@ describe("loadFilterStatesFromUrl", () => {
       isApplied: true,
       value: null,
     });
-    const createdAt = states.createdAt as DateFilterState;
+    const createdAt = states.createdAt;
     expect(createdAt.isApplied).toBe(true);
     expect(createdAt.start).toBeNull();
     expect(createdAt.end).toBeNull();
@@ -646,7 +637,7 @@ describe("getAddedFilterState", () => {
   it("applies enum and string filters empty and date filters as an open range", () => {
     const enumState = getAddedFilterState(getDescriptor("type"));
     expect(enumState.isApplied).toBe(true);
-    expect((enumState as EnumFilterState).appliedValues).toEqual([]);
+    expect(enumState.appliedValues).toEqual([]);
 
     const stringState = getAddedFilterState(getDescriptor("sendReason"));
     expect(stringState.isApplied).toBe(true);

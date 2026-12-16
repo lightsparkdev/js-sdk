@@ -115,7 +115,7 @@ function RenderTrigger({
   } as React.ComponentPropsWithRef<"button">;
   return useRender({
     render,
-    ref: forwardedRef as React.Ref<HTMLButtonElement>,
+    ref: forwardedRef,
     state,
     props: mergeProps<"button">(
       internalProps,
@@ -149,7 +149,7 @@ export const LoadMoreTrigger = React.forwardRef<
       <RenderTrigger
         render={render}
         state={{ hasMore, loading, disabled: isDisabled }}
-        forwardedProps={rest as Record<string, unknown>}
+        forwardedProps={rest}
         onClick={handleClick}
         isDisabled={isDisabled}
         loading={loading}
@@ -294,7 +294,7 @@ export const LoadMoreSentinel = React.forwardRef<
         render={render}
         state={{ hasMore, loading }}
         baseProps={baseProps}
-        forwardedProps={rest as Record<string, unknown>}
+        forwardedProps={rest}
         setRef={setRef}
       />
     );
@@ -411,7 +411,7 @@ function RenderStatus({
 }: RenderStatusProps) {
   return useRender({
     render,
-    ref: forwardedRef as React.Ref<HTMLDivElement>,
+    ref: forwardedRef,
     state,
     props: mergeProps<"div">(
       baseProps as React.ComponentPropsWithRef<"div">,

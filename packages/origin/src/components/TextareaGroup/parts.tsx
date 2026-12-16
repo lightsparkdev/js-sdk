@@ -113,16 +113,13 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
 
     return (
       <BaseInput
-        // Cast needed: BaseInput types expect HTMLInputElement, but render={<textarea />}
-        // swaps the rendered element at runtime.
-        ref={ref as unknown as React.Ref<HTMLInputElement>}
+        ref={ref}
         render={<textarea />}
         className={clsx(styles.textarea, className)}
         disabled={isDisabled}
         aria-invalid={invalid || undefined}
         data-textarea-group-textarea=""
-        // Cast: props include textarea-specific attrs not in BaseInput's input-typed interface
-        {...(props as Omit<BaseInput.Props, "className">)}
+        {...props}
       />
     );
   },

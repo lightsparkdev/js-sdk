@@ -26,7 +26,7 @@ export const Shortcut = React.forwardRef<HTMLElement, ShortcutProps>(
     if (keys.length === 1) {
       return (
         <kbd
-          ref={forwardedRef as React.Ref<HTMLElement>}
+          ref={forwardedRef}
           className={clsx(styles.key, className)}
           {...elementProps}
         >
@@ -37,7 +37,7 @@ export const Shortcut = React.forwardRef<HTMLElement, ShortcutProps>(
 
     return (
       <span
-        ref={forwardedRef as React.Ref<HTMLElement>}
+        ref={forwardedRef}
         role="group"
         className={clsx(styles.root, className)}
         {...elementProps}

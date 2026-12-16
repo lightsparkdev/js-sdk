@@ -448,7 +448,7 @@ export function resolveAppliedFilterIds<
     }
   }
 
-  return resolved as FilterId<TDescriptors>[];
+  return resolved;
 }
 
 function getDateFilterStateValue(
