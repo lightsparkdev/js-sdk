@@ -966,7 +966,7 @@ const hardcoreBaseTheme: BaseTheme = {
   }),
   buttons: hardcoreButtons,
   badge: {
-    bg: "c15Neutral" as ThemeOrColorKey,
+    bg: "c15Neutral",
   },
 };
 

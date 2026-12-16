@@ -121,7 +121,7 @@ export const DateWidget = ({
           onChange={handleOnChange}
           onCalendarOpen={handleCalendarOpen}
           onCalendarClose={handleCalendarClose}
-          value={dates as Date}
+          value={dates}
           minDate={MIN_DATE}
         />
       );
@@ -134,7 +134,7 @@ export const DateWidget = ({
             onChange={handleOnChange}
             onCalendarOpen={handleCalendarOpen}
             onCalendarClose={handleCalendarClose}
-            value={dates as Date}
+            value={dates}
             minDate={MIN_DATE}
           />
         );
@@ -144,7 +144,7 @@ export const DateWidget = ({
             onChange={handleOnChange}
             onCalendarOpen={handleCalendarOpen}
             onCalendarClose={handleCalendarClose}
-            value={dates as Date}
+            value={dates}
             disableClock
             minDate={MIN_DATE}
           />

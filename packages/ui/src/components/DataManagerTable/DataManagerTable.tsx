@@ -1394,7 +1394,7 @@ export function DataManagerTable<
                 <PillFilter
                   key={filter.label}
                   filter={filter}
-                  state={filterStates[filter.accessorKey] as EnumFilterState}
+                  state={filterStates[filter.accessorKey]}
                   onDelete={() => {
                     const newStates = updateFilterStates((currentStates) => ({
                       ...currentStates,
@@ -1916,12 +1916,12 @@ function getPillDropdownItems<
           beginFilterState(filter, {
             ...getDefaultFilterState<T>(filter),
             isApplied: true,
-          } as FilterState);
+          });
         } else if (filter.type === FilterType.CURRENCY) {
           beginFilterState(filter, {
             ...getDefaultFilterState<T>(filter),
             isApplied: true,
-          } as FilterState);
+          });
         } else if (filter.type === FilterType.DATE) {
           beginFilterState(filter, {
             ...getDefaultFilterState<T>(filter),
@@ -1934,7 +1934,7 @@ function getPillDropdownItems<
           beginFilterState(filter, {
             ...getDefaultFilterState<T>(filter),
             isApplied: true,
-          } as FilterState);
+          });
         }
       },
       subDropdown:

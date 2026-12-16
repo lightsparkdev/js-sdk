@@ -339,7 +339,7 @@ export default function useFields<
             return {
               ...acc,
               [key]: formatValue(key, val),
-            } as Partial<T>;
+            };
           },
           {} as Partial<T>,
         );

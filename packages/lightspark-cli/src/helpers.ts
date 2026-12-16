@@ -79,7 +79,7 @@ export const selectNodeId = async (
     message: "Select a node to use:",
     choices: nodeInfos.map(({ id, bitcoinNetwork }) => ({
       name: `${id} (${bitcoinNetwork})`,
-      value: { id, bitcoinNetwork } as NodeInfo,
+      value: { id, bitcoinNetwork },
     })),
   });
 

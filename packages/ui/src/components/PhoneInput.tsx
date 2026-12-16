@@ -66,7 +66,7 @@ export function PhoneInput({
   error: errorProp,
   pxPerChar = 6,
   defaultCountryCode = "US",
-  borderRadius = 8 as TextInputBorderRadius,
+  borderRadius = 8,
 }: PhoneInputProps) {
   /* countryCode only controls the country used for parsing phone number input. User may
      still enter or paste the country phone code */

@@ -74,9 +74,6 @@ export function useResizeObserver<K extends keyof ResizeProperties>(
   return {
     ref,
     rect: selectedProperties,
-  } as {
-    ref: typeof ref;
-    rect: RectType;
   };
 }
 
