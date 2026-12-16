@@ -65,10 +65,14 @@
       "cache": false
     },
     "lint": {
-      "dependsOn": ["^build", "gql-codegen"]
+      "dependsOn": ["^build", "gql-codegen"],
+      /* Package Oxlint configs extend the shared presets in oxlint/, which
+         sit outside every workspace. */
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/oxlint/*.json"]
     },
     "lint:fix": {
-      "dependsOn": ["^build", "gql-codegen"]
+      "dependsOn": ["^build", "gql-codegen"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/oxlint/*.json"]
     },
     "lint:watch": {
       "cache": false,
