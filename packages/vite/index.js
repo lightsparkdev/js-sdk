@@ -91,6 +91,7 @@ export const buildConfig = ({
   proxyTarget = "http://127.0.0.1:5000",
   preview = {},
   reactExclude,
+  disableEmotionSourceMaps = false,
 }) => {
   /* Remote proxy support: when VITE_PROXY_TARGET points to a deployed environment
      (e.g. dev.dev.sparkinfra.net), the ALB requires session cookies to pass through.
@@ -141,8 +142,8 @@ export const buildConfig = ({
     const cookieSource = proxyCookieFile
       ? `cookies from ${proxyCookieFile}`
       : inlineProxyCookies
-      ? "cookies from VITE_PROXY_COOKIES env"
-      : "no cookies configured";
+        ? "cookies from VITE_PROXY_COOKIES env"
+        : "no cookies configured";
     console.log(`[vite] Remote proxy to ${proxyTarget} (${cookieSource})`);
   }
 
@@ -527,7 +528,11 @@ export const buildConfig = ({
         ...(reactExclude ? { exclude: reactExclude } : {}),
         jsxImportSource: "@emotion/react",
         babel: {
-          plugins: ["@emotion/babel-plugin"],
+          plugins: [
+            disableEmotionSourceMaps
+              ? ["@emotion/babel-plugin", { sourceMap: false }]
+              : "@emotion/babel-plugin",
+          ],
         },
       }),
       /* vite-plugin-svgr v4 changed the default include to "**\/*.svg?react".

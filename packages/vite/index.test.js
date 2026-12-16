@@ -155,6 +155,36 @@ function upgradeToHmr(port, requestPath, host, headers = {}) {
   });
 }
 
+test("Emotion inline maps can be disabled without losing development labels", async (t) => {
+  const root = await fs.mkdtemp(path.join(import.meta.dirname, "emotion-"));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  await fs.writeFile(
+    path.join(root, "example.tsx"),
+    'import styled from "@emotion/styled"; export const Example = styled.div({ color: "red" });',
+  );
+
+  for (const options of [{}, { disableEmotionSourceMaps: true }]) {
+    const server = await createServer({
+      ...buildConfig({ dirname: root, ...options }),
+      root,
+      cacheDir: path.join(root, ".vite"),
+      configFile: false,
+      server: { middlewareMode: true, hmr: false, watch: null },
+      optimizeDeps: { noDiscovery: true },
+    });
+    try {
+      const { code } = await server.transformRequest("/example.tsx");
+      assert.match(code, /label:\s*"Example"/);
+      assert.equal(
+        code.includes("sourceMappingURL=data:application/json"),
+        !options.disableEmotionSourceMaps,
+      );
+    } finally {
+      await server.close();
+    }
+  }
+});
+
 test("keeps Vite's default host protection outside Bolt", async (t) => {
   restoreEnvAfter(t, "BOLT_ZEUS_BASE_URL");
   delete process.env.BOLT_ZEUS_BASE_URL;
