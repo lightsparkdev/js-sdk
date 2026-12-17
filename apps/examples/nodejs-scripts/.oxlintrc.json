@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../node_modules/oxlint/configuration_schema.json",
+  "extends": ["../../../oxlint/base.json"],
+  "ignorePatterns": [
+    "build/*",
+    "dist/*",
+    "docs/*",
+    "examples/*",
+    "node_modules/*",
+    "**/.*"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.cjs"],
+      "rules": {
+        "typescript/no-require-imports": "off"
+      }
+    }
+  ]
+}
