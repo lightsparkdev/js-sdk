@@ -1,0 +1,27 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "extends": ["../../oxlint/react-lib.json"],
+  "ignorePatterns": [
+    "build/*",
+    "dist/*",
+    "docs/*",
+    "examples/*",
+    "node_modules/*",
+    "**/.*",
+    ".next/",
+    "playwright-report/",
+    "test-results/",
+    ".cache/",
+    "tools/",
+    "scripts/",
+    "playwright/",
+    "storybook-static/",
+    "**/*.test.tsx",
+    "**/*.test.ts",
+    "**/*.unit.test.tsx",
+    "**/*.unit.test.ts",
+    "**/*.test-stories.tsx",
+    "**/*.stories.tsx",
+    "src/app/"
+  ]
+}

@@ -201,12 +201,11 @@ export const Grid = React.forwardRef<HTMLTableElement, DatePickerGridProps>(
     const { className, renderDay, ...elementProps } = props;
     const context = useDatePickerContext();
 
-    const gridRef = React.useRef<HTMLTableElement>(null);
+    const gridRef = React.useRef<HTMLTableElement | null>(null);
     const restoreGridFocus = React.useRef(false);
     const mergedRef = React.useCallback(
       (node: HTMLTableElement | null) => {
-        (gridRef as React.MutableRefObject<HTMLTableElement | null>).current =
-          node;
+        gridRef.current = node;
         if (typeof forwardedRef === "function") forwardedRef(node);
         else if (forwardedRef) forwardedRef.current = node;
       },

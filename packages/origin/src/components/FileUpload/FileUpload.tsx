@@ -156,6 +156,8 @@ export const FileUpload = React.forwardRef<HTMLButtonElement, FileUploadProps>(
               data-disabled={disabled ? "" : undefined}
             >
               <button
+                // Apps compiled with exactOptionalPropertyTypes need this cast.
+                // oxlint-disable-next-line typescript/no-unnecessary-type-assertion
                 {...(mergeProps<"button">(
                   controlProps as React.ComponentPropsWithRef<"button">,
                   {

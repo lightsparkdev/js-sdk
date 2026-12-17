@@ -207,6 +207,8 @@ function assignRef<T>(ref: React.Ref<T> | undefined, value: T | null) {
     return;
   }
 
+  // React 18 types make RefObject.current read-only, and origin supports React 18 consumers.
+  // oxlint-disable-next-line typescript/no-unnecessary-type-assertion
   (ref as React.MutableRefObject<T | null>).current = value;
 }
 

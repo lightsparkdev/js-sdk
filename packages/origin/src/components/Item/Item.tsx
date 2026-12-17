@@ -74,7 +74,7 @@ export const Item = React.forwardRef<HTMLDivElement, ItemProps>(
 
     const renderTag =
       typeof render?.type === "string" ? render.type : undefined;
-    const renderProps = render?.props as Record<string, unknown> | undefined;
+    const renderProps = render?.props as RoutedRenderProps | undefined;
     const isRoutedRender =
       renderTag === undefined &&
       (renderProps?.to != null ||
@@ -82,7 +82,7 @@ export const Item = React.forwardRef<HTMLDivElement, ItemProps>(
         renderProps?.externalLink != null);
     const routedRenderRef =
       Number.parseInt(React.version, 10) >= 19
-        ? (renderProps as RoutedRenderProps | undefined)?.ref
+        ? renderProps?.ref
         : (render as RoutedRenderElement | undefined)?.ref;
     const inertRouteRenderProps = { ...renderProps };
     for (const prop of [
