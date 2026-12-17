@@ -56,6 +56,15 @@ function gridServerOrigin(): string {
 // proxy target at startup; the guard below compares the live config against it.
 const STARTUP_GRID_TARGET = gridServerOrigin();
 
+// GRID_SERVER may carry userinfo or a query; the browser only needs the origin.
+const PUBLIC_GRID_TARGET = (() => {
+  try {
+    return new URL(STARTUP_GRID_TARGET).origin;
+  } catch {
+    return "unparseable GRID_SERVER";
+  }
+})();
+
 // Refuse to proxy when the configured target no longer matches the one the proxy
 // was started with. Without this a settings save pointing at dev or prod would be
 // silently served by the previous environment — the requests would look like they
@@ -116,7 +125,10 @@ function harnessCredsPlugin(): Plugin {
             try {
               const patch = (await readJsonBody(req)) as HarnessCreds;
               const { status, body } = await applyCredsPatch(patch, credsStore);
-              sendJson(status, body);
+              sendJson(status, {
+                ...(body as object),
+                proxy_target: PUBLIC_GRID_TARGET,
+              });
             } catch (err) {
               sendJson(400, { error: (err as Error).message });
             }
@@ -124,7 +136,10 @@ function harnessCredsPlugin(): Plugin {
           return;
         }
 
-        sendJson(200, publicCreds(credsStore.read()));
+        sendJson(200, {
+          ...publicCreds(credsStore.read()),
+          proxy_target: PUBLIC_GRID_TARGET,
+        });
       });
     },
   };

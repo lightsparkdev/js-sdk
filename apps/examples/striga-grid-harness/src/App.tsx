@@ -49,6 +49,7 @@ import { normalizeOtpCode, OtpCodeField } from "./sca/otpCode";
 import { PerTxAuthorizePanel } from "./sca/PerTxAuthorizePanel";
 import { ScaSection } from "./sca/ScaSection";
 import { CopyableId, EnumSelect } from "./sca/ui";
+import { isProdUrl, ProdBanner, useProdConfirm } from "./ProdGuard";
 import { SettingsPanel } from "./SettingsPanel";
 
 interface AccountRow {
@@ -114,6 +115,13 @@ export function App() {
   const [poll, setPoll] = useState(false);
 
   const [log, setLog] = useState<LogEntry[]>([]);
+
+  // Requests go to the proxy target; base_url only stands in until it loads.
+  const destination = creds.proxy_target ?? creds.base_url;
+  const prodTarget = isProdUrl(destination) ? destination : undefined;
+  const { guard: guardProd, dialog: prodConfirmDialog } = useProdConfirm(
+    prodTarget !== undefined || !creds.proxy_target,
+  );
 
   const appendLog = useCallback((entry: LogEntry) => {
     setLog((prev) => [entry, ...prev]);
@@ -386,7 +394,13 @@ export function App() {
         </Meta>
       </TopBar>
 
-      <PageNav active={page} onSelect={setPage} />
+      {prodTarget && <ProdBanner target={prodTarget} />}
+
+      <PageNav
+        active={page}
+        onSelect={setPage}
+        prod={prodTarget !== undefined}
+      />
 
       {credsError && (
         <Alert
@@ -590,7 +604,16 @@ export function App() {
                   <Button
                     variant="secondary"
                     disabled={!quoteId}
-                    onClick={() => void executeQuote()}
+                    onClick={() =>
+                      guardProd({
+                        title: "Execute quote in production?",
+                        target:
+                          prodTarget ?? "unknown: harness config did not load",
+                        request: `POST ${gridPath(`/quotes/${quoteId}/execute`)}`,
+                        detail: JSON.stringify({ scaFactor }, null, 2),
+                        run: executeQuote,
+                      })
+                    }
                   >
                     Execute quote
                   </Button>
@@ -639,7 +662,18 @@ export function App() {
                   />
                 </Field.Root>
                 <ButtonRow>
-                  <Button onClick={() => void transferOut()}>
+                  <Button
+                    onClick={() =>
+                      guardProd({
+                        title: "Transfer out in production?",
+                        target:
+                          prodTarget ?? "unknown: harness config did not load",
+                        request: `POST ${gridPath("/transfer-out")}`,
+                        detail: transferBody,
+                        run: transferOut,
+                      })
+                    }
+                  >
                     Transfer out
                   </Button>
                 </ButtonRow>
@@ -837,6 +871,7 @@ export function App() {
           </Sticky>
         </Col>
       </Layout>
+      {prodConfirmDialog}
     </Page>
   );
 }
@@ -896,12 +931,14 @@ const PAGES: ReadonlyArray<{ id: PageId; label: string }> = [
 function PageNav({
   active,
   onSelect,
+  prod,
 }: {
   active: PageId;
   onSelect: (page: PageId) => void;
+  prod: boolean;
 }) {
   return (
-    <PageBar aria-label="Pages">
+    <PageBar aria-label="Pages" prod={prod}>
       {PAGES.map((p) => (
         <PageTab
           key={p.id}
@@ -1301,7 +1338,7 @@ const Sticky = styled.div`
   gap: var(--spacing-md, 16px);
 `;
 
-const PageBar = styled.nav`
+const PageBar = styled.nav<{ prod: boolean }>`
   position: sticky;
   top: 0;
   z-index: 10;
@@ -1310,7 +1347,10 @@ const PageBar = styled.nav`
   gap: var(--spacing-3xs, 4px);
   padding: var(--spacing-2xs, 6px) var(--spacing-sm, 12px);
   background: var(--surface-primary, #fff);
-  border: var(--stroke-xs, 1px) solid var(--border-primary, #e0e0e0);
+  border: ${({ prod }) =>
+    prod
+      ? "2px solid var(--surface-critical, #d92d20)"
+      : "var(--stroke-xs, 1px) solid var(--border-primary, #e0e0e0)"};
   border-radius: var(--corner-radius-lg, 12px);
 `;
 

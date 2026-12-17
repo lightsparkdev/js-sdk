@@ -25,3 +25,17 @@ the browser. To use an existing credentials file, set
 Use a platform configured for the Striga capabilities you want to exercise.
 API credentials and any customer identifiers must belong to the selected
 environment.
+
+## Cross-border payouts
+
+The **Accounts** page has external-account templates for MXN (CLABE, paid out
+through Bitso), BRL (PIX, through Tazapay) and NGN (bank account, through Yellow
+Card). Account details are placeholders: replace every `<...>` value before
+creating the account. An NGN `bankName` must be one of the names
+`GET /discoveries?country=NG&currency=NGN` returns.
+
+## Production
+
+When the base URL points at production, the harness shows a red banner, and
+quote execute and transfer-out open a confirmation dialog that names the target
+and the request before anything is sent.

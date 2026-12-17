@@ -11,6 +11,9 @@ export interface HarnessCreds {
   // Set by the dev server so the UI can show whether a token is configured
   // without the secret itself ever reaching the browser.
   has_credentials?: boolean;
+  // The origin the dev server proxies /grid to, which GRID_SERVER can set
+  // apart from base_url.
+  proxy_target?: string;
   error?: string;
 }
 
