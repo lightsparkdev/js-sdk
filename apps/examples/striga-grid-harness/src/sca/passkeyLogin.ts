@@ -35,7 +35,7 @@ export function bytesToB64Url(bytes: Uint8Array): string {
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-export function b64UrlToBytes(value: string): Uint8Array {
+export function b64UrlToBytes(value: string) {
   const b64 = value.replace(/-/g, "+").replace(/_/g, "/");
   const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
   const bin = atob(padded);
