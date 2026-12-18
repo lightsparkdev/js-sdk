@@ -26,6 +26,29 @@ argument, such as `vi.hoisted(() => ({ data: undefined as unknown }))`
 ESLint still runs typescript-eslint's version of the rule. Turn it back on in
 Oxlint before removing it from ESLint.
 
+These ESLint rules have no Oxlint counterpart and aren't needed:
+
+- TypeScript and module parsing reject what `no-dupe-args`, `no-new-symbol`,
+  `no-octal` and `no-octal-escape` report. Oxlint's `no-with` covers the
+  `WithStatement` ban in `no-restricted-syntax`.
+- `strict` is set to `never`, so it only bans `"use strict"`, which does
+  nothing in ES modules.
+- Prettier formats what `dot-location`, `new-parens`,
+  `no-whitespace-before-property` and `rest-spread-spacing` check. It also
+  adds the parentheses `no-mixed-operators` asks for, except in
+  `a in b instanceof C`, which TypeScript rejects, and in comparisons like
+  `a < b == flag`, which nothing checks once ESLint is gone.
+- Oxlint's `no-unused-vars` counts JSX names as used, which is all
+  `react/jsx-uses-react` and `react/jsx-uses-vars` do.
+- `react/no-typos` and `react/forbid-foreign-prop-types` check class
+  component statics and `propTypes`, which typed components don't use.
+
+`comment-length` is dropped. The `storybook/*` rules stay in ESLint because
+Oxlint has no Storybook plugin.
+
+`no-useless-assignment` and `react/require-render-return` are in Oxlint's
+nursery category, so check what they newly report when upgrading Oxlint.
+
 The ESLint react-lib config skips its React block for `tests/` folders.
 `react-lib.json` applies the React rules there too, for more coverage. Its
 tests override sets the core rules back to error, where the React block had
