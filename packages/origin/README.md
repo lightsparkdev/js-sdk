@@ -85,7 +85,7 @@ Run from `js/` with `yarn workspace @lightsparkdev/origin <script>` (or `yarn <s
 | `yarn test:ct` | Playwright component tests (`*.test.tsx`) |
 | `yarn test:unit` | Vitest unit tests |
 | `yarn test:all` | Run both unit and component test suites |
-| `yarn lint` | Run ESLint and Stylelint (`src/**/*.scss`, bans `!important`) |
+| `yarn lint` | Run Oxlint and Stylelint (`src/**/*.scss`, bans `!important`) |
 | `yarn types` | Run TypeScript type checks |
 
 ## Using as a Package
