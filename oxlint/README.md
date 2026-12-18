@@ -26,6 +26,11 @@ argument, such as `vi.hoisted(() => ({ data: undefined as unknown }))`
 ESLint still runs typescript-eslint's version of the rule. Turn it back on in
 Oxlint before removing it from ESLint.
 
+lightspark-sdk turns the same rule off for the generated `src/objects`. The
+generator's `} as Name;` casts hit the same bug, and since the package no
+longer runs ESLint, nothing checks those casts. Turn the rule back on once
+tsgolint fixes #1569.
+
 These ESLint rules have no Oxlint counterpart and aren't needed:
 
 - TypeScript and module parsing reject what `no-dupe-args`, `no-new-symbol`,
