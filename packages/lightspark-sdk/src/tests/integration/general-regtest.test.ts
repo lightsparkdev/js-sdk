@@ -575,7 +575,7 @@ describe(p1SuiteName, () => {
         1000,
         metadata,
         undefined,
-        Buffer.from("key"),
+        new TextEncoder().encode("key"),
         "$bob@vasp2.com",
       );
       expect(umaInvoice?.status).toEqual(PaymentRequestStatus.OPEN);

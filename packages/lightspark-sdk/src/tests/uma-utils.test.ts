@@ -21,7 +21,7 @@ describe("UmaUtils", () => {
   test(
     "Should return same uma identifier hash for same month",
     async () => {
-      const privKeyBytes = Buffer.from("xyz");
+      const privKeyBytes = new TextEncoder().encode("xyz");
       (lightsparkClient.getUtcDateTime as jest.Mock).mockReturnValue(
         new Date(Date.UTC(2021, 0, 1, 0, 0, 0)),
       );
@@ -43,7 +43,7 @@ describe("UmaUtils", () => {
   test(
     "Should return different uma identifier hash for different months",
     async () => {
-      const privKeyBytes = Buffer.from("xyz");
+      const privKeyBytes = new TextEncoder().encode("xyz");
       (lightsparkClient.getUtcDateTime as jest.Mock).mockReturnValue(
         new Date(Date.UTC(2021, 0, 1, 0, 0, 0)),
       );

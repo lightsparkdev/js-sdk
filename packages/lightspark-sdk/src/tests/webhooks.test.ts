@@ -10,7 +10,7 @@ describe("Webhooks", () => {
     const webhookSecret = "3gZ5oQQUASYmqQNuEk0KambNMVkOADDItIJjzUlAWjX";
 
     const webhook = await verifyAndParseWebhook(
-      Buffer.from(data),
+      new TextEncoder().encode(data),
       hexDigest,
       webhookSecret,
     );
@@ -39,7 +39,11 @@ describe("Webhooks", () => {
 
     expect.assertions(1);
     await expect(
-      verifyAndParseWebhook(Buffer.from(data), digest, webhookSecret),
+      verifyAndParseWebhook(
+        new TextEncoder().encode(data),
+        digest,
+        webhookSecret,
+      ),
     ).rejects.toThrow("Webhook message hash does not match signature");
   });
 
