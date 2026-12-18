@@ -228,12 +228,8 @@ describe("mapCurrencyAmount", () => {
 
   it("should have a type error when extra fields are provided as CurrencyAmountArg", () => {
     mapCurrencyAmount(
-      {
-        original_value: 147,
-        original_unit: CurrencyUnit.SATOSHI,
-        /* @ts-expect-error `value` cannot be provided with `original_value` */
-        value: 100_000_000,
-      },
+      // @ts-expect-error `value` cannot be provided with `original_value`
+      { original_value: 147, original_unit: CurrencyUnit.SATOSHI, value: 1 },
       25_000_00,
     );
   });

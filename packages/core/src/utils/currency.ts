@@ -875,6 +875,10 @@ export type CurrencyAmountObj = {
   original_value?: number;
   /* assume satoshi if not provided */
   original_unit?: CurrencyUnitType;
+  /* value and unit belong to DeprecatedCurrencyAmountObj; TypeScript 5.9+ no
+   * longer rejects them as excess properties on this union without these. */
+  value?: never;
+  unit?: never;
   __typename?: "CurrencyAmount";
 };
 
@@ -887,6 +891,9 @@ export type CurrencyAmountPreferenceObj = {
   preferred_currency_unit: CurrencyUnitType;
   /* Technically the generated graphql schema has value as `any` but it's always a number: */
   preferred_currency_value_approx: number;
+  /* Same reason as CurrencyAmountObj. */
+  value?: never;
+  unit?: never;
   __typename?: "CurrencyAmount";
 };
 
