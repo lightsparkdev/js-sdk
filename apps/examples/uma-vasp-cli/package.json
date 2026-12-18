@@ -28,12 +28,10 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@lightsparkdev/eslint-config": "*",
     "@lightsparkdev/tsconfig": "0.0.1",
     "@types/chalk": "^2.2.0",
     "@types/node": "^20.2.5",
     "bun": "1.4.4",
-    "eslint": "^10.0.0",
     "nodemon": "^3.1.14",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",

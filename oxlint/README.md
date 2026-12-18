@@ -1,9 +1,10 @@
 # Oxlint presets
 
-Shared Oxlint configs that mirror `@lightsparkdev/eslint-config`. A package
-opts in with an `.oxlintrc.json` that extends the matching preset:
+Shared Oxlint configs for every JS package. A package opts in with an
+`.oxlintrc.json` that extends the matching preset. The presets started as
+ports of `@lightsparkdev/eslint-config`:
 
-| Preset           | Mirrors ESLint config                    |
+| Preset           | Ported from ESLint config                |
 | ---------------- | ---------------------------------------- |
 | `base.json`      | `@lightsparkdev/eslint-config/base`      |
 | `react-lib.json` | `@lightsparkdev/eslint-config/react-lib` |
@@ -45,8 +46,10 @@ These ESLint rules have no Oxlint counterpart and aren't needed:
 - `react/no-typos` and `react/forbid-foreign-prop-types` check class
   component statics and `propTypes`, which typed components don't use.
 
-`comment-length` is dropped. The `storybook/*` rules stay in ESLint because
-Oxlint has no Storybook plugin.
+`comment-length` is dropped. ESLint still runs in two places. storybook runs
+the `storybook/*` rules there because Oxlint has no Storybook plugin. The docs
+apps lint Markdown and MDX there because Oxlint can't parse them. Neither
+needs type information.
 
 `no-useless-assignment` and `react/require-render-return` are in Oxlint's
 nursery category, so check what they newly report when upgrading Oxlint.

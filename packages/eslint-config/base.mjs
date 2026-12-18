@@ -2,16 +2,6 @@ import path from "node:path";
 import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
-import commentLength from "eslint-plugin-comment-length";
-
-const commentOptions = {
-  mode: "overflow-only",
-  maxLength: 100,
-  ignoreUrls: true,
-  // Disable code detection in comments to avoid parser resolution issues under ESLint 9
-  ignoreCommentsWithCode: false,
-  tabSize: 2,
-};
 
 const typeCheckedConfigs = tseslint.configs.recommendedTypeChecked.map((c) => {
   const { plugins: _removeDupPlugins, ...rest } = c;
@@ -67,9 +57,6 @@ export default [
   },
   // Rule customizations
   {
-    plugins: {
-      "comment-length": commentLength,
-    },
     rules: {
       // tseslint only turns these off for .ts/.tsx files; disable globally
       // so JS/CJS files don't get false positives from eslint:recommended
@@ -109,11 +96,6 @@ export default [
         { allowInterfaces: "with-single-extends" },
       ],
       "no-extra-boolean-cast": "off",
-      "comment-length/limit-single-line-comments": ["error", commentOptions],
-      "comment-length/limit-multi-line-comments": [
-        "error",
-        { tags: ["css"], ...commentOptions },
-      ],
     },
   },
 ];
