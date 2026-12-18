@@ -16,7 +16,11 @@ export async function createSha256Hash(
   if (isBrowser) {
     const source =
       typeof data === "string" ? new TextEncoder().encode(data) : data;
-    const buffer = await window.crypto.subtle.digest("SHA-256", source);
+    // Callers never pass shared memory, which Web Crypto rejects.
+    const buffer = await window.crypto.subtle.digest(
+      "SHA-256",
+      source as BufferSource,
+    );
     const arr = new Uint8Array(buffer);
     if (asHex) {
       return bytesToHex(arr);

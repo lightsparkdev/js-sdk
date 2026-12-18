@@ -126,6 +126,35 @@ describe("Requester", () => {
       expect(fetchImpl).toHaveBeenCalled();
     });
 
+    it("sends a body over 1 KiB as deflate that inflates to exactly the payload", async () => {
+      const requester = new Requester(
+        nodeKeyCache,
+        schemaEndpoint,
+        sdkUserAgent,
+        authProvider,
+        baseUrl,
+        cryptoImpl,
+        signingKey,
+        fetchImpl,
+      );
+      const variables = { padding: "x".repeat(2048) };
+      await requester.makeRawRequest("query TestQuery { foo }", variables);
+
+      const [, init] = jest.mocked(fetchImpl).mock.calls[0];
+      expect(init?.headers).toMatchObject({ "Content-Encoding": "deflate" });
+      // DecompressionStream, unlike zlib's inflate, rejects bytes after the end of the stream.
+      const inflated = await new Response(
+        new Blob([init?.body as BlobPart])
+          .stream()
+          .pipeThrough(new DecompressionStream("deflate")),
+      ).text();
+      expect(JSON.parse(inflated)).toEqual({
+        query: "query TestQuery { foo }",
+        variables,
+        operationName: "TestQuery",
+      });
+    });
+
     it("throws on invalid query", async () => {
       const requester = new Requester(
         nodeKeyCache,

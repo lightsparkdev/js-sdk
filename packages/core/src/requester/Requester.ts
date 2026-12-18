@@ -267,7 +267,7 @@ class Requester {
     queryPayload: BodyData,
     headers: { [key: string]: string },
     signingNodeId: string | undefined,
-  ): Promise<Uint8Array> {
+  ) {
     if (!signingNodeId) {
       return new TextEncoder().encode(JSON.stringify(queryPayload));
     }
@@ -307,15 +307,15 @@ class Requester {
   }
 }
 
-async function compress(data: Uint8Array): Promise<Uint8Array> {
+async function compress(data: BufferSource) {
   const stream = new Blob([data]).stream();
   const compressedStream = stream.pipeThrough(new CompressionStream("deflate"));
   const reader = compressedStream.getReader();
   const chunks = [];
-  let done, value;
-  while (!done) {
-    ({ done, value } = await reader.read()); // eslint-disable-line @typescript-eslint/no-unsafe-assignment
-    chunks.push(value);
+  let result = await reader.read();
+  while (!result.done) {
+    chunks.push(result.value);
+    result = await reader.read();
   }
   const blob = new Blob(chunks);
   return new Uint8Array(await blob.arrayBuffer());

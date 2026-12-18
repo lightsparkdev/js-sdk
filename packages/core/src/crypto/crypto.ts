@@ -67,7 +67,8 @@ const getCrypto = () => {
   return cryptoImplPromise;
 };
 
-const getRandomValues32 = async (arr: Uint32Array): Promise<Uint32Array> => {
+const getRandomValues32 = async (length: number) => {
+  const arr = new Uint32Array(length);
   if (typeof crypto !== "undefined") {
     return crypto.getRandomValues(arr);
   } else {
@@ -78,7 +79,7 @@ const getRandomValues32 = async (arr: Uint32Array): Promise<Uint32Array> => {
 
 const deriveKey = async (
   password: string,
-  salt: ArrayBuffer,
+  salt: BufferSource,
   iterations: number,
   algorithm: string,
   bit_len: number,
@@ -227,7 +228,7 @@ const serializeSigningKey = async (
 };
 
 const getNonce = async () => {
-  const nonceSt = await getRandomValues32(new Uint32Array(2));
+  const nonceSt = await getRandomValues32(2);
   const [upper, lower] = nonceSt;
   const nonce = (BigInt(upper) << 32n) | BigInt(lower);
   // Note: We lose some precision here going from bigint to number
@@ -251,7 +252,8 @@ const sign = async (
       saltLength: 32,
     },
     keyOrAlias,
-    data,
+    // Callers never pass shared memory, which Web Crypto rejects.
+    data as BufferSource,
   );
 };
 
@@ -261,7 +263,7 @@ const importPrivateSigningKey = async (
   const cryptoImpl = await getCrypto();
   return await cryptoImpl.subtle.importKey(
     /*format*/ "pkcs8",
-    /*keyData*/ keyData,
+    /*keyData*/ keyData as BufferSource,
     /*algorithm*/ {
       name: "RSA-PSS",
       hash: "SHA-256",

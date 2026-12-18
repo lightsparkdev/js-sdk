@@ -57,7 +57,7 @@ export const urlsafe_b64decode = (encoded: string): Uint8Array => {
   return b64decode(encoded.replace(/_/g, "/").replace(/-/g, "+"));
 };
 
-export const b64encode = (data: ArrayBuffer): string => {
+export const b64encode = (data: ArrayBuffer | Uint8Array): string => {
   return Base64.btoa(
     String.fromCharCode.apply(null, Array.from(new Uint8Array(data))),
   );
