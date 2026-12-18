@@ -19,17 +19,14 @@ When an ESLint block uses `ignores` to skip files, the Oxlint override needs
 `excludeFiles` with the same globs. `@oxlint/migrate` drops `ignores`, so a
 migrated override would also apply to the files ESLint skipped.
 
-ops and site turn off `typescript/no-unnecessary-type-assertion` in test
-files. Oxlint reports casts there that supply a generic call's type
-argument, such as `vi.hoisted(() => ({ data: undefined as unknown }))`
+`typescript/no-unnecessary-type-assertion` is off in ops and site test files
+and in lightspark-sdk's generated `src/objects`. Oxlint reports casts there
+that supply a generic call's type argument, such as
+`vi.hoisted(() => ({ data: undefined as unknown }))` or the generator's
+`} as Name;`
 ([oxc-project/tsgolint#1569](https://github.com/oxc-project/tsgolint/issues/1569)).
-ESLint still runs typescript-eslint's version of the rule. Turn it back on in
-Oxlint before removing it from ESLint.
-
-lightspark-sdk turns the same rule off for the generated `src/objects`. The
-generator's `} as Name;` casts hit the same bug, and since the package no
-longer runs ESLint, nothing checks those casts. Turn the rule back on once
-tsgolint fixes #1569.
+Those packages no longer run ESLint, so nothing checks casts in those files.
+Turn the rule back on once tsgolint fixes #1569.
 
 These ESLint rules have no Oxlint counterpart and aren't needed:
 
