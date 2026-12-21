@@ -10,7 +10,6 @@ import type {
   Ref,
 } from "react";
 import { createRef, useCallback, useRef, useState } from "react";
-import { isChrome, isMobile, isMobileSafari } from "react-device-detect";
 import { textInputBorderColor } from "../../styles/fields.js";
 import { Spacing } from "../../styles/tokens/spacing.js";
 import { SingleCodeInput } from "./SingleCodeInput.js";
@@ -138,6 +137,7 @@ export function CodeInput({
         return;
       }
 
+      autofillValuesRef.current = "";
       let replaceEntireState: false | InputState = false;
       const currentInputIndex = getInputIndex(inputId);
       const isFirstInput = currentInputIndex === 0;
@@ -269,14 +269,9 @@ export function CodeInput({
     [onChange, setInputState, onSubmit, getInputId, inputState, codeLength],
   );
 
-  const onPasteCb = useCallback(
-    (event: ClipboardEvent<HTMLInputElement>) => {
-      event.preventDefault();
-      const rawText = event.clipboardData.getData("text");
-      const text = rawText?.replace(/[\s.]/g, "");
-      if (!text || Number.isNaN(Number.parseInt(text))) {
-        return;
-      }
+  const fillCode = useCallback(
+    (text: string) => {
+      autofillValuesRef.current = "";
       const inputValues = text.split("");
       const newState = { ...inputState };
       inputValues.forEach((value, i) => {
@@ -302,12 +297,25 @@ export function CodeInput({
       }
 
       const code = codeFromInputState(newState);
+      setInputState(newState);
       if (onChange) {
         onChange(code);
+      } else if (code.length === codeLength) {
+        onSubmit?.(code);
       }
-      setInputState(newState);
     },
-    [getInputId, inputState, onChange, setInputState],
+    [codeLength, getInputId, inputState, onChange, onSubmit],
+  );
+
+  const onPasteCb = useCallback(
+    (event: ClipboardEvent<HTMLInputElement>) => {
+      event.preventDefault();
+      const text = event.clipboardData.getData("text").replace(/[\s.]/g, "");
+      if (/^\d+$/.test(text) && text.length <= codeLength) {
+        fillCode(text);
+      }
+    },
+    [codeLength, fillCode],
   );
 
   const onBlurCb = useCallback(() => {
@@ -365,61 +373,21 @@ export function CodeInput({
         onPaste={onPasteCb}
         onKeyDown={(event) => onKeyDown(event, inputId)}
         onChange={(event) => {
-          if (isMobileSafari && event.nativeEvent instanceof CustomEvent) {
-            /*
-             * Assume iOS Safari autofill event - when autosubmitting an SMS
-             * code for example from iOS
-             * the event type is CustomEvent whereas normal inputs are
-             * InputEvent types. Mobile Safari sends each autofill digit as a
-             * separate CustomEvent
-             */
-            autofillValuesRef.current += event.target.value;
-            if (autofillValuesRef.current.length === codeLength) {
-              const newState = Array(codeLength)
-                .fill(0)
-                .reduce((acc, _, i) => {
-                  return {
-                    ...acc,
-                    [getInputId(i)]: {
-                      value: autofillValuesRef.current[i],
-                    },
-                  } as InputState;
-                }, {}) as InputState;
-              setInputState(newState);
-              if (onSubmit) {
-                onSubmit(autofillValuesRef.current);
-              }
-              autofillValuesRef.current = "";
-            }
+          const value = event.currentTarget.value;
+          if (value.length === codeLength && /^\d+$/.test(value)) {
+            fillCode(value);
           } else if (
-            isMobile &&
-            isChrome &&
-            event.target.value.length === codeLength
+            event.nativeEvent instanceof CustomEvent &&
+            /^\d$/.test(value)
           ) {
-            /*
-             * Assume mobile Chrome autofill event - for some reason the event
-             * type is InputEvent vs Safari it is CustomEvent,
-             * also all digits are submitted at once vs one by one for Safari.
-             * This is the same both for iOS and android Pixel so far based on
-             * testing
-             */
-            const newState = Array(codeLength)
-              .fill(0)
-              .reduce((acc, _, i) => {
-                return {
-                  ...acc,
-                  [getInputId(i)]: {
-                    value: event.target.value[i],
-                  },
-                } as InputState;
-              }, {}) as InputState;
-            setInputState(newState);
-            if (onSubmit) {
-              onSubmit(event.target.value);
+            // Safari can deliver an autofill as separate events for each digit.
+            autofillValuesRef.current += value;
+            if (autofillValuesRef.current.length === codeLength) {
+              fillCode(autofillValuesRef.current);
             }
           }
         }}
-        type="number"
+        autoComplete={i === 0 ? "one-time-code" : "off"}
         ariaLabel={`Code input ${i + 1} of ${codeLength}`}
         cssProp={inputCSS}
         onBlur={onBlurCb}
@@ -428,7 +396,6 @@ export function CodeInput({
             ? "12px"
             : `${(100 / inputsPerGroup).toFixed(2)}%`
         }
-        max={9}
         variant={variant}
       />,
     );

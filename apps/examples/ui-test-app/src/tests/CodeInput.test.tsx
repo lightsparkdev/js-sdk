@@ -21,27 +21,53 @@ describe("CodeInput", () => {
 
   it("renders the correct number of input fields", () => {
     render(<CodeInput codeLength={8} />);
-    const inputFields = screen.getAllByRole("spinbutton");
+    const inputFields = screen.getAllByRole("textbox");
     expect(inputFields).toHaveLength(8);
+  });
+
+  it("accepts a whole SMS code without keyboard or paste events", () => {
+    const onChange = jest.fn();
+    const onSubmit = jest.fn();
+    render(
+      <CodeInput codeLength={6} onChange={onChange} onSubmit={onSubmit} />,
+    );
+    const fields = screen.getAllByRole<HTMLInputElement>("textbox");
+    expect(fields[0]).toHaveAttribute("autocomplete", "one-time-code");
+    fireEvent.input(fields[0], { target: { value: "012345" } });
+
+    expect(fields.map((field) => field.value).join("")).toBe("012345");
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith("012345");
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("handles autofill that sets the value before dispatching input", () => {
+    const onChange = jest.fn();
+    render(<CodeInput codeLength={6} onChange={onChange} />);
+    const field = screen.getAllByRole<HTMLInputElement>("textbox")[0];
+    field.value = "012345";
+    fireEvent.input(field);
+    expect(onChange).toHaveBeenCalledWith("012345");
+    expect(field).toHaveValue("0");
   });
 
   it("prevents non-numeric characters from being entered", () => {
     render(<CodeInput codeLength={8} />);
-    const inputField = screen.getAllByRole("spinbutton")[0];
+    const inputField = screen.getAllByRole("textbox")[0];
     fireEvent.keyDown(inputField, { key: "A" });
-    expect(inputField).toHaveValue(null);
+    expect(inputField).toHaveValue("");
   });
 
   it("allows numeric characters to be entered", () => {
     render(<CodeInput codeLength={8} />);
-    const inputField = screen.getAllByRole("spinbutton")[0];
+    const inputField = screen.getAllByRole("textbox")[0];
     fireEvent.keyDown(inputField, { key: "1" });
-    expect(inputField).toHaveValue(1);
+    expect(inputField).toHaveValue("1");
   });
 
   it('handles the "Backspace" key correctly', () => {
     render(<CodeInput codeLength={8} />);
-    const inputFields = screen.getAllByRole("spinbutton");
+    const inputFields = screen.getAllByRole("textbox");
     const firstInput = inputFields[0];
     const secondInput = inputFields[1];
     fireEvent.keyDown(firstInput, { key: "1" });
@@ -54,7 +80,7 @@ describe("CodeInput", () => {
 
     // deleting with a value should remove the value
     fireEvent.keyDown(firstInput, { key: "Backspace" });
-    expect(firstInput).toHaveValue(null);
+    expect(firstInput).toHaveValue("");
 
     // test deleting past the first input
     fireEvent.keyDown(firstInput, { key: "Backspace" });
@@ -63,7 +89,7 @@ describe("CodeInput", () => {
 
   it('handles the "Delete" key correctly', () => {
     render(<CodeInput codeLength={8} />);
-    const inputFields = screen.getAllByRole("spinbutton");
+    const inputFields = screen.getAllByRole("textbox");
     const firstInput = inputFields[0];
     const secondInput = inputFields[1];
     fireEvent.keyDown(firstInput, { key: "1" });
@@ -71,13 +97,13 @@ describe("CodeInput", () => {
     fireEvent.keyDown(secondInput, { key: "ArrowLeft" });
     expect(firstInput).toHaveFocus();
     fireEvent.keyDown(firstInput, { key: "Delete" });
-    expect(firstInput).toHaveValue(null);
+    expect(firstInput).toHaveValue("");
     expect(inputFields[1]).toHaveFocus();
   });
 
   it('handles the "Arrow" keys correctly', () => {
     render(<CodeInput codeLength={4} />);
-    const inputFields = screen.getAllByRole("spinbutton");
+    const inputFields = screen.getAllByRole("textbox");
     fireEvent.keyDown(inputFields[0], { key: "ArrowRight" });
     expect(inputFields[1]).toHaveFocus();
     fireEvent.keyDown(inputFields[1], { key: "ArrowRight" });
@@ -96,7 +122,7 @@ describe("CodeInput", () => {
 
   it('handles the "Escape" key correctly', () => {
     render(<CodeInput codeLength={8} />);
-    const inputFields = screen.getAllByRole("spinbutton");
+    const inputFields = screen.getAllByRole("textbox");
     fireEvent.keyDown(inputFields[0], { key: "1" });
     expect(inputFields[1]).toHaveFocus();
     fireEvent.keyDown(inputFields[1], { key: "Escape" });
@@ -105,37 +131,37 @@ describe("CodeInput", () => {
 
   it('handles the "Backspace" with meta keys correctly', () => {
     render(<CodeInput codeLength={8} />);
-    const inputFields = screen.getAllByRole("spinbutton");
+    const inputFields = screen.getAllByRole("textbox");
     fireEvent.keyDown(inputFields[0], { key: "1" });
     fireEvent.keyDown(inputFields[1], { key: "2" });
     fireEvent.keyDown(inputFields[2], { key: "3" });
     fireEvent.keyDown(inputFields[3], { key: "Backspace", metaKey: true });
-    expect(inputFields[0]).toHaveValue(null);
-    expect(inputFields[1]).toHaveValue(null);
-    expect(inputFields[2]).toHaveValue(null);
-    expect(inputFields[3]).toHaveValue(null);
+    expect(inputFields[0]).toHaveValue("");
+    expect(inputFields[1]).toHaveValue("");
+    expect(inputFields[2]).toHaveValue("");
+    expect(inputFields[3]).toHaveValue("");
     expect(inputFields[0]).toHaveFocus();
   });
 
   it("handles pasting data correctly", async () => {
     render(<CodeInput codeLength={8} />);
 
-    const inputFields = screen.getAllByRole("spinbutton");
+    const inputFields = screen.getAllByRole("textbox");
     fireEvent.paste(inputFields[0], {
       clipboardData: { getData: () => "sdkjfnsd" },
     });
-    expect(inputFields[0]).toHaveValue(null);
-    expect(inputFields[1]).toHaveValue(null);
-    expect(inputFields[2]).toHaveValue(null);
+    expect(inputFields[0]).toHaveValue("");
+    expect(inputFields[1]).toHaveValue("");
+    expect(inputFields[2]).toHaveValue("");
 
     fireEvent.paste(inputFields[0], {
       clipboardData: { getData: () => "234" },
     });
-    await waitFor(() => expect(inputFields[0]).toHaveValue(2));
-    expect(inputFields[0]).toHaveValue(2);
-    expect(inputFields[1]).toHaveValue(3);
-    expect(inputFields[2]).toHaveValue(4);
-    expect(inputFields[3]).toHaveValue(null);
+    await waitFor(() => expect(inputFields[0]).toHaveValue("2"));
+    expect(inputFields[0]).toHaveValue("2");
+    expect(inputFields[1]).toHaveValue("3");
+    expect(inputFields[2]).toHaveValue("4");
+    expect(inputFields[3]).toHaveValue("");
     expect(inputFields[2]).toHaveFocus();
   });
 

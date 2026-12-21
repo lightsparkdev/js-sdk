@@ -1,12 +1,11 @@
 import type { SerializedStyles } from "@emotion/react";
 import { css, useTheme } from "@emotion/react";
 import type {
-  ChangeEvent,
   ClipboardEvent,
-  HTMLInputTypeAttribute,
   KeyboardEvent,
   ReactElement,
   Ref,
+  SyntheticEvent,
 } from "react";
 import { textInputStyle } from "../../styles/fields.js";
 import type { CodeInputVariant } from "./CodeInput.js";
@@ -15,7 +14,7 @@ type CounterProps = {
   id?: string;
   maxLength?: number;
   onChange?: (
-    event: ChangeEvent<HTMLInputElement>,
+    event: SyntheticEvent<HTMLInputElement>,
     id: string | undefined,
   ) => void;
   value?: string;
@@ -29,8 +28,7 @@ type CounterProps = {
     id: string | undefined,
   ) => void;
   onPaste?: (event: ClipboardEvent<HTMLInputElement>) => void;
-  max?: number;
-  type: HTMLInputTypeAttribute;
+  autoComplete: "one-time-code" | "off";
   ariaLabel?: string;
   cssProp?: SerializedStyles | undefined;
   disabled?: boolean;
@@ -51,8 +49,7 @@ export function SingleCodeInput({
   onKeyUp = () => {},
   onKeyDown = () => {},
   onPaste = () => {},
-  type,
-  max,
+  autoComplete,
   cssProp,
   ariaLabel,
   disabled,
@@ -64,13 +61,6 @@ export function SingleCodeInput({
 
   const commonCSS = css`
     text-align: center;
-
-    &::-webkit-outer-spin-button,
-    &::-webkit-inner-spin-button {
-      display: none;
-      margin: 0;
-    }
-    -moz-appearance: textfield; /* Firefox */
   `;
 
   const unifiedCSS = css`
@@ -131,15 +121,21 @@ export function SingleCodeInput({
     <input
       id={id}
       maxLength={maxLength}
-      onChange={(event) => onChange(event, id)}
+      onInput={(event) => onChange(event, id)}
+      onChange={(event) => {
+        // Autofill can bypass React's change detection. Handle input above only once.
+        if (event.nativeEvent.type === "change") {
+          onChange(event, id);
+        }
+      }}
       value={value}
       ref={inputRef}
-      type={variant === "unified" ? "text" : type}
+      type="text"
+      autoComplete={autoComplete}
       aria-label={ariaLabel}
       onKeyUp={(event) => onKeyUp(event, id)}
       onKeyDown={(event) => onKeyDown(event, id)}
       onPaste={(event) => onPaste(event)}
-      max={max}
       css={inputStyles}
       onBlur={onBlur}
       inputMode="numeric"
