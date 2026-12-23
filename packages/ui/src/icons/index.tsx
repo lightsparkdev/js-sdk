@@ -164,6 +164,7 @@ export { Team } from "./Team.js";
 export { Terminal } from "./Terminal.js";
 export { TokenBitcoin } from "./TokenBitcoin.js";
 export { TokenEthereum } from "./TokenEthereum.js";
+export { TokenOusd } from "./TokenOusd.js";
 export { TokenSolana } from "./TokenSolana.js";
 export { TokenUsdb } from "./TokenUsdb.js";
 export { TokenUsdc } from "./TokenUsdc.js";
