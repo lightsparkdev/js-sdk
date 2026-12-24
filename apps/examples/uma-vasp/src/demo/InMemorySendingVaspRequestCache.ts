@@ -1,6 +1,6 @@
 import { InvoiceData } from "@lightsparkdev/lightspark-sdk";
 import { Currency, LnurlpResponse } from "@uma-sdk/core";
-import { v4 as uuidv4 } from "uuid";
+import { randomUUID } from "node:crypto";
 import SendingVaspRequestCache, {
   SendingVaspInitialRequestData,
   SendingVaspPayReqData,
@@ -46,7 +46,7 @@ export default class InMemorySendingVaspRequestCache implements SendingVaspReque
     receiverId: string,
     receivingVaspDomain: string,
   ): string {
-    const uuid = uuidv4();
+    const uuid = randomUUID();
     this.lnurlpRequestCache.set(uuid, {
       lnurlpResponse,
       receiverId,
@@ -63,7 +63,7 @@ export default class InMemorySendingVaspRequestCache implements SendingVaspReque
     invoiceData: InvoiceData | undefined = undefined,
     senderCurrencies: Currency[] | undefined = undefined,
   ): string {
-    const uuid = invoiceUUID ?? uuidv4();
+    const uuid = invoiceUUID ?? randomUUID();
     this.payReqCache.set(uuid, {
       receiverUmaAddress,
       encodedInvoice,

@@ -3,15 +3,12 @@
 
 import { confirm, input, password, select } from "@inquirer/prompts";
 import { type Currency } from "@uma-sdk/core";
-import chalk from "chalk";
 import type { OptionValues } from "commander";
 import { Command } from "commander";
 import { getPackageVersion } from "./helpers.js";
 
 const sendPayment = async (options: OptionValues) => {
-  console.log(
-    chalk.yellowBright.bold("\n⚡️ Welcome to the UMA VASP CLI! ⚡️\n"),
-  );
+  console.log("\n⚡️ Welcome to the UMA VASP CLI! ⚡️\n");
 
   let {
     endpoint,

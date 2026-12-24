@@ -1,3 +1,4 @@
+import { jest } from "@jest/globals";
 import supertest from "supertest";
 import { createRequire } from "node:module";
 
@@ -61,6 +62,27 @@ describe("Test server routes", () => {
 
   afterAll((done) => {
     server.close(done);
+  });
+
+  test.each([
+    ["12invalid", "INVALID_INPUT"],
+    ["0", "AMOUNT_OUT_OF_RANGE"],
+  ])("returns a UMA error for an invoice amount of %s", async (amount, code) => {
+    const user = await userService.getUserByUma(
+      process.env.LIGHTSPARK_UMA_RECEIVER_USER,
+    );
+    jest
+      .spyOn(userService, "getCallingUserFromRequest")
+      .mockResolvedValueOnce(user);
+    try {
+      const response = await request
+        .post("/api/uma/create_invoice")
+        .query({ amount, currencyCode: "SAT" });
+      expect(response.status).toBe(400);
+      expect(response.body).toMatchObject({ status: "ERROR", code });
+    } finally {
+      jest.restoreAllMocks();
+    }
   });
 
   test("fetches pub keys", async () => {

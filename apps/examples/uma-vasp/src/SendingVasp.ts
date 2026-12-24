@@ -10,7 +10,6 @@ import {
 } from "@lightsparkdev/lightspark-sdk";
 import * as uma from "@uma-sdk/core";
 import { Express } from "express";
-import asyncHandler from "express-async-handler";
 import ComplianceService from "./ComplianceService.js";
 import InternalLedgerService from "./InternalLedgerService.js";
 import SendingVaspRequestCache, {
@@ -28,6 +27,7 @@ import {
 } from "./currencies.js";
 import { HttpResponse } from "./networking/HttpResponse.js";
 import {
+  asyncHandler,
   fullUrlForRequest,
   hostNameWithPort,
   sendResponse,

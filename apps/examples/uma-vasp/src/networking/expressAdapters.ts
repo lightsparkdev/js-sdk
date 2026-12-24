@@ -1,5 +1,12 @@
-import { Request, Response } from "express";
+import type { Request, RequestHandler, Response } from "express";
 import { HttpResponse } from "./HttpResponse.js";
+
+// Express 4 does not forward rejected promises to error middleware.
+export function asyncHandler(
+  handler: (req: Request, res: Response) => Promise<void>,
+): RequestHandler {
+  return (req, res, next) => handler(req, res).catch(next);
+}
 
 export const fullUrlForRequest = (req: Request): URL => {
   const protocol = isDomainLocalhost(req.hostname) ? "http" : "https";

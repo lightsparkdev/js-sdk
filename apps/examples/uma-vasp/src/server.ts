@@ -12,7 +12,6 @@ import {
 } from "@uma-sdk/core";
 import bodyParser from "body-parser";
 import express from "express";
-import asyncHandler from "express-async-handler";
 import ComplianceService from "./ComplianceService.js";
 import InternalLedgerService from "./InternalLedgerService.js";
 import ReceivingVasp from "./ReceivingVasp.js";
@@ -22,6 +21,7 @@ import UmaConfig from "./UmaConfig.js";
 import UserService from "./UserService.js";
 import { errorMessage } from "./errors.js";
 import {
+  asyncHandler,
   fullUrlForRequest,
   sendResponse,
 } from "./networking/expressAdapters.js";

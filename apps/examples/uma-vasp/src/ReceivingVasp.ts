@@ -5,12 +5,11 @@ import {
 } from "@lightsparkdev/lightspark-sdk";
 import * as uma from "@uma-sdk/core";
 import { Express } from "express";
-import asyncHandler from "express-async-handler";
-import { v4 as uuidv4 } from "uuid";
-import { z } from "zod";
+import { randomUUID } from "node:crypto";
 import ComplianceService from "./ComplianceService.js";
 import { SATS_CURRENCY } from "./currencies.js";
 import {
+  asyncHandler,
   fullUrlForRequest,
   hostNameWithPort,
   isDomainLocalhost,
@@ -588,16 +587,13 @@ export default class ReceivingVasp {
         uma.ErrorCode.INVALID_CURRENCY,
       );
     }
-    const amountResult = z.coerce
-      .number()
-      .safeParse(requestUrl.searchParams.get("amount"));
-    if (!amountResult.success) {
+    const amount = Number(requestUrl.searchParams.get("amount"));
+    if (Number.isNaN(amount)) {
       throw new uma.UmaError(
         "Invalid amount parameter.",
         uma.ErrorCode.INVALID_INPUT,
       );
     }
-    const amount = amountResult.data;
     const { code, minSendable, maxSendable } =
       receivingCurrency ?? SATS_CURRENCY;
     const isSendingAmountMsats = code === SATS_CURRENCY.code;
@@ -659,7 +655,7 @@ export default class ReceivingVasp {
     const invoice = await uma.createUmaInvoice(
       {
         receiverUma: `$${user.umaUserName}@${umaDomain}`,
-        invoiceUUID: uuidv4(),
+        invoiceUUID: randomUUID(),
         amount: amount,
         receivingCurrency: { code, name, symbol, decimals },
         expiration: expiration,

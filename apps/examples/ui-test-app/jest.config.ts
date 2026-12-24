@@ -18,12 +18,12 @@ const config: JestConfigWithTsJest = {
   /* Sometimes turbo slows down test execution across many tasks: */
   testTimeout: 60_000,
   moduleNameMapper: {
-    "^.+\\.(css|svg|png)$": "identity-obj-proxy",
+    "^.+\\.(css|svg|png)$": "<rootDir>/../../../scripts/jest-asset-mock.cjs",
   },
   setupFiles: ["<rootDir>/jest/setup.ts"],
   setupFilesAfterEnv: ["<rootDir>/jest/setupAfterEnv.ts"],
   extensionsToTreatAsEsm: [".ts", ".tsx"],
-  transformIgnorePatterns: ["/node_modules/(?!lodash|nanoid|auto-bind)"],
+  transformIgnorePatterns: ["/node_modules/(?!lodash|auto-bind)"],
 };
 
 export default config;
