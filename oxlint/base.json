@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript"],
+  "plugins": ["typescript", "import"],
   "categories": {
     "correctness": "off"
   },
@@ -127,7 +127,8 @@
       {
         "assertionStyle": "as"
       }
-    ]
+    ],
+    "import/no-cycle": "error"
   },
   "overrides": [
     {

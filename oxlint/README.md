@@ -58,3 +58,10 @@ The ESLint react-lib config skips its React block for `tests/` folders.
 `react-lib.json` applies the React rules there too, for more coverage. Its
 tests override sets the core rules back to error, where the React block had
 lowered them to warn.
+
+`base.json` turns on `import/no-cycle` in every package. It follows directory
+imports such as `./dir` → `./dir/index.ts`, which madge's `circular-deps` check
+skips. Like our madge config, it ignores type-only imports. Unlike madge, it
+doesn't follow dynamic `import()`
+([oxc-project/oxc#25555](https://github.com/oxc-project/oxc/issues/25555)), so
+`circular-deps` stays until Oxlint fixes #25555.
