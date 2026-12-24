@@ -85,7 +85,7 @@
   },
   "scripts": {
     "build:bundle": "tsdown --config-loader unrun",
-    "build": "yarn tsc && yarn build:bundle",
+    "build": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" && yarn build:bundle",
     "build:watch": "tsdown --config-loader unrun --watch --no-clean",
     "circular-deps": "madge --circular --extensions ts,tsx .",
     "clean": "rm -rf dist .turbo",
@@ -96,7 +96,7 @@
     "lint": "oxlint",
     "package:checks": "yarn attw --pack .",
     "test": "echo \"ui package tests are located in apps/examples/ui-test-app\"",
-    "types": "yarn tsc",
+    "types": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\"",
     "types:watch": "tsc-absolute --watch"
   },
   "dependencies": {

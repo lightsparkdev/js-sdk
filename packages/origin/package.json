@@ -54,7 +54,7 @@
     "test:unit:watch": "vitest",
     "tokens:build": "node scripts/build-tokens.js",
     "icons:extract": "node scripts/extract-icons.mjs",
-    "types": "tsc",
+    "types": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\"",
     "types:watch": "tsc --watch",
     "prepack": "yarn build:styles"
   },

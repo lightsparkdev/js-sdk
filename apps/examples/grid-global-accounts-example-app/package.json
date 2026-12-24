@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" && vite build",
     "start": "vite",
     "preview": "vite preview",
     "test": "vitest run"

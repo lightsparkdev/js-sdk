@@ -49,7 +49,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "yarn tsc && tsdown",
+    "build": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" && tsdown",
     "build:watch": "tsdown --watch --no-clean",
     "clean": "rm -rf dist",
     "dev": "yarn build:watch",
@@ -66,7 +66,7 @@
     "test": "yarn test-cmd src/tests/*.test.ts",
     "test:integration": "yarn test-cmd src/tests/integration/*.test.ts",
     "types:watch": "tsc-absolute --watch",
-    "types": "tsc"
+    "types": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\""
   },
   "license": "Apache-2.0",
   "dependencies": {

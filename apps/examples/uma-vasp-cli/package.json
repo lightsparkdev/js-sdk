@@ -8,7 +8,7 @@
     "uma-vasp": "./dist/index.js"
   },
   "scripts": {
-    "build": "tsc -p .",
+    "build": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" -p .",
     "clean": "rm -rf dist",
     "cli:watch": "nodemon --watch 'src/**/*.ts' --exec 'node --loader ts-node/esm' src/index.ts",
     "cli": "node --loader ts-node/esm src/index.ts",
@@ -21,7 +21,7 @@
     "refresh": "rm -rf ./node_modules ./package-lock.json && yarn install",
     "start:windows": "nodemon --watch 'src/**/*.ts' --exec \"npx ts-node\" src/index.ts",
     "test": "./test.sh",
-    "types": "tsc",
+    "types": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\"",
     "types:watch": "tsc-absolute --watch"
   },
   "type": "module",

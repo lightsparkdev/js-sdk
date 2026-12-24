@@ -9,7 +9,7 @@
   "sideEffects": false,
   "private": true,
   "scripts": {
-    "build": "yarn tsc && yarn vite build",
+    "build": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" && yarn vite build",
     "circular-deps": "madge --circular --extensions ts,tsx src",
     "clean": "rm -rf dist",
     "dev": "yarn build --watch",

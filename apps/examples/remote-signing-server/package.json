@@ -14,7 +14,7 @@
     "test:start": "./test.sh start",
     "test": "./test.sh test",
     "types:watch": "tsc-absolute --watch",
-    "types": "tsc"
+    "types": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\""
   },
   "dependencies": {
     "@lightsparkdev/core": "1.5.3",

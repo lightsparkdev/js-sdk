@@ -58,7 +58,8 @@
     "prettier-plugin-organize-imports": "^3.2.4",
     "prismjs": "^1.29.0",
     "ts-prune": "^0.10.3",
-    "turbo": "^2.10.3"
+    "turbo": "^2.10.3",
+    "typescript-7": "npm:typescript@7.1.2"
   },
   "dependenciesMeta": {
     "@central-icons-react/round-filled-radius-3-stroke-1.5": {

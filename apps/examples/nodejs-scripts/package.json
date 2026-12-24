@@ -12,7 +12,7 @@
     "lint:watch": "nodemon --watch ./src --ext ts,tsx,js,cjs,mjs --exec \"oxlint ./src\"",
     "lint": "oxlint",
     "test": "node --test src/*/tests/*.test.cjs && node --experimental-vm-modules $(yarn bin jest) --no-cache --runInBand",
-    "types": "tsc",
+    "types": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\"",
     "types:watch": "tsc-absolute --watch"
   },
   "type": "module",
