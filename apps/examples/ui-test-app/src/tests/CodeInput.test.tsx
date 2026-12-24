@@ -1,5 +1,6 @@
 import { jest } from "@jest/globals";
 import { CodeInput } from "@lightsparkdev/ui/components/CodeInput/CodeInput";
+import "@testing-library/jest-dom";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { render } from "./render";
@@ -49,6 +50,22 @@ describe("CodeInput", () => {
     fireEvent.input(field);
     expect(onChange).toHaveBeenCalledWith("012345");
     expect(field).toHaveValue("0");
+  });
+
+  it("keeps distinct input IDs across instances and rerenders", () => {
+    const inputs = () => (
+      <>
+        <CodeInput codeLength={4} />
+        <CodeInput codeLength={4} />
+      </>
+    );
+    const { rerender } = render(inputs());
+    const ids = () => screen.getAllByRole("textbox").map((node) => node.id);
+    const initial = ids();
+    expect(new Set(initial).size).toBe(8);
+    expect(initial[0]).toMatch(/^two-factor-input-.+-0$/);
+    rerender(inputs());
+    expect(ids()).toEqual(initial);
   });
 
   it("prevents non-numeric characters from being entered", () => {

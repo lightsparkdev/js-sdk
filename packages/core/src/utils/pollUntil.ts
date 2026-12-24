@@ -1,4 +1,3 @@
-import { isFunction } from "lodash-es";
 import { sleep } from "./sleep.js";
 
 function getDefaultMaxPollsError() {
@@ -43,7 +42,9 @@ export async function pollUntil<D extends () => Promise<unknown>, T>(
         stopPolling = true;
       }
     } catch (e) {
-      if (!ignoreErrors || (isFunction(ignoreErrors) && !ignoreErrors(e))) {
+      const shouldRetry =
+        typeof ignoreErrors === "function" ? ignoreErrors(e) : ignoreErrors;
+      if (!shouldRetry) {
         throw e;
       }
     }

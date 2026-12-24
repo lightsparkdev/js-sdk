@@ -1,7 +1,6 @@
 import type { SerializedStyles } from "@emotion/react";
 import styled from "@emotion/styled";
 import { isNumber } from "lodash-es";
-import { nanoid } from "nanoid";
 import type {
   ClipboardEvent,
   KeyboardEvent,
@@ -9,7 +8,7 @@ import type {
   ReactElement,
   Ref,
 } from "react";
-import { createRef, useCallback, useRef, useState } from "react";
+import { createRef, useCallback, useId, useRef, useState } from "react";
 import { textInputBorderColor } from "../../styles/fields.js";
 import { Spacing } from "../../styles/tokens/spacing.js";
 import { SingleCodeInput } from "./SingleCodeInput.js";
@@ -65,14 +64,14 @@ export function CodeInput({
   onBlur,
   variant = "default",
 }: CodeInputProps): ReactElement {
-  const componentId = useRef(nanoid(5));
+  const componentId = useId();
   const inputRefs = useRef<InputRefs>({});
   const autofillValuesRef = useRef("");
 
-  const getInputId = useCallback((index: number) => {
-    const idPrefix = `two-factor-input-${componentId.current}-`;
-    return `${idPrefix}-${index}`;
-  }, []);
+  const getInputId = useCallback(
+    (index: number) => `two-factor-input-${componentId}--${index}`,
+    [componentId],
+  );
 
   function getInputIndex(id: string) {
     return Number.parseInt(id.charAt(id.length - 1), 10);

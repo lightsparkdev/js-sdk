@@ -1,6 +1,4 @@
 import { isValidUmaAddress } from "@uma-sdk/core";
-import { diff } from "deep-object-diff";
-import { isObject } from "lodash-es";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export type ValidatorFn = (
@@ -257,9 +255,13 @@ export default function useFields<
 >(defaultFieldsFn: () => T, deps: unknown[] = []) {
   /* eslint-disable-next-line react-hooks/exhaustive-deps */
   const defaultFields = useMemo(defaultFieldsFn, deps);
-  const prevDefaultFields = useRef(defaultFields);
+  const defaultValues = useMemo(
+    () => reduceToFields(defaultFields),
+    [defaultFields],
+  );
+  const prevDefaultValues = useRef(defaultValues);
 
-  const [fields, setFields] = useState(reduceToFields(defaultFields));
+  const [fields, setFields] = useState(defaultValues);
   const [fieldErrors, setFieldErrors] = useState(reduceToUndef(defaultFields));
   const [blurredFields, setBlurredFields] = useState(
     reduceToFalse(defaultFields),
@@ -388,28 +390,17 @@ export default function useFields<
   );
 
   useEffect(() => {
+    if (prevDefaultValues.current === defaultValues) return;
     const newFields: Record<string, string> = {};
-    const diffProps = diff(prevDefaultFields.current, defaultFields);
-    /* Check only for string updates to fields. Validator changes are already up to date via
-     * defaultFields. */
-    Object.entries(diffProps).forEach(([key, value]) => {
-      if (typeof value === "string") {
-        newFields[key] = value;
-      } else if (isObject(value)) {
-        /* then diff represents a change to an array type field definition */
-        Object.entries(value).forEach(([arrayKey, arrayValue]) => {
-          if (arrayKey === "0" && typeof arrayValue === "string") {
-            /* then we are updating the string value of the field: */
-            newFields[key] = arrayValue;
-          }
-        });
-      }
-    });
+    // Validator changes alone must not overwrite edits to the field.
+    for (const [key, value] of Object.entries(defaultValues)) {
+      if (value !== prevDefaultValues.current[key]) newFields[key] = value;
+    }
     if (Object.keys(newFields).length > 0) {
       mergeWithFields(newFields as Partial<T>);
     }
-    prevDefaultFields.current = defaultFields;
-  }, [defaultFields, mergeWithFields]);
+    prevDefaultValues.current = defaultValues;
+  }, [defaultValues, mergeWithFields]);
 
   useEffect(() => {
     checkFieldsForError(fields as Partial<T>);

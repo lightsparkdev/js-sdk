@@ -1,8 +1,6 @@
 // Copyright ©, 2023-present, Lightspark Group, Inc. - All Rights Reserved
 
 import autoBind from "auto-bind";
-import dayjs from "dayjs";
-import utc from "dayjs/plugin/utc.js";
 import type { Client as WsClient } from "graphql-ws";
 import { Observable } from "zen-observable-ts";
 
@@ -20,7 +18,7 @@ import { b64encode } from "../utils/base64.js";
 import { isNode } from "../utils/environment.js";
 
 const DEFAULT_BASE_URL = "api.lightspark.com";
-dayjs.extend(utc);
+const SIGNING_TTL_MS = 60 * 60 * 1000;
 
 type BodyData = {
   query: string;
@@ -277,7 +275,9 @@ class Requester {
     const operationName = queryPayload.operationName;
 
     const nonce = await this.cryptoImpl.getNonce();
-    const expiration = dayjs.utc().add(1, "hour").format();
+    const expiration = new Date(Date.now() + SIGNING_TTL_MS)
+      .toISOString()
+      .replace(/\.\d{3}Z$/, "Z");
 
     const payload = {
       query,

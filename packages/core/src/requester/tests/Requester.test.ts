@@ -321,7 +321,7 @@ describe("Requester", () => {
   });
 
   describe("signing logic", () => {
-    it("adds signing headers if signingNodeId is provided", async () => {
+    it("signs an expiration one hour ahead in whole UTC seconds", async () => {
       (nodeKeyCache.getKey as jest.Mock).mockReturnValue(signingKey);
       const requester = new Requester(
         nodeKeyCache,
@@ -334,8 +334,20 @@ describe("Requester", () => {
         fetchImpl,
       );
       const spy = jest.spyOn(signingKey, "sign");
-      await requester.makeRawRequest("query TestQuery { foo }", {}, "node123");
-      expect(spy).toHaveBeenCalled();
+      jest.useFakeTimers({ now: new Date("2024-02-29T23:30:15.987Z") });
+      try {
+        await requester.makeRawRequest(
+          "query TestQuery { foo }",
+          {},
+          "node123",
+        );
+        const signed = new TextDecoder().decode(spy.mock.calls[0][0]);
+        expect(JSON.parse(signed)).toMatchObject({
+          expires_at: "2024-03-01T00:30:15Z",
+        });
+      } finally {
+        jest.useRealTimers();
+      }
     });
 
     it("throws if signingKey is missing", async () => {

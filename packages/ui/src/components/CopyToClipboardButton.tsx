@@ -2,8 +2,7 @@
 /** @jsxImportSource @emotion/react */
 import type { CSSObject } from "@emotion/styled";
 import styled from "@emotion/styled";
-import { nanoid } from "nanoid";
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { Icon } from "./Icon/Icon.js";
 import { type IconName } from "./Icon/types.js";
 import { Tooltip } from "./Tooltip.js";
@@ -28,8 +27,8 @@ type Props = {
 const CopyToClipboardButton = (props: Props) => {
   const originalTooltipContent = props.tooltipContent || "Click to copy";
   const icon = props.icon || "Copy";
-  // unique id needed when there are multiple instances:
-  const id = `copy-node-name-${props.id ?? nanoid()}`;
+  const generatedId = useId();
+  const id = `copy-node-name-${props.id ?? generatedId}`;
   const [tooltipContent, setTooltipContent] = useState(originalTooltipContent);
 
   return (

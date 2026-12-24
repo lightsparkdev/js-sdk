@@ -115,11 +115,9 @@
     "@zxing/browser": "^0.1.1",
     "@zxing/library": "^0.19.2",
     "dayjs": "^1.11.7",
-    "deep-object-diff": "^1.1.9",
     "deepmerge": "^4.3.1",
     "libphonenumber-js": "^1.13.5",
     "lodash-es": "^4.17.21",
-    "nanoid": "^4.0.0",
     "next": "^15.5.29",
     "prismjs": "^1.29.0",
     "qrcode.react": "^4.0.1",
@@ -130,8 +128,7 @@
     "react-dom": "^19.2.6",
     "react-router-dom": "6.30.6",
     "react-select": "^5.4.0",
-    "react-tooltip": "^5.10.1",
-    "uuid": "^9.0.0"
+    "react-tooltip": "^5.10.1"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.17.4",
@@ -145,6 +142,7 @@
     "@testing-library/user-event": "^14.4.3",
     "@tsdown/css": "^0.21.7",
     "@types/jest": "^29.5.3",
+    "@types/lodash-es": "^4.17.6",
     "@types/prismjs": "^1.26.0",
     "bun": "1.4.4",
     "esbuild": "0.19.1",
