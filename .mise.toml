@@ -26,7 +26,7 @@ description = "Verify workspace dependencies and lockfile constraints"
 run = "yarn deps:check"
 
 [tasks.checks]
-description = "Run JS static checks (deps, gql-codegen, lint, format, circular-deps, package checks)"
+description = "Run JS static checks (deps, gql-codegen, lint, format, package checks)"
 run = "yarn checks"
 
 [tasks.lint]

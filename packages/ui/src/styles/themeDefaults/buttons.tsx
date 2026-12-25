@@ -1,4 +1,3 @@
-/* type outside bracket is needed to pass madge for some reason: */
 import type { BackgroundColorKeyArg, ThemeOrColorKey } from "../themes.js";
 import { type TokenSizeKey } from "../tokens/typography.js";
 

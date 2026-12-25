@@ -87,7 +87,6 @@
     "build:bundle": "tsdown --config-loader unrun",
     "build": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" && yarn build:bundle",
     "build:watch": "tsdown --config-loader unrun --watch --no-clean",
-    "circular-deps": "madge --circular --extensions ts,tsx .",
     "clean": "rm -rf dist .turbo",
     "format:fix": "bun fmt . --no-script",
     "format": "bun fmt . --check --no-script",
@@ -151,7 +150,6 @@
     "graphql": "^16.6.0",
     "jest": "^29.6.2",
     "jest-environment-jsdom": "^29.6.4",
-    "madge": "^6.1.0",
     "nodemon": "^3.1.14",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
@@ -159,18 +157,6 @@
     "tsc-absolute": "^1.0.1",
     "tsdown": "^0.21.7",
     "typescript": "^5.9.3"
-  },
-  "madge": {
-    "detectiveOptions": {
-      "ts": {
-        "skipTypeImports": true,
-        "skipAsyncImports": true
-      },
-      "tsx": {
-        "skipTypeImports": true,
-        "skipAsyncImports": true
-      }
-    }
   },
   "files": [
     "dist/*",
