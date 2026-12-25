@@ -4,6 +4,7 @@
     ".yarn/releases/**",
     ".yarnrc.yml",
     ".mise.toml",
+    ".node-version",
     ".prettierignore",
     "apps/examples/settings.json",
     "apps/private/settings.json"

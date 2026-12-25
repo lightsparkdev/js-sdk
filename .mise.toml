@@ -1,8 +1,9 @@
 [env]
 MISE_NODE_COREPACK = true
 
-[tools]
-node = "24.24.0"
+[settings]
+# Node's version is in .node-version, which CI's setup-node reads too.
+idiomatic_version_file_enable_tools = ["node"]
 
 [tasks.deps]
 description = "Install all JS dependencies"
