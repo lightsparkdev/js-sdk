@@ -46,10 +46,14 @@ These ESLint rules have no Oxlint counterpart and aren't needed:
 - `react/no-typos` and `react/forbid-foreign-prop-types` check class
   component statics and `propTypes`, which typed components don't use.
 
-`comment-length` is dropped. ESLint still runs in two places. storybook runs
-the `storybook/*` rules there because Oxlint has no Storybook plugin. The docs
-apps lint Markdown and MDX there because Oxlint can't parse them. Neither
-needs type information.
+`comment-length` is dropped. The docs apps still run ESLint on Markdown and
+MDX, because Oxlint can't parse them.
+
+storybook runs `eslint-plugin-storybook` through Oxlint's `jsPlugins`, with
+the plugin's recommended rules apart from `hierarchy-separator` and
+`prefer-pascal-case`. `jsPlugins` is in alpha and outside semver, so after
+upgrading Oxlint, check that the `storybook/*` rules still report on a bad
+story. The plugin lists `eslint` as a peer, so storybook keeps it installed.
 
 `no-useless-assignment` and `react/require-render-return` are in Oxlint's
 nursery category, so check what they newly report when upgrading Oxlint.
