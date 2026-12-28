@@ -1,3 +1,4 @@
+import { describe, expect, test } from "vitest";
 import { getHopQuery } from "../objects/Hop.js";
 import {
   InvoiceDataFromJson,

@@ -1,5 +1,6 @@
 import { hexToBytes } from "@lightsparkdev/core";
 import { createHmac } from "crypto";
+import { describe, expect, test } from "vitest";
 import type LightsparkClient from "../client.js";
 import { RemoteSigningWebhookHandler } from "../webhooks.js";
 

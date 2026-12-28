@@ -1,4 +1,4 @@
-import { expect } from "@jest/globals";
+import { describe, expect, test } from "vitest";
 import WebhookEventType from "../objects/WebhookEventType.js";
 import { verifyAndParseWebhook } from "../webhooks.js";
 

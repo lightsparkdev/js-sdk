@@ -5,9 +5,9 @@
  * 3. yarn workspace @lightsparkdev/wallet-sdk test
  */
 
-import { describe, expect, test } from "@jest/globals";
 import { mapCurrencyAmount, pollUntil, round } from "@lightsparkdev/core";
 import dayjs from "dayjs";
+import { describe, expect, test } from "vitest";
 import LightsparkClient from "../../client.js";
 import { getCredentialsFromEnvOrThrow } from "../../env.js";
 import { DecodeInvoice } from "../../graphql/DecodeInvoice.js";

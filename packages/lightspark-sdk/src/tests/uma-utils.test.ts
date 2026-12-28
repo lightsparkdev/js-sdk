@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, jest, test } from "@jest/globals";
+import { beforeEach, describe, expect, test, vi, type Mock } from "vitest";
 import LightsparkClient from "../client.js";
 import { AccountTokenAuthProvider } from "../index.js";
 import { TESTS_TIMEOUT } from "./integration/constants.js";
@@ -15,14 +15,14 @@ const lightsparkClient = new LightsparkClient(
 
 describe("UmaUtils", () => {
   beforeEach(() => {
-    jest.spyOn(lightsparkClient, "getUtcDateTime");
+    vi.spyOn(lightsparkClient, "getUtcDateTime");
   });
 
   test(
     "Should return same uma identifier hash for same month",
     async () => {
       const privKeyBytes = new TextEncoder().encode("xyz");
-      (lightsparkClient.getUtcDateTime as jest.Mock).mockReturnValue(
+      (lightsparkClient.getUtcDateTime as Mock).mockReturnValue(
         new Date(Date.UTC(2021, 0, 1, 0, 0, 0)),
       );
       const hashedUma = await lightsparkClient.hashUmaIdentifier(
@@ -44,7 +44,7 @@ describe("UmaUtils", () => {
     "Should return different uma identifier hash for different months",
     async () => {
       const privKeyBytes = new TextEncoder().encode("xyz");
-      (lightsparkClient.getUtcDateTime as jest.Mock).mockReturnValue(
+      (lightsparkClient.getUtcDateTime as Mock).mockReturnValue(
         new Date(Date.UTC(2021, 0, 1, 0, 0, 0)),
       );
       const hashedUma = await lightsparkClient.hashUmaIdentifier(
@@ -52,7 +52,7 @@ describe("UmaUtils", () => {
         privKeyBytes,
       );
 
-      (lightsparkClient.getUtcDateTime as jest.Mock).mockReturnValue(
+      (lightsparkClient.getUtcDateTime as Mock).mockReturnValue(
         new Date(Date.UTC(2021, 1, 1, 0, 0, 0)),
       );
       const hashedUmaNewMonth = await lightsparkClient.hashUmaIdentifier(

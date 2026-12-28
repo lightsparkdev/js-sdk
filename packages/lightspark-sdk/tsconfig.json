@@ -4,7 +4,9 @@
     "exactOptionalPropertyTypes": false,
     /* Allow implicit any due to generated files. TODO look into resolving
          implicit any for generated files or move them out of the type checks */
-    "noImplicitAny": false
+    "noImplicitAny": false,
+    // Tests import their globals from vitest.
+    "types": ["node"]
   },
   "include": ["src"],
   "exclude": ["node_modules", "dist"]
