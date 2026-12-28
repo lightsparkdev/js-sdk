@@ -14,15 +14,14 @@
   ],
   "scripts": {
     "sync": "./sync.sh",
-    "test": "node --experimental-vm-modules $(yarn bin jest) --no-cache --runInBand --bail"
+    "test": "vitest run"
   },
   "dependencies": {
     "@lightsparkdev/core": "1.5.3"
   },
   "devDependencies": {
-    "jest": "^29.6.2",
-    "ts-jest": "^29.1.1",
-    "typescript": "^5.9.3"
+    "vite": "^8.0.14",
+    "vitest": "^5.1.2"
   },
   "main": "crypto.cjs",
   "types": "crypto.d.ts",

@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import { wasm_handle_remote_signing_webhook_event } from "../crypto.cjs";
 import { hexToBytes } from "@lightsparkdev/core";
 
