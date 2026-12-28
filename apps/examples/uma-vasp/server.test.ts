@@ -1,4 +1,4 @@
-import { jest } from "@jest/globals";
+import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import supertest from "supertest";
 import { createRequire } from "node:module";
 
@@ -55,13 +55,17 @@ describe("Test server routes", () => {
   let server: ReturnType<typeof app.listen>;
   let request = supertest(app);
 
-  beforeAll((done) => {
-    server = app.listen(settings.umaVasp.port, done);
+  beforeAll(async () => {
+    await new Promise<void>((resolve) => {
+      server = app.listen(settings.umaVasp.port, resolve);
+    });
     request = supertest(server);
   });
 
-  afterAll((done) => {
-    server.close(done);
+  afterAll(async () => {
+    await new Promise<void>((resolve, reject) =>
+      server.close((err) => (err ? reject(err) : resolve())),
+    );
   });
 
   test.each([
@@ -71,7 +75,7 @@ describe("Test server routes", () => {
     const user = await userService.getUserByUma(
       process.env.LIGHTSPARK_UMA_RECEIVER_USER,
     );
-    jest
+    vi
       .spyOn(userService, "getCallingUserFromRequest")
       .mockResolvedValueOnce(user);
     try {
@@ -81,7 +85,7 @@ describe("Test server routes", () => {
       expect(response.status).toBe(400);
       expect(response.body).toMatchObject({ status: "ERROR", code });
     } finally {
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     }
   });
 

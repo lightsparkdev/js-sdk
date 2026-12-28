@@ -32,7 +32,7 @@ LIGHTSPARK_UMA_SIGNING_PUBKEY="04419c5467ea563f0010fd614f85e885ac99c21b8e8d41624
 LIGHTSPARK_UMA_SIGNING_PRIVKEY="77e891f0ecd265a3cda435eaa73792233ebd413aeb0dbb66f2940babfc9a2667"
 
 if [ "${1:-}" == "test" ]; then
-  TEST_CMD="node --experimental-vm-modules $(yarn bin jest) --no-cache --runInBand --bail"
+  TEST_CMD="$(yarn bin vitest) run --testTimeout 60000"
 elif [ "${1:-}" == "start" ]; then
   TEST_CMD="yarn start"
 else
