@@ -1,5 +1,6 @@
 // add tests for convertCurrencyAmountValue function
 
+import { describe, expect, it } from "vitest";
 import {
   convertCurrencyAmountValue,
   CurrencyUnit,
@@ -295,67 +296,69 @@ describe("localeToCurrencySymbol", () => {
 });
 
 describe("separateCurrencyStrParts", () => {
-  const usdFormatted = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(5);
-  expect(separateCurrencyStrParts(usdFormatted)).toEqual({
-    amount: "5.00",
-    symbol: "$",
-  });
+  it("splits formatted amounts into amount and symbol", () => {
+    const usdFormatted = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+    }).format(5);
+    expect(separateCurrencyStrParts(usdFormatted)).toEqual({
+      amount: "5.00",
+      symbol: "$",
+    });
 
-  const gbpFormatted = new Intl.NumberFormat("en-GB", {
-    style: "currency",
-    currency: "GBP",
-  }).format(5);
-  expect(separateCurrencyStrParts(gbpFormatted)).toEqual({
-    amount: "5.00",
-    symbol: "£",
-  });
+    const gbpFormatted = new Intl.NumberFormat("en-GB", {
+      style: "currency",
+      currency: "GBP",
+    }).format(5);
+    expect(separateCurrencyStrParts(gbpFormatted)).toEqual({
+      amount: "5.00",
+      symbol: "£",
+    });
 
-  const eurFormatted = new Intl.NumberFormat("en-IE", {
-    style: "currency",
-    currency: "EUR",
-  }).format(5);
-  expect(separateCurrencyStrParts(eurFormatted)).toEqual({
-    amount: "5.00",
-    symbol: "€",
-  });
+    const eurFormatted = new Intl.NumberFormat("en-IE", {
+      style: "currency",
+      currency: "EUR",
+    }).format(5);
+    expect(separateCurrencyStrParts(eurFormatted)).toEqual({
+      amount: "5.00",
+      symbol: "€",
+    });
 
-  const inrFormatted = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-  }).format(5);
-  expect(separateCurrencyStrParts(inrFormatted)).toEqual({
-    amount: "5.00",
-    symbol: "₹",
-  });
+    const inrFormatted = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+    }).format(5);
+    expect(separateCurrencyStrParts(inrFormatted)).toEqual({
+      amount: "5.00",
+      symbol: "₹",
+    });
 
-  const brlFormatted = new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  }).format(5);
-  expect(separateCurrencyStrParts(brlFormatted)).toEqual({
-    amount: "5,00",
-    symbol: "R$",
-  });
+    const brlFormatted = new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    }).format(5);
+    expect(separateCurrencyStrParts(brlFormatted)).toEqual({
+      amount: "5,00",
+      symbol: "R$",
+    });
 
-  const arsFormatted = new Intl.NumberFormat("es-AR", {
-    style: "currency",
-    currency: "ARS",
-  }).format(5);
-  expect(separateCurrencyStrParts(arsFormatted)).toEqual({
-    amount: "5,00",
-    symbol: "$",
-  });
+    const arsFormatted = new Intl.NumberFormat("es-AR", {
+      style: "currency",
+      currency: "ARS",
+    }).format(5);
+    expect(separateCurrencyStrParts(arsFormatted)).toEqual({
+      amount: "5,00",
+      symbol: "$",
+    });
 
-  const mxnFormatted = new Intl.NumberFormat("es-MX", {
-    style: "currency",
-    currency: "MXN",
-  }).format(5);
-  expect(separateCurrencyStrParts(mxnFormatted)).toEqual({
-    amount: "5.00",
-    symbol: "$",
+    const mxnFormatted = new Intl.NumberFormat("es-MX", {
+      style: "currency",
+      currency: "MXN",
+    }).format(5);
+    expect(separateCurrencyStrParts(mxnFormatted)).toEqual({
+      amount: "5.00",
+      symbol: "$",
+    });
   });
 });
 

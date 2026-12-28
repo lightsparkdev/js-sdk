@@ -1,17 +1,17 @@
-import { jest } from "@jest/globals";
+import { describe, expect, it, vi } from "vitest";
 import { pollUntil } from "../pollUntil.js";
 
 describe("pollUntil", () => {
   const error = new Error("temporary failure");
   const read = () =>
-    jest
+    vi
       .fn<() => Promise<string>>()
       .mockRejectedValueOnce(error)
       .mockResolvedValue("ready");
   const done = (value: string) => ({ stopPolling: true, value });
 
   it("retries only errors accepted by the predicate", async () => {
-    const shouldRetry = jest.fn((e: unknown) => e === error);
+    const shouldRetry = vi.fn((e: unknown) => e === error);
     await expect(pollUntil(read(), done, 2, 0, shouldRetry)).resolves.toBe(
       "ready",
     );

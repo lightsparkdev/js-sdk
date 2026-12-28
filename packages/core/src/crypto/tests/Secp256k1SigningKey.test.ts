@@ -1,4 +1,4 @@
-import { describe, expect, test } from "@jest/globals";
+import { describe, expect, test } from "vitest";
 import { bytesToHex, hexToBytes } from "../../utils/hex.js";
 import { Secp256k1SigningKey } from "../SigningKey.js";
 

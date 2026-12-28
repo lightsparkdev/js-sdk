@@ -1,5 +1,4 @@
-import { beforeEach, jest } from "@jest/globals";
-
+import { beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 import type AuthProvider from "../../auth/AuthProvider.js";
 import type { CryptoInterface } from "../../crypto/crypto.js";
 import type NodeKeyCache from "../../crypto/NodeKeyCache.js";
@@ -7,15 +6,11 @@ import type { SigningKey } from "../../crypto/SigningKey.js";
 import { SigningKeyType } from "../../crypto/types.js";
 import LightsparkException from "../../LightsparkException.js";
 import type Query from "../Query.js";
+import Requester from "../Requester.js";
 
-/* Mocking ESM modules (when running node with --experimental-vm-modules)
-   requires unstable_mockModule, see https://bit.ly/433nRV1 */
-jest.unstable_mockModule("graphql-ws", () => ({
-  __esModule: true,
-  createClient: jest.fn(),
+vi.mock("graphql-ws", () => ({
+  createClient: vi.fn(),
 }));
-/* Since Requester uses graphql-ws we need a dynamic import after the above mock */
-const { default: Requester } = await import("../Requester.js");
 
 describe("Requester", () => {
   const schemaEndpoint = "graphql";
@@ -30,19 +25,19 @@ describe("Requester", () => {
 
   beforeEach(() => {
     nodeKeyCache = {
-      getKey: jest.fn(),
-      hasKey: jest.fn(),
+      getKey: vi.fn(),
+      hasKey: vi.fn(),
     } as unknown as NodeKeyCache;
 
     authProvider = {
-      addAuthHeaders: jest.fn((headers: Record<string, string>) =>
+      addAuthHeaders: vi.fn((headers: Record<string, string>) =>
         Promise.resolve({
           ...headers,
           "X-Test": "1",
         }),
       ),
-      isAuthorized: jest.fn(() => Promise.resolve(true)),
-      addWsConnectionParams: jest.fn((params: Record<string, unknown>) =>
+      isAuthorized: vi.fn(() => Promise.resolve(true)),
+      addWsConnectionParams: vi.fn((params: Record<string, unknown>) =>
         Promise.resolve({
           ...params,
           ws: true,
@@ -52,28 +47,28 @@ describe("Requester", () => {
 
     signingKey = {
       type: SigningKeyType.RSASigningKey,
-      sign: jest.fn((_data: Uint8Array) =>
+      sign: vi.fn((_data: Uint8Array) =>
         Promise.resolve(new Uint8Array([1, 2, 3])),
       ),
     } satisfies SigningKey;
 
     cryptoImpl = {
-      decryptSecretWithNodePassword: jest.fn(() =>
+      decryptSecretWithNodePassword: vi.fn(() =>
         Promise.resolve(new ArrayBuffer(0)),
       ),
-      generateSigningKeyPair: jest.fn(() =>
+      generateSigningKeyPair: vi.fn(() =>
         Promise.resolve({
           publicKey: "",
           privateKey: "",
         }),
       ),
-      serializeSigningKey: jest.fn(() => Promise.resolve(new ArrayBuffer(0))),
-      getNonce: jest.fn(() => Promise.resolve(123)),
-      sign: jest.fn(() => Promise.resolve(new ArrayBuffer(0))),
-      importPrivateSigningKey: jest.fn(() => Promise.resolve("")),
+      serializeSigningKey: vi.fn(() => Promise.resolve(new ArrayBuffer(0))),
+      getNonce: vi.fn(() => Promise.resolve(123)),
+      sign: vi.fn(() => Promise.resolve(new ArrayBuffer(0))),
+      importPrivateSigningKey: vi.fn(() => Promise.resolve("")),
     } satisfies CryptoInterface;
 
-    fetchImpl = jest.fn(() =>
+    fetchImpl = vi.fn(() =>
       Promise.resolve({
         ok: true,
         json: () =>
@@ -102,7 +97,7 @@ describe("Requester", () => {
           foo: (rawData as { foo: string }).foo,
         }),
       };
-      jest.spyOn(requester, "makeRawRequest").mockResolvedValue({ foo: "bar" });
+      vi.spyOn(requester, "makeRawRequest").mockResolvedValue({ foo: "bar" });
       const result = await requester.executeQuery(query);
       expect(result).toEqual({ foo: "bar" });
     });
@@ -140,7 +135,7 @@ describe("Requester", () => {
       const variables = { padding: "x".repeat(2048) };
       await requester.makeRawRequest("query TestQuery { foo }", variables);
 
-      const [, init] = jest.mocked(fetchImpl).mock.calls[0];
+      const [, init] = vi.mocked(fetchImpl).mock.calls[0];
       expect(init?.headers).toMatchObject({ "Content-Encoding": "deflate" });
       // DecompressionStream, unlike zlib's inflate, rejects bytes after the end of the stream.
       const inflated = await new Response(
@@ -188,7 +183,7 @@ describe("Requester", () => {
     });
 
     it("throws on failed response", async () => {
-      fetchImpl = jest.fn(() =>
+      fetchImpl = vi.fn(() =>
         Promise.resolve({
           ok: false,
           statusText: "Bad Request",
@@ -216,7 +211,7 @@ describe("Requester", () => {
     });
 
     it("throws if response has no data and errors", async () => {
-      fetchImpl = jest.fn(() =>
+      fetchImpl = vi.fn(() =>
         Promise.resolve({
           ok: true,
           json: () =>
@@ -322,7 +317,7 @@ describe("Requester", () => {
 
   describe("signing logic", () => {
     it("signs an expiration one hour ahead in whole UTC seconds", async () => {
-      (nodeKeyCache.getKey as jest.Mock).mockReturnValue(signingKey);
+      (nodeKeyCache.getKey as Mock).mockReturnValue(signingKey);
       const requester = new Requester(
         nodeKeyCache,
         schemaEndpoint,
@@ -333,8 +328,8 @@ describe("Requester", () => {
         undefined,
         fetchImpl,
       );
-      const spy = jest.spyOn(signingKey, "sign");
-      jest.useFakeTimers({ now: new Date("2024-02-29T23:30:15.987Z") });
+      const spy = vi.spyOn(signingKey, "sign");
+      vi.useFakeTimers({ now: new Date("2024-02-29T23:30:15.987Z") });
       try {
         await requester.makeRawRequest(
           "query TestQuery { foo }",
@@ -346,12 +341,12 @@ describe("Requester", () => {
           expires_at: "2024-03-01T00:30:15Z",
         });
       } finally {
-        jest.useRealTimers();
+        vi.useRealTimers();
       }
     });
 
     it("throws if signingKey is missing", async () => {
-      (nodeKeyCache.getKey as jest.Mock).mockReturnValue(undefined);
+      (nodeKeyCache.getKey as Mock).mockReturnValue(undefined);
       const requester = new Requester(
         nodeKeyCache,
         schemaEndpoint,

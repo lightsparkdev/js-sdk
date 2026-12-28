@@ -1,16 +1,15 @@
-import { afterEach, beforeEach, jest } from "@jest/globals";
-
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Logger, LoggingLevel } from "../Logger.js";
 
 describe("Logger", () => {
   beforeEach(() => {
-    jest.spyOn(console, "log").mockImplementation(() => {});
-    jest.spyOn(console, "warn").mockImplementation(() => {});
-    jest.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
   });
 
   it("parses supported level name casings (UPPER, lower, Title)", () => {
@@ -38,7 +37,7 @@ describe("Logger", () => {
   });
 
   it("debug only logs when enabled and level is Trace or Debug", () => {
-    const logSpy = jest.spyOn(console, "log").mockImplementation(() => {});
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
     const logger = new Logger("ctx", {
       enabled: true,

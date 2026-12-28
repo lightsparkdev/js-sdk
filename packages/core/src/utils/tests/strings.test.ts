@@ -1,5 +1,6 @@
 // Copyright ©, 2026-present, Lightspark Group, Inc. - All Rights Reserved
 
+import { describe, expect, it } from "vitest";
 import { stripNonPrintable } from "../strings.js";
 
 describe("stripNonPrintable", () => {

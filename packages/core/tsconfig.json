@@ -1,5 +1,9 @@
 {
   "extends": "@lightsparkdev/tsconfig/base.json",
+  "compilerOptions": {
+    // Tests import their globals from vitest.
+    "types": ["node"]
+  },
   "include": ["src", "src/crypto/types.ts"],
   "exclude": ["node_modules", "dist"]
 }
