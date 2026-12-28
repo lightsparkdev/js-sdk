@@ -2,6 +2,6 @@
   "extends": "@lightsparkdev/tsconfig/ts-node-app.json",
   "compilerOptions": {
     "noEmit": true,
-    "types": ["node", "jest"]
+    "types": ["node"]
   }
 }

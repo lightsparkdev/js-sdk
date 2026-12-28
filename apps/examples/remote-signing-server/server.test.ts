@@ -1,9 +1,10 @@
-import { jest } from "@jest/globals";
+import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
 import { LightsparkClient } from "@lightsparkdev/lightspark-sdk";
 import supertest from "supertest";
 import { createRequire } from "node:module";
+import { app } from "./src/index.js";
 // Route tests must not depend on a developer's ~/.lightsparkapienv file.
-jest.unstable_mockModule("@lightsparkdev/lightspark-sdk/env", () => ({
+vi.mock("@lightsparkdev/lightspark-sdk/env", () => ({
   getCredentialsFromEnvOrThrow: () => ({
     apiTokenClientId: "test-client",
     apiTokenClientSecret: "test-secret",
@@ -12,7 +13,6 @@ jest.unstable_mockModule("@lightsparkdev/lightspark-sdk/env", () => ({
     baseUrl: "api.example.com",
   }),
 }));
-const { app } = await import("./src/index.js");
 
 const require = createRequire(import.meta.url);
 const settings = require("../settings.json") as {
@@ -23,17 +23,21 @@ describe("Test server routes", () => {
   let server: ReturnType<typeof app.listen>;
   let request = supertest(app);
 
-  beforeAll((done) => {
-    server = app.listen(settings.remoteSigningServer, done);
+  beforeAll(async () => {
+    await new Promise<void>((resolve) => {
+      server = app.listen(settings.remoteSigningServer, resolve);
+    });
     request = supertest(server);
   });
 
-  afterAll((done) => {
-    server.close(done);
+  afterAll(async () => {
+    await new Promise<void>((resolve, reject) =>
+      server.close((err) => (err ? reject(err) : resolve())),
+    );
   });
 
   test("posts successfully to the /lightspark-webhook endpoint", async () => {
-    jest
+    vi
       .spyOn(LightsparkClient.prototype, "executeRawQuery")
       .mockReturnValue(Promise.resolve("mock-query-response"));
     const response = await request
@@ -50,7 +54,7 @@ describe("Test server routes", () => {
   });
 
   test("error reponse from /lightspark-webhook webhook data is invalid", async () => {
-    jest
+    vi
       .spyOn(LightsparkClient.prototype, "executeRawQuery")
       .mockReturnValue(Promise.resolve("mock-query-response"));
     const response = await request
