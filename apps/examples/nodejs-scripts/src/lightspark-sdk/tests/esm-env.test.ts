@@ -16,6 +16,7 @@ import {
   verifyAndParseWebhook,
 } from "@lightsparkdev/lightspark-sdk";
 import { getCredentialsFromEnvOrThrow } from "@lightsparkdev/lightspark-sdk/env";
+import { describe, expect, it } from "vitest";
 
 describe("esm environment", () => {
   it("should be able to import modules from lightspark-sdk", () => {
