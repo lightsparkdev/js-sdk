@@ -6,7 +6,7 @@ inputs:
     required: true
   node-version:
     description: Release Node.js version
-    default: "22.14.0"
+    default: "24.24.0"
   mode:
     description: immutable or lockfile
     default: immutable
