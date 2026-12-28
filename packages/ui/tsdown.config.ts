@@ -24,6 +24,12 @@ export default defineConfig({
       to: "dist/styles/fonts/LightsparkIcons",
     },
   ],
+  deps: {
+    // useDebounce takes DebounceSettings's type from lodash, which isn't a
+    // dependency, so tsdown would try to inline its CommonJS declarations
+    // (which rolldown-plugin-dts can't bundle) instead of importing them.
+    neverBundle: ["lodash"],
+  },
   plugins: [svgr()],
   css: {
     inject: true,
