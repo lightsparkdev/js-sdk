@@ -27,7 +27,10 @@ that supply a generic call's type argument, such as
 `} as Name;`
 ([oxc-project/tsgolint#1569](https://github.com/oxc-project/tsgolint/issues/1569)).
 Those packages no longer run ESLint, so nothing checks casts in those files.
-Turn the rule back on once tsgolint fixes #1569.
+tsgolint 7.1 also reports casts inside generic callbacks such as `.map()` and
+`useMemo()`; those lines carry `oxlint-disable-next-line` comments that cite
+#1569. Turn the rule back on, and remove those comments, once tsgolint fixes
+#1569.
 
 These ESLint rules have no Oxlint counterpart and aren't needed:
 
