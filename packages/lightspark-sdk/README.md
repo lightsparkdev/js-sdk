@@ -98,7 +98,7 @@ Several examples of SDK usage are included in the top-level `examples` directory
 
 ### Node scripts:
 
-Try the node script examples using ts-node!
+Try the node script examples using tsx!
 
 You'll need to set the following environment variables:
 
@@ -118,5 +118,5 @@ Then, run the examples:
 ```bash
 $ cd examples/node-scripts
 $ npm install
-$ npx ts-node createInvoice.ts -a "100" -m "Whasssupppp"
+$ npx tsx createInvoice.ts -a "100" -m "Whasssupppp"
 ```

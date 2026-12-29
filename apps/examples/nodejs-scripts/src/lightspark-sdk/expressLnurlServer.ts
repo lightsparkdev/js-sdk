@@ -30,7 +30,7 @@ const LNURL_NODE_UUID = process.env.LIGHTSPARK_LNURL_NODE_UUID;
 const LNURL_USERNAME = process.env.LIGHTSPARK_LNURL_USERNAME || "ls_test";
 // To run the webserver, run this command from the examples/node_scripts directory:
 // $ npm i
-// $ ts-node expressLnurlServer.ts
+// $ npx tsx expressLnurlServer.ts
 //
 // By default the server will run on port 3000. You can make a request to the API through
 // curl to make sure the server is working properly (replace ls_test with the username you have

@@ -1,4 +1,4 @@
-#!/usr/bin/env ts-node
+#!/usr/bin/env tsx
 // Copyright ©, 2023-present, Lightspark Group, Inc. - All Rights Reserved
 
 import {

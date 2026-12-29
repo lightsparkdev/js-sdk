@@ -10,8 +10,8 @@
   "scripts": {
     "build": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" -p .",
     "clean": "rm -rf dist",
-    "cli:watch": "nodemon --watch 'src/**/*.ts' --exec 'node --loader ts-node/esm' src/index.ts",
-    "cli": "node --loader ts-node/esm src/index.ts",
+    "cli:watch": "nodemon --watch 'src/**/*.ts' --exec tsx src/index.ts",
+    "cli": "tsx src/index.ts",
     "format:fix": "bun fmt src --no-script",
     "format": "bun fmt src --check --no-script",
     "lint:fix": "oxlint --fix",
@@ -19,7 +19,7 @@
     "lint": "oxlint",
     "local": "sudo npm i -g && uma-vasp",
     "refresh": "rm -rf ./node_modules ./package-lock.json && yarn install",
-    "start:windows": "nodemon --watch 'src/**/*.ts' --exec \"npx ts-node\" src/index.ts",
+    "start:windows": "nodemon --watch 'src/**/*.ts' --exec tsx src/index.ts",
     "test": "./test.sh",
     "types": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\"",
     "types:watch": "tsc-absolute --watch"
@@ -34,8 +34,8 @@
     "nodemon": "^3.1.14",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
-    "ts-node": "^10.9.2",
     "tsc-absolute": "^1.0.1",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3"
   },
   "dependencies": {
