@@ -2,7 +2,7 @@
 
 Shared Oxlint configs for every JS package. A package opts in with an
 `.oxlintrc.json` that extends the matching preset. The presets started as
-ports of `@lightsparkdev/eslint-config`:
+ports of `@lightsparkdev/eslint-config`, which has since been removed:
 
 | Preset           | Ported from ESLint config                |
 | ---------------- | ---------------------------------------- |

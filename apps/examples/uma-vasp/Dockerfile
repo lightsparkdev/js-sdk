@@ -9,7 +9,6 @@ COPY package.json yarn.lock .yarnrc.yml ./
 COPY apps/examples/uma-vasp/package.json ./apps/examples/uma-vasp/
 COPY packages/lightspark-sdk/package.json ./packages/lightspark-sdk/
 COPY packages/core/package.json packages/core/
-COPY packages/eslint-config/package.json ./packages/eslint-config/
 COPY packages/tsconfig/package.json ./packages/tsconfig/
 COPY .yarn/releases ./.yarn/releases
 
@@ -23,7 +22,6 @@ COPY turbo.json LICENSE ./
 COPY apps/examples/uma-vasp ./apps/examples/uma-vasp/
 COPY packages/lightspark-sdk ./packages/lightspark-sdk/
 COPY packages/core ./packages/core/
-COPY packages/eslint-config ./packages/eslint-config/
 COPY packages/tsconfig ./packages/tsconfig/
 
 RUN yarn turbo run build --filter='@lightsparkdev/uma-vasp'
