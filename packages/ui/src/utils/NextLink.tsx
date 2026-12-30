@@ -12,6 +12,18 @@ import { type SimpleTypographyProps } from "../components/typography/types.js";
 type NextLinkModule = typeof import("next/link.js");
 type NextLinkProps = ComponentProps<NextLinkModule["default"]>;
 
+/* next is an optional peer, and Vite's production builds replace a missing
+   optional peer with an empty module instead of failing the import. Only a
+   component React can render replaces the plain link. */
+function isLinkComponent(
+  value: unknown,
+): value is ComponentType<NextLinkProps> {
+  return (
+    typeof value === "function" ||
+    (typeof value === "object" && value !== null && "$$typeof" in value)
+  );
+}
+
 type NextLinkWrapperProps = {
   href: string;
   /* NextLink allows children for flexibility. text may alternatively passed in with a
@@ -42,8 +54,10 @@ export function NextLink({
         /* We need to dynamically load NextLink because it globally references process which doesn't
            exist in the browser and causes vite bundles to have a reference error */
         const nextLinkModule = await import("next/link.js");
-        NextLinkRef.current =
-          nextLinkModule.default as unknown as ComponentType<NextLinkProps>;
+        const link: unknown = nextLinkModule.default;
+        if (isLinkComponent(link)) {
+          NextLinkRef.current = link;
+        }
       } catch {
         /* ignore, will fallback to default link */
       }
