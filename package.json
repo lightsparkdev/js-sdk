@@ -78,5 +78,5 @@
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26"
   },
-  "packageManager": "yarn@4.13.0"
+  "packageManager": "yarn@4.19.0"
 }
