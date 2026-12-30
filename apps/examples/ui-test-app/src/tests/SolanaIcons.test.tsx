@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { describe, expect, test } from "vitest";
 
 import { NetworkSolana, TokenSolana } from "@lightsparkdev/ui/icons";
 import { render } from "@testing-library/react";

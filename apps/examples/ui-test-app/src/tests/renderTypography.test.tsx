@@ -1,4 +1,5 @@
 import { renderTypography } from "@lightsparkdev/ui/components/typography/renderTypography";
+import { describe, test } from "vitest";
 
 describe("renderTypography", () => {
   test("should properly infer argument types and raise errors for invalid values", () => {

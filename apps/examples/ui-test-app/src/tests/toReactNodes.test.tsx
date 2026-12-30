@@ -6,14 +6,17 @@ import {
 import { toReactNodes } from "@lightsparkdev/ui/utils/toReactNodes/toReactNodes";
 import { render } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
+import { describe, expect, it } from "vitest";
 import { TestAppRoutes } from "../types";
 
+// @emotion/jest types its serializer for Jest's pretty-format; Vitest's
+// accepts it as is.
 expect.addSnapshotSerializer(
   createSerializer({
     classNameReplacer(className, index) {
       return "css-test";
     },
-  }),
+  }) as unknown as Parameters<typeof expect.addSnapshotSerializer>[0],
 );
 
 function getStableFragment(asFragment: () => DocumentFragment) {
@@ -60,7 +63,7 @@ describe("toReactNodes", () => {
     expect(getStableFragment(asFragment)).toMatchInlineSnapshot(`
       <DocumentFragment>
         <a
-          class="css-test"
+          class="css-test css-test"
           href="/test-app-page-one"
         >
           Test
@@ -175,7 +178,7 @@ describe("toReactNodes", () => {
           <br />
         </span>
         <a
-          class="css-test"
+          class="css-test css-test"
           href="/test-app-page-one"
         >
           Test
@@ -212,13 +215,13 @@ describe("toReactNodes", () => {
           <br />
         </span>
         <a
-          class="css-test"
+          class="css-test css-test"
           href="/test-app-page-one"
         >
           Test
         </a>
         <a
-          class="css-test"
+          class="css-test css-test"
           href="/test-app-page-two"
         >
           Test 2

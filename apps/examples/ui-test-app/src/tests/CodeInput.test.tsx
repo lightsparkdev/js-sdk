@@ -1,13 +1,13 @@
-import { jest } from "@jest/globals";
 import { CodeInput } from "@lightsparkdev/ui/components/CodeInput/CodeInput";
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render } from "./render";
 
 describe("CodeInput", () => {
   beforeEach(() => {
-    const mockClipboardReadWithoutNumbers = jest.fn(() =>
+    const mockClipboardReadWithoutNumbers = vi.fn(() =>
       Promise.resolve("sdkjfnsd"),
     );
     // `userEvent.setup()` may install `navigator.clipboard` as a getter-only prop.
@@ -27,8 +27,8 @@ describe("CodeInput", () => {
   });
 
   it("accepts a whole SMS code without keyboard or paste events", () => {
-    const onChange = jest.fn();
-    const onSubmit = jest.fn();
+    const onChange = vi.fn();
+    const onSubmit = vi.fn();
     render(
       <CodeInput codeLength={6} onChange={onChange} onSubmit={onSubmit} />,
     );
@@ -43,7 +43,7 @@ describe("CodeInput", () => {
   });
 
   it("handles autofill that sets the value before dispatching input", () => {
-    const onChange = jest.fn();
+    const onChange = vi.fn();
     render(<CodeInput codeLength={6} onChange={onChange} />);
     const field = screen.getAllByRole<HTMLInputElement>("textbox")[0];
     field.value = "012345";

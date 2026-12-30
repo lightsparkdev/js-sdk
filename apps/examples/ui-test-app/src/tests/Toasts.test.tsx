@@ -1,6 +1,7 @@
 import { Toasts } from "@lightsparkdev/ui/components/Toasts";
 import { screen, waitFor } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
+import { describe, expect, test } from "vitest";
 import { render } from "./render";
 
 describe("Toasts", () => {

@@ -1,28 +1,25 @@
-import { jest } from "@jest/globals";
+import { DataManagerTable } from "@lightsparkdev/ui/components/DataManagerTable/DataManagerTable";
+import { FilterType } from "@lightsparkdev/ui/components/DataManagerTable/filters";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent, {
   PointerEventsCheckLevel,
 } from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
+import { beforeAll, describe, expect, test, vi } from "vitest";
 import { render } from "./render";
 
-jest.unstable_mockModule("react-date-picker", () => ({
+vi.mock("react-date-picker", () => ({
   default: () => null,
 }));
-jest.unstable_mockModule("react-datetime-picker", () => ({
+vi.mock("react-datetime-picker", () => ({
   default: () => null,
 }));
-jest.unstable_mockModule("@wojtekmaj/react-daterange-picker", () => ({
+vi.mock("@wojtekmaj/react-daterange-picker", () => ({
   default: () => null,
 }));
-jest.unstable_mockModule("@wojtekmaj/react-datetimerange-picker", () => ({
+vi.mock("@wojtekmaj/react-datetimerange-picker", () => ({
   default: () => null,
 }));
-
-const { DataManagerTable } =
-  await import("@lightsparkdev/ui/components/DataManagerTable/DataManagerTable");
-const { FilterType } =
-  await import("@lightsparkdev/ui/components/DataManagerTable/filters");
 
 type Row = { id: string };
 type Variables = { ids: string[] | null };
@@ -40,7 +37,7 @@ describe("DataManagerTable ID filter", () => {
   });
 
   async function applyPillFilter(pastedId: string) {
-    const refetch = jest.fn((_variables: Variables) => Promise.resolve({}));
+    const refetch = vi.fn((_variables: Variables) => Promise.resolve({}));
     const user = userEvent.setup({
       pointerEventsCheck: PointerEventsCheckLevel.Never,
     });

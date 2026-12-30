@@ -1,24 +1,22 @@
-import { jest } from "@jest/globals";
+import { DataManagerTable } from "@lightsparkdev/ui/components/DataManagerTable/DataManagerTable";
 import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
+import { describe, expect, test, vi } from "vitest";
 import { render } from "./render";
 
-jest.unstable_mockModule("react-date-picker", () => ({
+vi.mock("react-date-picker", () => ({
   default: () => null,
 }));
-jest.unstable_mockModule("react-datetime-picker", () => ({
+vi.mock("react-datetime-picker", () => ({
   default: () => null,
 }));
-jest.unstable_mockModule("@wojtekmaj/react-daterange-picker", () => ({
+vi.mock("@wojtekmaj/react-daterange-picker", () => ({
   default: () => null,
 }));
-jest.unstable_mockModule("@wojtekmaj/react-datetimerange-picker", () => ({
+vi.mock("@wojtekmaj/react-datetimerange-picker", () => ({
   default: () => null,
 }));
-
-const { DataManagerTable } =
-  await import("@lightsparkdev/ui/components/DataManagerTable/DataManagerTable");
 
 type Row = {
   id: string;
@@ -27,17 +25,17 @@ type Row = {
 describe("DataManagerTable pagination", () => {
   test("does not reuse an old cursor after a page-size request fails", async () => {
     const getComputedStyle = window.getComputedStyle.bind(window);
-    jest
-      .spyOn(window, "getComputedStyle")
-      .mockImplementation((element, pseudoElement) => {
+    vi.spyOn(window, "getComputedStyle").mockImplementation(
+      (element, pseudoElement) => {
         const style = getComputedStyle(element);
         if (pseudoElement) {
           Object.defineProperty(style, "content", { value: '"md"' });
         }
         return style;
-      });
+      },
+    );
     let rejectRefetch: ((error: Error) => void) | undefined;
-    const refetch = jest.fn(
+    const refetch = vi.fn(
       () =>
         new Promise<unknown>((_, reject) => {
           rejectRefetch = reject;

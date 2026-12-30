@@ -3,10 +3,12 @@ import styled from "@emotion/styled";
 import { LinkBase } from "@lightsparkdev/ui/router";
 import { screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import { describe, expect, test } from "vitest";
 import { TestAppRoutes } from "../types";
 import { render } from "./render";
 
-expect.extend(matchers);
+// @emotion/jest types its matchers for Jest's expect; Vitest runs them as is.
+expect.extend(matchers as unknown as Parameters<typeof expect.extend>[0]);
 
 const ComposedLink = styled(LinkBase)({
   color: "rgb(12, 34, 56)",

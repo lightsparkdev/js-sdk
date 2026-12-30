@@ -1,6 +1,6 @@
-import { expect, test } from "@jest/globals";
 import { CopyToClipboardButton } from "@lightsparkdev/ui/components/CopyToClipboardButton";
 import { screen } from "@testing-library/react";
+import { expect, test } from "vitest";
 import { render } from "./render";
 
 test("copy tooltips keep distinct IDs and honor an explicit ID", () => {

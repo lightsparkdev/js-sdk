@@ -1,17 +1,17 @@
-import { jest } from "@jest/globals";
 import { TextInput } from "@lightsparkdev/ui/components/TextInput";
 import { act, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { render } from "./render";
 
 describe("TextInput", () => {
   const noop = () => {};
 
   beforeEach(() => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   test("should leave no pending timer behind when unmounted without subtext", () => {
@@ -19,7 +19,7 @@ describe("TextInput", () => {
 
     unmount();
 
-    expect(jest.getTimerCount()).toBe(0);
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   test("should leave no pending timer behind when unmounted after subtext clears", () => {
@@ -30,7 +30,7 @@ describe("TextInput", () => {
     rerender(<TextInput value="" onChange={noop} />);
     unmount();
 
-    expect(jest.getTimerCount()).toBe(0);
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   test("should keep the hint mounted until the fade-out elapses, then drop it", () => {
@@ -43,7 +43,7 @@ describe("TextInput", () => {
     expect(screen.getByText("A hint")).toBeInTheDocument();
 
     act(() => {
-      jest.advanceTimersByTime(250);
+      vi.advanceTimersByTime(250);
     });
 
     expect(screen.queryByText("A hint")).not.toBeInTheDocument();
@@ -58,7 +58,7 @@ describe("TextInput", () => {
     rerender(<TextInput value="" onChange={noop} hint="A hint" />);
 
     act(() => {
-      jest.advanceTimersByTime(250);
+      vi.advanceTimersByTime(250);
     });
 
     expect(screen.getByText("A hint")).toBeInTheDocument();

@@ -2,6 +2,7 @@ import { TextIconAligner } from "@lightsparkdev/ui/components/TextIconAligner";
 import { link } from "@lightsparkdev/ui/utils/toReactNodes/nodes";
 import { screen, waitFor } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
+import { describe, expect, test } from "vitest";
 import { TestAppRoutes } from "../types";
 import { render } from "./render";
 

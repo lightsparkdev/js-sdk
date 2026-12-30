@@ -1,8 +1,8 @@
-import { expect, test } from "@jest/globals";
 import useFields, {
   type FieldValueArg,
 } from "@lightsparkdev/ui/hooks/useFields";
 import { act, renderHook } from "@testing-library/react";
+import { expect, test } from "vitest";
 
 test("adding and removing validation preserves edits to a plain field", () => {
   const initialProps: { name: FieldValueArg } = { name: "Sam" };

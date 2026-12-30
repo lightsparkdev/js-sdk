@@ -1,5 +1,7 @@
 import { execFileSync } from "node:child_process";
+import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { describe, expect, test } from "vitest";
 
 const timestamps = [
   "2026-01-15T12:34:00.000Z",
@@ -9,12 +11,12 @@ const timestamps = [
 ];
 
 function getLosAngelesConversionResults() {
+  // Vite rewrites new URL("<literal>", import.meta.url) into a served asset
+  // URL, so build the file path from the test's own location instead.
   const dateUtilsURL = pathToFileURL(
-    fileURLToPath(
-      new URL(
-        "../../../../../packages/ui/dist/components/DataManagerTable/date_utils.js",
-        import.meta.url,
-      ),
+    path.resolve(
+      path.dirname(fileURLToPath(import.meta.url)),
+      "../../../../../packages/ui/dist/components/DataManagerTable/date_utils.js",
     ),
   ).href;
   const script = `

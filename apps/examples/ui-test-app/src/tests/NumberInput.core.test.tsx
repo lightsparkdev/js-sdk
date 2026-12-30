@@ -1,15 +1,15 @@
-import { jest } from "@jest/globals";
 import { NumberInput } from "@lightsparkdev/ui/components/NumberInput";
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 import { fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render } from "./render";
 
 describe("NumberInput core", () => {
-  const onChangeSpy = jest.fn();
+  const onChangeSpy = vi.fn();
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it("Renders without error", () => {
@@ -108,7 +108,7 @@ describe("NumberInput core", () => {
   });
 
   it("preserves decimal formatting when invoking the caller's blur callback", async () => {
-    const onBlurSpy = jest.fn();
+    const onBlurSpy = vi.fn();
     const { rerender } = render(
       <NumberInput
         prefix="£"

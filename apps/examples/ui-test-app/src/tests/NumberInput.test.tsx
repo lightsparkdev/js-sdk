@@ -1,6 +1,7 @@
 import { NumberInput } from "@lightsparkdev/ui/components/NumberInput";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { describe, expect, test } from "vitest";
 import { render } from "./render";
 
 describe("NumberInput", () => {
