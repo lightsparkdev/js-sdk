@@ -141,7 +141,7 @@
     "esbuild-plugin-copy": "^2.1.1",
     "esbuild-plugin-svgr": "^2.1.0",
     "graphql": "^16.6.0",
-    "next": "^15.5.29",
+    "next": "^16.5.3",
     "nodemon": "^3.1.14",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
