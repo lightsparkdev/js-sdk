@@ -12,7 +12,7 @@ COPY packages/core/package.json packages/core/
 COPY packages/tsconfig/package.json ./packages/tsconfig/
 COPY .yarn/releases ./.yarn/releases
 
-RUN corepack enable
+RUN npm install -g corepack@0.36.0 && corepack enable
 RUN corepack prepare --activate
 
 # Install the dependencies
