@@ -70,7 +70,6 @@
   "dependencies": {
     "@lightsparkdev/core": "1.5.3",
     "@lightsparkdev/crypto-wasm": "0.1.27",
-    "dayjs": "^1.11.7",
     "dotenv": "^16.3.1",
     "graphql": "^16.6.0",
     "graphql-ws": "^5.11.3",
@@ -85,6 +84,7 @@
     "@types/ws": "^8.5.4",
     "auto-bind": "^5.0.1",
     "bun": "1.4.4",
+    "dayjs": "^1.11.7",
     "nodemon": "^3.1.14",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
