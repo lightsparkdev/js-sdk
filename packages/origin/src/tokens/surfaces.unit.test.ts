@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
 import darkTokens from "../../tokens/figma/origin/Dark.tokens.json";
 import lightTokens from "../../tokens/figma/origin/Light.tokens.json";
 

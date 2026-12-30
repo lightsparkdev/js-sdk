@@ -12,7 +12,7 @@
     "strictNullChecks": true,
     "noImplicitReturns": true,
     "moduleResolution": "node16",
-    "types": ["node", "jest"],
+    "types": ["node"],
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import * as sass from "sass";
+import { describe, expect, it } from "vitest";
 
 const variablesPath = resolve(process.cwd(), "src/tokens/_variables.scss");
 const darkEffectsPath = resolve(process.cwd(), "src/tokens/_dark-effects.scss");
