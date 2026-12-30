@@ -54,7 +54,7 @@
     "test:unit:watch": "vitest",
     "tokens:build": "node scripts/build-tokens.js",
     "icons:extract": "node scripts/extract-icons.mjs",
-    "types": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\"",
+    "types": "tsc",
     "types:watch": "tsc --watch",
     "prepack": "yarn build:styles"
   },
@@ -106,7 +106,7 @@
     "storybook": "^10.6.2",
     "stylelint": "^17.1.1",
     "stylelint-config-standard-scss": "^17.0.0",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vite": "^8.0.14",
     "vitest": "^5.1.2"
   },

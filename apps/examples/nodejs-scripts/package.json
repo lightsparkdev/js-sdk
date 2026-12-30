@@ -11,8 +11,8 @@
     "lint:fix": "oxlint --fix",
     "lint:watch": "nodemon --watch ./src --ext ts,tsx,js,cjs,mjs --exec \"oxlint ./src\"",
     "lint": "oxlint",
-    "test": "node --test src/*/tests/*.test.cjs && node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" && vitest run --dir src --exclude '**/*.test.cjs'",
-    "types": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\"",
+    "test": "node --test src/*/tests/*.test.cjs && tsc && vitest run --dir src --exclude '**/*.test.cjs'",
+    "types": "tsc",
     "types:watch": "tsc-absolute --watch"
   },
   "type": "module",
@@ -27,7 +27,7 @@
     "oxlint-tsgolint": "7.1.2000",
     "tsc-absolute": "^1.0.1",
     "tsx": "^4.23.16",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vite": "^8.0.14",
     "vitest": "^5.1.2"
   },

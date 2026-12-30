@@ -45,7 +45,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" && tsdown",
+    "build": "tsc && tsdown",
     "build:watch": "tsdown --watch --no-clean",
     "clean": "rm -rf dist",
     "dev": "yarn build:watch",
@@ -58,7 +58,7 @@
     "postversion": "yarn build",
     "test": "vitest run --dir src",
     "types:watch": "tsc-absolute --watch",
-    "types": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\""
+    "types": "tsc"
   },
   "license": "Apache-2.0",
   "dependencies": {
@@ -81,7 +81,7 @@
     "publint": "^0.3.9",
     "tsc-absolute": "^1.0.1",
     "tsdown": "^0.23.11",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vite": "^8.0.14",
     "vitest": "^5.1.2"
   },

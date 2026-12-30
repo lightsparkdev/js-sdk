@@ -12,9 +12,9 @@
     "lint": "oxlint",
     "start": "./start.sh",
     "test:start": "./test.sh start",
-    "test": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" && ./test.sh test",
+    "test": "tsc && ./test.sh test",
     "types:watch": "tsc-absolute --watch",
-    "types": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\""
+    "types": "tsc"
   },
   "dependencies": {
     "@lightsparkdev/core": "1.5.3",
@@ -32,7 +32,7 @@
     "supertest": "^6.3.3",
     "tsc-absolute": "^1.0.1",
     "tsx": "^4.23.16",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vite": "^8.0.14",
     "vitest": "^5.1.2"
   },

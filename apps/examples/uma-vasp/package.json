@@ -6,10 +6,10 @@
   "scripts": {
     "start": "./start.sh",
     "clean": "rm -rf dist",
-    "build": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\"",
+    "build": "tsc",
     "start:docker": "node dist/startServer.js",
     "test:start": "./test.sh start",
-    "test": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" -p tsconfig-test.json && ./test.sh test",
+    "test": "tsc -p tsconfig-test.json && ./test.sh test",
     "format": "bun fmt src --check --no-script",
     "format:fix": "bun fmt src --no-script"
   },
@@ -29,7 +29,7 @@
     "nodemon": "^3.1.14",
     "supertest": "^6.3.3",
     "tsx": "^4.23.16",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vite": "^8.0.14",
     "vitest": "^5.1.2"
   },

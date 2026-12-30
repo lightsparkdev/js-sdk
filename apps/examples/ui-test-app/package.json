@@ -9,7 +9,7 @@
   "sideEffects": false,
   "private": true,
   "scripts": {
-    "build": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" && yarn vite build",
+    "build": "tsc && yarn vite build",
     "clean": "rm -rf dist",
     "dev": "yarn build --watch",
     "format:fix": "bun fmt src --no-script",
@@ -19,7 +19,7 @@
     "lint": "oxlint",
     "postversion": "yarn build",
     "start": "yarn vite",
-    "test": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" -p tsconfig-test.json && vitest run",
+    "test": "tsc -p tsconfig-test.json && vitest run",
     "types": "echo \"TODO: Some imports depend on the inheriting app config. May not be possible to run types here separately unless we fix that.\"",
     "types:watch": "echo \"TODO: Some imports depend on the inheriting app config. May not be possible to run types here separately unless we fix that.\""
   },
@@ -54,7 +54,7 @@
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
     "tsc-absolute": "^1.0.1",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vite": "^8.0.14",
     "vitest": "^5.1.2"
   },

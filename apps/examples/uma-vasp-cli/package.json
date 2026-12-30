@@ -8,7 +8,7 @@
     "uma-vasp": "./dist/index.js"
   },
   "scripts": {
-    "build": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\" -p .",
+    "build": "tsc -p .",
     "clean": "rm -rf dist",
     "cli:watch": "nodemon --watch 'src/**/*.ts' --exec tsx src/index.ts",
     "cli": "tsx src/index.ts",
@@ -21,7 +21,7 @@
     "refresh": "rm -rf ./node_modules ./package-lock.json && yarn install",
     "start:windows": "nodemon --watch 'src/**/*.ts' --exec tsx src/index.ts",
     "test": "./test.sh",
-    "types": "node \"$PROJECT_CWD/node_modules/typescript-7/bin/tsc\"",
+    "types": "tsc",
     "types:watch": "tsc-absolute --watch"
   },
   "type": "module",
@@ -36,7 +36,7 @@
     "oxlint-tsgolint": "7.1.2000",
     "tsc-absolute": "^1.0.1",
     "tsx": "^4.23.16",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "@inquirer/prompts": "^1.1.3",
