@@ -67,6 +67,8 @@ export const CurrencyUnit = {
   TRY: "TRY",
   KRW: "KRW",
   AUD: "AUD",
+  JPY: "JPY",
+  NZD: "NZD",
   USDT: "USDT",
   USDC: "USDC",
   USDB: "USDB",
@@ -109,6 +111,8 @@ export const CurrencyUnit = {
   Try: "TRY",
   Krw: "KRW",
   Aud: "AUD",
+  Jpy: "JPY",
+  Nzd: "NZD",
   Usdt: "USDT",
   Usdc: "USDC",
   Usdb: "USDB",
@@ -189,6 +193,8 @@ const standardUnitConversionObj = {
   [CurrencyUnit.TRY]: (v: number) => v,
   [CurrencyUnit.KRW]: (v: number) => v,
   [CurrencyUnit.AUD]: (v: number) => v,
+  [CurrencyUnit.JPY]: (v: number) => v,
+  [CurrencyUnit.NZD]: (v: number) => v,
   [CurrencyUnit.USDT]: (v: number) => v,
   [CurrencyUnit.USDC]: (v: number) => v,
   [CurrencyUnit.USDB]: (v: number) => v,
@@ -268,6 +274,8 @@ const CONVERSION_MAP = {
     [CurrencyUnit.TRY]: toBitcoinConversion,
     [CurrencyUnit.KRW]: toBitcoinConversion,
     [CurrencyUnit.AUD]: toBitcoinConversion,
+    [CurrencyUnit.JPY]: toBitcoinConversion,
+    [CurrencyUnit.NZD]: toBitcoinConversion,
     [CurrencyUnit.USDT]: toBitcoinConversion,
     [CurrencyUnit.USDC]: toBitcoinConversion,
     [CurrencyUnit.USDB]: toBitcoinConversion,
@@ -331,6 +339,8 @@ const CONVERSION_MAP = {
     [CurrencyUnit.TRY]: toMicrobitcoinConversion,
     [CurrencyUnit.KRW]: toMicrobitcoinConversion,
     [CurrencyUnit.AUD]: toMicrobitcoinConversion,
+    [CurrencyUnit.JPY]: toMicrobitcoinConversion,
+    [CurrencyUnit.NZD]: toMicrobitcoinConversion,
     [CurrencyUnit.USDT]: toMicrobitcoinConversion,
     [CurrencyUnit.USDC]: toMicrobitcoinConversion,
     [CurrencyUnit.USDB]: toMicrobitcoinConversion,
@@ -394,6 +404,8 @@ const CONVERSION_MAP = {
     [CurrencyUnit.TRY]: toMillibitcoinConversion,
     [CurrencyUnit.KRW]: toMillibitcoinConversion,
     [CurrencyUnit.AUD]: toMillibitcoinConversion,
+    [CurrencyUnit.JPY]: toMillibitcoinConversion,
+    [CurrencyUnit.NZD]: toMillibitcoinConversion,
     [CurrencyUnit.USDT]: toMillibitcoinConversion,
     [CurrencyUnit.USDC]: toMillibitcoinConversion,
     [CurrencyUnit.USDB]: toMillibitcoinConversion,
@@ -457,6 +469,8 @@ const CONVERSION_MAP = {
     [CurrencyUnit.TRY]: toMillisatoshiConversion,
     [CurrencyUnit.KRW]: toMillisatoshiConversion,
     [CurrencyUnit.AUD]: toMillisatoshiConversion,
+    [CurrencyUnit.JPY]: toMillisatoshiConversion,
+    [CurrencyUnit.NZD]: toMillisatoshiConversion,
     [CurrencyUnit.USDT]: toMillisatoshiConversion,
     [CurrencyUnit.USDC]: toMillisatoshiConversion,
     [CurrencyUnit.USDB]: toMillisatoshiConversion,
@@ -520,6 +534,8 @@ const CONVERSION_MAP = {
     [CurrencyUnit.TRY]: toNanobitcoinConversion,
     [CurrencyUnit.KRW]: toNanobitcoinConversion,
     [CurrencyUnit.AUD]: toNanobitcoinConversion,
+    [CurrencyUnit.JPY]: toNanobitcoinConversion,
+    [CurrencyUnit.NZD]: toNanobitcoinConversion,
     [CurrencyUnit.USDT]: toNanobitcoinConversion,
     [CurrencyUnit.USDC]: toNanobitcoinConversion,
     [CurrencyUnit.USDB]: toNanobitcoinConversion,
@@ -583,6 +599,8 @@ const CONVERSION_MAP = {
     [CurrencyUnit.TRY]: toSatoshiConversion,
     [CurrencyUnit.KRW]: toSatoshiConversion,
     [CurrencyUnit.AUD]: toSatoshiConversion,
+    [CurrencyUnit.JPY]: toSatoshiConversion,
+    [CurrencyUnit.NZD]: toSatoshiConversion,
     [CurrencyUnit.USDT]: toSatoshiConversion,
     [CurrencyUnit.USDC]: toSatoshiConversion,
     [CurrencyUnit.USDB]: toSatoshiConversion,
@@ -639,6 +657,8 @@ const CONVERSION_MAP = {
   [CurrencyUnit.TRY]: standardUnitConversionObj,
   [CurrencyUnit.KRW]: standardUnitConversionObj,
   [CurrencyUnit.AUD]: standardUnitConversionObj,
+  [CurrencyUnit.JPY]: standardUnitConversionObj,
+  [CurrencyUnit.NZD]: standardUnitConversionObj,
   [CurrencyUnit.USDT]: standardUnitConversionObj,
   [CurrencyUnit.USDC]: standardUnitConversionObj,
   [CurrencyUnit.USDB]: standardUnitConversionObj,
@@ -755,6 +775,8 @@ export type CurrencyMap = {
   [CurrencyUnit.TRY]: number;
   [CurrencyUnit.KRW]: number;
   [CurrencyUnit.AUD]: number;
+  [CurrencyUnit.JPY]: number;
+  [CurrencyUnit.NZD]: number;
   [CurrencyUnit.USDT]: number;
   [CurrencyUnit.USDC]: number;
   [CurrencyUnit.USDB]: number;
@@ -821,6 +843,8 @@ export type CurrencyMap = {
     [CurrencyUnit.TRY]: string;
     [CurrencyUnit.KRW]: string;
     [CurrencyUnit.AUD]: string;
+    [CurrencyUnit.JPY]: string;
+    [CurrencyUnit.NZD]: string;
     [CurrencyUnit.USDT]: string;
     [CurrencyUnit.USDC]: string;
     [CurrencyUnit.USDB]: string;
@@ -1075,6 +1099,8 @@ function convertCurrencyAmountValues(
     try: CurrencyUnit.TRY,
     krw: CurrencyUnit.KRW,
     aud: CurrencyUnit.AUD,
+    jpy: CurrencyUnit.JPY,
+    nzd: CurrencyUnit.NZD,
     mibtc: CurrencyUnit.MICROBITCOIN,
     mlbtc: CurrencyUnit.MILLIBITCOIN,
     nbtc: CurrencyUnit.NANOBITCOIN,
@@ -1186,6 +1212,8 @@ export function mapCurrencyAmount(
     try: tryAmount,
     krw,
     aud,
+    jpy,
+    nzd,
     usdt,
     usdc,
     usdb,
@@ -1247,6 +1275,8 @@ export function mapCurrencyAmount(
     [CurrencyUnit.TRY]: tryAmount,
     [CurrencyUnit.KRW]: krw,
     [CurrencyUnit.AUD]: aud,
+    [CurrencyUnit.JPY]: jpy,
+    [CurrencyUnit.NZD]: nzd,
     [CurrencyUnit.MICROBITCOIN]: mibtc,
     [CurrencyUnit.MILLIBITCOIN]: mlbtc,
     [CurrencyUnit.NANOBITCOIN]: nbtc,
@@ -1478,6 +1508,14 @@ export function mapCurrencyAmount(
         value: aud,
         unit: CurrencyUnit.AUD,
       }),
+      [CurrencyUnit.JPY]: formatCurrencyStr({
+        value: jpy,
+        unit: CurrencyUnit.JPY,
+      }),
+      [CurrencyUnit.NZD]: formatCurrencyStr({
+        value: nzd,
+        unit: CurrencyUnit.NZD,
+      }),
       [CurrencyUnit.USDT]: formatCurrencyStr({
         value: usdt,
         unit: CurrencyUnit.USDT,
@@ -1680,6 +1718,10 @@ export const abbrCurrencyUnit = (unit: CurrencyUnitType) => {
       return "KRW";
     case CurrencyUnit.AUD:
       return "AUD";
+    case CurrencyUnit.JPY:
+      return "JPY";
+    case CurrencyUnit.NZD:
+      return "NZD";
   }
   return "Unsupported CurrencyUnit";
 };
@@ -1772,6 +1814,7 @@ export function formatCurrencyStr(
       CurrencyUnit.ILS,
       CurrencyUnit.TRY,
       CurrencyUnit.AUD,
+      CurrencyUnit.NZD,
       CurrencyUnit.HKD,
       CurrencyUnit.SGD,
     ] as string[];

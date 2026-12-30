@@ -403,6 +403,26 @@ describe("formatCurrencyStr", () => {
     expect(currencyMap.formatted.AUD).toBe("$123.45");
   });
 
+  it("should format Japanese yen as whole units", () => {
+    const currencyMap = mapCurrencyAmount({
+      value: 12_345,
+      unit: CurrencyUnit.Jpy,
+    });
+
+    expect(currencyMap.JPY).toBe(12_345);
+    expect(currencyMap.formatted.JPY).toBe("¥12,345");
+  });
+
+  it("should format New Zealand dollars from minor units", () => {
+    const currencyMap = mapCurrencyAmount({
+      value: 12_345,
+      unit: CurrencyUnit.Nzd,
+    });
+
+    expect(currencyMap.NZD).toBe(12_345);
+    expect(currencyMap.formatted.NZD).toBe("$123.45");
+  });
+
   it.each([CurrencyUnit.Ousd, CurrencyUnit.Usdl, CurrencyUnit.Eurc])(
     "formats %s from micro units",
     (unit) => {
